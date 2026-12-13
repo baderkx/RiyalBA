@@ -171,6 +171,31 @@
         body.lang-en th, body.lang-en td { text-align: left; }
         th { background: var(--bg-light); color: var(--text-muted); font-size: 12px; text-transform: uppercase; font-weight: 700;}
         td { font-weight: 600; font-size: 14px; }
+
+        .drag-handle-cell {
+            width: 36px;
+            text-align: center !important;
+            cursor: grab;
+            color: var(--text-muted);
+            user-select: none;
+            touch-action: none;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+        .drag-handle-cell:active {
+            cursor: grabbing;
+            color: var(--brand-blue);
+        }
+        tr.dragging-row {
+            opacity: 0.45;
+            background-color: #EFF6FF !important;
+        }
+        tr.drag-over-top {
+            border-top: 3px solid var(--brand-blue) !important;
+        }
+        tr.drag-over-bottom {
+            border-bottom: 3px solid var(--brand-blue) !important;
+        }
         
         .text-green { color: var(--success) !important; }
         .text-red { color: var(--danger) !important; }
@@ -971,6 +996,7 @@
                     <table>
                         <thead>
                             <tr>
+                                <th style="width: 36px;"></th>
                                 <th data-i18n="thCat">Category</th>
                                 <th data-i18n="thPlanned">Planned</th>
                                 <th data-i18n="thActual">Actual</th>
@@ -982,6 +1008,7 @@
                         <tbody id="excel-table-body"></tbody>
                         <tfoot>
                             <tr style="background: var(--bg-light);">
+                                <td></td>
                                 <td data-i18n="totalLabel">Total</td>
                                 <td id="sum-planned" style="font-weight: 700;">0</td>
                                 <td id="sum-actual" style="font-weight: 700;">0</td>
@@ -1259,6 +1286,7 @@
             thActual: "Actual",
             thDiff: "Difference",
             thAction: "Action",
+            dragToReorder: "Drag to reorder",
             editMonthTitle: "Edit Monthly Purchases",
             cancelBtn: "Cancel",
             totalLabel: "Total",
@@ -1395,6 +1423,7 @@
             thActual: "الفعلي",
             thDiff: "الفرق",
             thAction: "حذف",
+            dragToReorder: "اسحب لتغيير الترتيب",
             editMonthTitle: "تعديل مصروفات الشهر",
             cancelBtn: "إلغاء",
             totalLabel: "الإجمالي",
@@ -1505,6 +1534,7 @@
     let autoReportCheckInterval = null;
     let isSendingAutoWaReport = false;
     let pendingSummaryPopupAckKey = null;
+    let draggedRowIndex = null;
     let donutChart = null, barChart = null, lineDaily = null, lineHistory = null, gaugeChart = null, cardSpendingChart = null, efficiencyChart = null;
     let pdfChartsInstances = [];
 
@@ -2788,7 +2818,6 @@
                 ? `<span class="coming-soon-badge">${translations[currentLang].comingSoonBadge}</span>`
                 : (isOfficialActive ? `<span class="active-month-badge">${translations[currentLang].activeMonthBadge}</span>` : '');
 
-            // User CAN open and edit the upcoming month before the 26th
             const openActionHTML = `<button onclick="openMonth('${id}')" class="btn ${isComingSoon ? 'btn-secondary' : 'btn-primary'}" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">${translations[currentLang].openBtn}</button>`;
 
             const subDetailsHTML = isComingSoon
@@ -3477,31 +3506,143 @@
         });
     }
 
+    function reorderExpenseRows(fromIndex, toIndex) {
+        if (fromIndex === null || toIndex === null || fromIndex === toIndex) return;
+        saveDOMtoDB();
+        let list = monthsDB[currentMonthId].expenses;
+        if (!list[fromIndex] || toIndex < 0 || toIndex >= list.length) return;
+        const [movedItem] = list.splice(fromIndex, 1);
+        list.splice(toIndex, 0, movedItem);
+        renderTableEdit();
+        renderTableReadonly();
+        calc();
+        syncMonthsDB();
+    }
+
+    function updateEditTableTotals() {
+        let m = monthsDB[currentMonthId];
+        if (!m) return;
+        let sumP = 0, sumA = 0;
+        m.expenses.forEach((_, i) => {
+            let pEl = document.getElementById(`p_${i}`);
+            let aEl = document.getElementById(`a_${i}`);
+            if (pEl) sumP += parseFloat(pEl.value) || 0;
+            if (aEl) sumA += parseFloat(aEl.value) || 0;
+        });
+        let sumRem = sumP - sumA;
+        let spEl = document.getElementById('sum-planned');
+        let saEl = document.getElementById('sum-actual');
+        let srEl = document.getElementById('sum-remaining');
+        if (spEl) spEl.innerText = sumP.toLocaleString() + ' SAR';
+        if (saEl) saEl.innerText = sumA.toLocaleString() + ' SAR';
+        if (srEl) {
+            srEl.innerText = Math.abs(sumRem).toLocaleString() + ' SAR';
+            srEl.className = sumRem < 0 ? 'text-red' : 'text-green';
+        }
+    }
+
     function renderTableEdit() {
         let m = monthsDB[currentMonthId];
         if (!m) return;
         let cards = getMonthCards();
         let tbody = document.getElementById('excel-table-body');
         tbody.innerHTML = '';
+
         m.expenses.forEach((ex, i) => {
-            let rem = (parseFloat(ex.p)||0) - (parseFloat(ex.a)||0);
+            let rem = (parseFloat(ex.p) || 0) - (parseFloat(ex.a) || 0);
             let cardOptions = `<option value="">${translations[currentLang].selectCardDefault}</option>`;
             cards.forEach(c => {
                 let sel = (ex.cardId === c.id) ? 'selected' : '';
                 cardOptions += `<option value="${c.id}" ${sel}>${c.name}</option>`;
             });
 
-            tbody.innerHTML += `
-                <tr>
-                    <td><input type="text" id="c_${i}" value="${ex.cat || ''}"></td>
-                    <td><input type="number" id="p_${i}" inputmode="decimal" step="any" value="${ex.p}" min="0" oninput="calcEditRow(${i})"></td>
-                    <td><input type="number" id="a_${i}" inputmode="decimal" step="any" value="${ex.a}" min="0" oninput="calcEditRow(${i})"></td>
-                    <td><select id="card_${i}" class="table-card-select">${cardOptions}</select></td>
-                    <td id="r_${i}">${rem}</td>
-                    <td><button onclick="deleteRow(${i})" class="action-btn">🗑️</button></td>
-                </tr>`;
+            let tr = document.createElement('tr');
+            tr.setAttribute('data-index', i);
+            tr.innerHTML = `
+                <td class="drag-handle-cell" title="${translations[currentLang].dragToReorder}">⋮⋮</td>
+                <td><input type="text" id="c_${i}" value="${ex.cat || ''}"></td>
+                <td><input type="number" id="p_${i}" inputmode="decimal" step="any" value="${ex.p}" min="0" oninput="calcEditRow(${i})"></td>
+                <td><input type="number" id="a_${i}" inputmode="decimal" step="any" value="${ex.a}" min="0" oninput="calcEditRow(${i})"></td>
+                <td><select id="card_${i}" class="table-card-select">${cardOptions}</select></td>
+                <td id="r_${i}">${rem}</td>
+                <td><button onclick="deleteRow(${i})" class="action-btn">🗑️</button></td>
+            `;
+
+            const handle = tr.querySelector('.drag-handle-cell');
+            handle.addEventListener('mousedown', () => { tr.draggable = true; });
+            handle.addEventListener('mouseup', () => { tr.draggable = false; });
+
+            tr.addEventListener('dragstart', (e) => {
+                draggedRowIndex = i;
+                tr.classList.add('dragging-row');
+                e.dataTransfer.effectAllowed = 'move';
+            });
+
+            tr.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (draggedRowIndex === null || draggedRowIndex === i) return;
+                tr.classList.remove('drag-over-top', 'drag-over-bottom');
+                tr.classList.add(draggedRowIndex > i ? 'drag-over-top' : 'drag-over-bottom');
+            });
+
+            tr.addEventListener('dragleave', () => {
+                tr.classList.remove('drag-over-top', 'drag-over-bottom');
+            });
+
+            tr.addEventListener('drop', (e) => {
+                e.preventDefault();
+                tr.classList.remove('drag-over-top', 'drag-over-bottom');
+                if (draggedRowIndex !== null && draggedRowIndex !== i) {
+                    reorderExpenseRows(draggedRowIndex, i);
+                }
+                draggedRowIndex = null;
+            });
+
+            tr.addEventListener('dragend', () => {
+                tr.draggable = false;
+                tr.classList.remove('dragging-row');
+                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
+                draggedRowIndex = null;
+            });
+
+            let touchTargetIndex = null;
+            handle.addEventListener('touchstart', () => {
+                draggedRowIndex = i;
+                touchTargetIndex = i;
+                tr.classList.add('dragging-row');
+            }, { passive: true });
+
+            handle.addEventListener('touchmove', (e) => {
+                if (draggedRowIndex === null) return;
+                e.preventDefault();
+                const touch = e.touches[0];
+                const elem = document.elementFromPoint(touch.clientX, touch.clientY);
+                const targetRow = elem ? elem.closest('tr[data-index]') : null;
+                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
+                if (targetRow) {
+                    const overIdx = parseInt(targetRow.getAttribute('data-index'), 10);
+                    if (!isNaN(overIdx) && overIdx !== draggedRowIndex) {
+                        touchTargetIndex = overIdx;
+                        targetRow.classList.add(draggedRowIndex > overIdx ? 'drag-over-top' : 'drag-over-bottom');
+                    }
+                }
+            }, { passive: false });
+
+            handle.addEventListener('touchend', () => {
+                tr.classList.remove('dragging-row');
+                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
+                if (draggedRowIndex !== null && touchTargetIndex !== null && draggedRowIndex !== touchTargetIndex) {
+                    reorderExpenseRows(draggedRowIndex, touchTargetIndex);
+                }
+                draggedRowIndex = null;
+                touchTargetIndex = null;
+            });
+
+            tbody.appendChild(tr);
             calcEditRow(i);
         });
+
+        updateEditTableTotals();
     }
 
     function deleteRow(i) { saveDOMtoDB(); monthsDB[currentMonthId].expenses.splice(i, 1); renderTableEdit(); calc(); syncMonthsDB(); }
@@ -3512,6 +3653,7 @@
         let td = document.getElementById(`r_${i}`);
         td.innerText = Math.abs(rem) + " SAR";
         td.className = rem < 0 ? 'text-red' : 'text-green';
+        updateEditTableTotals();
     }
     function addNewRow() { saveDOMtoDB(); monthsDB[currentMonthId].expenses.push({ cat: "", p: '', a: '', cardId: '' }); renderTableEdit(); }
     
