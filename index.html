@@ -979,7 +979,7 @@
             <div id="page-edit-month" class="page">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 10px;">
                     <div><h2 style="margin: 0; font-size: 22px;" data-i18n="editMonthTitle">Edit Monthly Purchases</h2></div>
-                    <div style="display: flex; gap: 10px;"><button onclick="navigate('dashboard')" class="btn" style="background:transparent; border:1px solid var(--brand-gray); width:auto;" data-i18n="cancelBtn">Cancel</button><button onclick="saveMonthData()" class="btn btn-primary" style="width: auto; margin:0;" data-i18n="saveBtn">Save</button></div>
+                    <div style="display: flex; gap: 10px;"><button onclick="cancelEditMonth()" class="btn" style="background:transparent; border:1px solid var(--brand-gray); width:auto;" data-i18n="cancelBtn">Cancel</button><button onclick="saveMonthData()" class="btn btn-primary" style="width: auto; margin:0;" data-i18n="saveBtn">Save</button></div>
                 </div>
 
                 <div class="card">
@@ -1538,6 +1538,24 @@
     let donutChart = null, barChart = null, lineDaily = null, lineHistory = null, gaugeChart = null, cardSpendingChart = null, efficiencyChart = null;
     let pdfChartsInstances = [];
 
+    function getMonthIncomeValue(monthObj, tp) {
+        const uData = users[currentUser] || {};
+        if (monthObj && monthObj.customIncome !== undefined && monthObj.customIncome !== null && Number(monthObj.customIncome) > 0) {
+            return Number(monthObj.customIncome);
+        }
+        if (uData.customIncome > 0) return Number(uData.customIncome);
+        return tp > 0 ? tp * 1.2 : 5000;
+    }
+
+    function getMonthGoalValue(monthObj) {
+        const uData = users[currentUser] || {};
+        if (monthObj && monthObj.customGoal !== undefined && monthObj.customGoal !== null && !isNaN(Number(monthObj.customGoal))) {
+            return Number(monthObj.customGoal);
+        }
+        if (uData && uData.customGoal !== undefined) return Number(uData.customGoal);
+        return 1000;
+    }
+
     function enforceNumericOnlyInputs() {
         document.addEventListener('keydown', function(e) {
             const el = e.target;
@@ -1610,7 +1628,7 @@
         let userMonths = {};
         for (let id in monthsDB) {
             if (monthsDB[id] && monthsDB[id].userId === currentUser) {
-                userMonths[id] = monthsDB[id];
+                userMonths[id] = JSON.parse(JSON.stringify(monthsDB[id]));
             }
         }
         window.riyalbaAuth.saveRiyalBAData(firebaseUid, {
@@ -1712,7 +1730,7 @@
                 executeIdleSecurityLogout();
             } else {
                 resetIdleLogoutTimer(true);
-                ensureCurrentDashboardMonthAutoSaved();
+                ensureCurrentDashboardMonthAutoSaved(true);
                 checkAndRunScheduledWhatsAppReport();
             }
         }
@@ -1775,7 +1793,7 @@
         monthsDB = {};
         if (cloudData.months) {
             for (let id in cloudData.months) {
-                monthsDB[id] = { ...cloudData.months[id], userId: currentUser };
+                monthsDB[id] = JSON.parse(JSON.stringify({ ...cloudData.months[id], userId: currentUser }));
             }
         }
 
@@ -2124,32 +2142,37 @@
     }
 
     function clonePlannedOnlyFromMonth(sourceMonth) {
+        const uData = users[currentUser] || {};
         if (!sourceMonth) {
             return {
                 cards: [],
-                expenses: [{ cat: "", p: '', a: '', cardId: '' }]
+                expenses: [{ cat: "", p: '', a: '', cardId: '' }],
+                customIncome: uData.customIncome > 0 ? Number(uData.customIncome) : 0,
+                customGoal: uData.customGoal !== undefined ? Number(uData.customGoal) : 1000
             };
         }
         const clonedCards = (sourceMonth.cards || []).map(c => ({
-            id: c.id,
-            name: c.name,
-            limit: c.limit,
-            color: c.color
+            id: String(c.id),
+            name: String(c.name),
+            limit: Number(c.limit) || 0,
+            color: String(c.color)
         }));
         const clonedExpenses = (sourceMonth.expenses || [])
             .filter(ex => (ex.cat && ex.cat.trim() !== '') || (parseFloat(ex.p) || 0) > 0)
             .map(ex => ({
-                cat: ex.cat || '',
-                p: ex.p !== '' && ex.p !== undefined ? ex.p : '',
+                cat: String(ex.cat || ''),
+                p: ex.p !== '' && ex.p !== undefined ? Number(ex.p) : '',
                 a: 0,
-                cardId: ex.cardId || ''
+                cardId: String(ex.cardId || '')
             }));
         if (clonedExpenses.length === 0) {
             clonedExpenses.push({ cat: "", p: '', a: '', cardId: '' });
         }
         return {
             cards: clonedCards,
-            expenses: clonedExpenses
+            expenses: clonedExpenses,
+            customIncome: getMonthIncomeValue(sourceMonth, 0),
+            customGoal: getMonthGoalValue(sourceMonth)
         };
     }
 
@@ -2215,7 +2238,7 @@
         }
         pendingSummaryPopupAckKey = null;
 
-        ensureCurrentDashboardMonthAutoSaved();
+        ensureCurrentDashboardMonthAutoSaved(false);
         if (currentMonthId) {
             openMonth(currentMonthId);
         }
@@ -2254,7 +2277,6 @@
         const prevEntry = findPreviousMonthRecord(targetKey);
 
         if (!existingOfficialId) {
-            // Day 26 rollover: if next month was NOT pre-added in History, create it with same Categories & Planned and reset Actuals
             const carriedData = clonePlannedOnlyFromMonth(prevEntry ? prevEntry.month : null);
             let newId = Date.now().toString();
             monthsDB[newId] = {
@@ -2262,13 +2284,14 @@
                 monthKey: targetKey,
                 name: targetName,
                 isDeleted: false,
+                customIncome: carriedData.customIncome,
+                customGoal: carriedData.customGoal,
                 cards: carriedData.cards,
                 expenses: carriedData.expenses
             };
             existingOfficialId = newId;
         }
 
-        // If the user is currently previewing an upcoming month before the 26th and explicitly stays on it, keep it; otherwise switch to the official cycle month
         const isViewingValidUpcomingPreview = keepPreviewSelection &&
             currentMonthId &&
             monthsDB[currentMonthId] &&
@@ -2281,7 +2304,6 @@
 
         syncMonthsDB();
 
-        // On the 26th (salary cycle transition), show the previous month summary popup once until user clicks "Done"
         const uData = users[currentUser];
         if (activeCycle.isPreOpenedBySalaryDay && prevEntry && uData && uData.acknowledgedRolloverKey !== targetKey) {
             showPreviousMonthSummaryPopup(prevEntry, targetKey);
@@ -2317,8 +2339,8 @@
         }
         if (descEl) {
             descEl.innerText = currentLang === 'ar'
-                ? 'سيظهر الشهر في السجل بحالة "قريباً" ويمكنك فتحه وتعديله الآن، وسيُعرض رسمياً في الرئيسية يوم 26:'
-                : 'This month will appear as "Coming Soon" so you can open & edit it now, and becomes official on the 26th:';
+                ? 'سيظهر الشهر في السجل بحالة "قريباً" ويمكنك فتحه وتعديله الآن دون أي تأثير على الشهر الحالي، وسيُعرض رسمياً يوم 26:'
+                : 'This month will appear as "Coming Soon" so you can open & edit it independently without affecting the current month, and becomes official on the 26th:';
         }
         box.classList.remove('hidden');
     }
@@ -2331,6 +2353,7 @@
     function confirmAddNextMonth(copyPlannedFromCurrent) {
         if (!currentUser) return;
         const nextInfo = getNextCycleInfo(new Date());
+        const activeCycle = getActiveBudgetCycleInfo(new Date());
 
         for (let id in monthsDB) {
             let m = monthsDB[id];
@@ -2341,24 +2364,42 @@
             }
         }
 
+        // Find the official active month to copy from (completely isolated clone)
+        let sourceMonth = null;
+        for (let id in monthsDB) {
+            let m = monthsDB[id];
+            if (m && m.userId === currentUser && !m.isDeleted && resolveMonthKeyForRecord(id, m) === activeCycle.monthKey) {
+                sourceMonth = m;
+                break;
+            }
+        }
+        if (!sourceMonth && currentMonthId && monthsDB[currentMonthId]) {
+            sourceMonth = monthsDB[currentMonthId];
+        }
+
+        const uData = users[currentUser] || {};
         let initialData = {
             cards: [],
-            expenses: [{ cat: "", p: '', a: '', cardId: '' }]
+            expenses: [{ cat: "", p: '', a: '', cardId: '' }],
+            customIncome: getMonthIncomeValue(sourceMonth, 0),
+            customGoal: getMonthGoalValue(sourceMonth)
         };
 
-        if (copyPlannedFromCurrent && currentMonthId && monthsDB[currentMonthId]) {
-            initialData = clonePlannedOnlyFromMonth(monthsDB[currentMonthId]);
+        if (copyPlannedFromCurrent && sourceMonth) {
+            initialData = clonePlannedOnlyFromMonth(sourceMonth);
         }
 
         const newId = (Date.now() + 1).toString();
-        monthsDB[newId] = {
+        monthsDB[newId] = JSON.parse(JSON.stringify({
             userId: currentUser,
             monthKey: nextInfo.monthKey,
             name: nextInfo.displayName,
             isDeleted: false,
+            customIncome: initialData.customIncome,
+            customGoal: initialData.customGoal,
             cards: initialData.cards,
             expenses: initialData.expenses
-        };
+        }));
 
         closeAddNextMonthBox();
         syncMonthsDB();
@@ -2373,7 +2414,7 @@
             document.getElementById('auth-wrapper').classList.add('hidden');
             document.getElementById('app-wrapper').classList.remove('hidden');
             loadUserProfile();
-            ensureCurrentDashboardMonthAutoSaved();
+            ensureCurrentDashboardMonthAutoSaved(false);
             loadHistory();
             openMonth(currentMonthId);
 
@@ -2565,13 +2606,22 @@
     function toggleIncomeEdit() {
         let box = document.getElementById('income-edit-box');
         box.classList.toggle('hidden');
-        if(!box.classList.contains('hidden')) document.getElementById('income-input-field').value = users[currentUser].customIncome || '';
+        if(!box.classList.contains('hidden')) {
+            const m = monthsDB[currentMonthId];
+            const currentInc = (m && m.customIncome > 0) ? m.customIncome : (users[currentUser].customIncome || '');
+            document.getElementById('income-input-field').value = currentInc;
+        }
     }
 
     function saveIncomeDirect() {
         let val = parseFloat(document.getElementById('income-input-field').value);
-        if(isNaN(val) || val <= 0) return;
-        users[currentUser].customIncome = val;
+        if(isNaN(val) || val <= 0 || !currentMonthId || !monthsDB[currentMonthId]) return;
+        const m = monthsDB[currentMonthId];
+        m.customIncome = val;
+        // Only update global default income if editing the official current/past month, never from an upcoming future month
+        if (!isMonthUpcomingBefore26(currentMonthId, m)) {
+            users[currentUser].customIncome = val;
+        }
         document.getElementById('income-edit-box').classList.add('hidden');
         calc();
         syncMonthsDB();
@@ -2581,15 +2631,20 @@
         let box = document.getElementById('goal-edit-box');
         box.classList.toggle('hidden');
         if(!box.classList.contains('hidden')) {
-            let uData = users[currentUser];
-            document.getElementById('goal-input-field').value = (uData && uData.customGoal !== undefined) ? uData.customGoal : 1000;
+            const m = monthsDB[currentMonthId];
+            document.getElementById('goal-input-field').value = getMonthGoalValue(m);
         }
     }
 
     function saveGoalDirect() {
         let val = parseFloat(document.getElementById('goal-input-field').value);
-        if(isNaN(val) || val < 0) return;
-        users[currentUser].customGoal = val;
+        if(isNaN(val) || val < 0 || !currentMonthId || !monthsDB[currentMonthId]) return;
+        const m = monthsDB[currentMonthId];
+        m.customGoal = val;
+        // Only update global default goal if editing the official current/past month, never from an upcoming future month
+        if (!isMonthUpcomingBefore26(currentMonthId, m)) {
+            users[currentUser].customGoal = val;
+        }
         document.getElementById('goal-edit-box').classList.add('hidden');
         calc();
         syncMonthsDB();
@@ -2650,7 +2705,7 @@
 
     function createCardRecord(name, limit) {
         if (cardsLocked) return;
-        let cards = getMonthCards();
+        let cards = getMonthCards(currentMonthId);
         let usedColors = cards.map(c => c.color);
         cards.push({ id: 'card_' + Date.now(), name: name, limit: limit, color: getRandomCardColor(usedColors) });
         syncMonthsDB();
@@ -2717,7 +2772,7 @@
     }
 
     function buildCardManageItemsHTML(prefix) {
-        let cards = getMonthCards();
+        let cards = getMonthCards(currentMonthId);
         let disabledAttr = cardsLocked ? 'disabled' : '';
         return cards.map((c, idx) => {
             let colorId = `${prefix}_card_edit_color_${idx}`;
@@ -2748,10 +2803,19 @@
     function updateExpenseCardInDashboard(expIndex, cardId) {
         if (cardsLocked) return;
         let m = monthsDB[currentMonthId];
-        if (m.expenses[expIndex]) {
+        if (m && m.expenses[expIndex]) {
             m.expenses[expIndex].cardId = cardId;
             syncMonthsDB();
             calc();
+        }
+    }
+
+    function cancelEditMonth() {
+        cardsLocked = true;
+        if (currentMonthId && monthsDB[currentMonthId] && !monthsDB[currentMonthId].isDeleted) {
+            openMonth(currentMonthId);
+        } else {
+            navigate('dashboard');
         }
     }
 
@@ -2759,7 +2823,8 @@
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
         document.getElementById('page-' + pageId).classList.add('active');
-        document.getElementById('nav-' + pageId).classList.add('active');
+        const navEl = document.getElementById('nav-' + pageId);
+        if (navEl) navEl.classList.add('active');
         if(pageId === 'dashboard') {
             cardsLocked = true;
             ensureCurrentDashboardMonthAutoSaved(true);
@@ -2862,7 +2927,7 @@
         m.isDeleted = true;
         if (currentMonthId === id) currentMonthId = null;
         syncMonthsDB();
-        ensureCurrentDashboardMonthAutoSaved();
+        ensureCurrentDashboardMonthAutoSaved(false);
         loadHistory();
     }
 
@@ -2907,14 +2972,13 @@
             pData = [0];
             aData = [0];
         }
-        let uData = users[currentUser] || {};
-        let totalInc = uData.customIncome > 0 ? uData.customIncome : (tp > 0 ? tp * 1.2 : 5000);
+        let totalInc = getMonthIncomeValue(m, tp);
         let net = totalInc - ta;
         let remPlanned = totalInc - tp;
         let savingsRate = totalInc > 0 ? Math.max(0, Math.round((net / totalInc) * 100)) : 0;
         let cards = getMonthCards(monthId);
         let cardsTotal = cards.reduce((s, c) => s + (parseFloat(c.limit) || 0), 0);
-        let targetSavings = (uData.customGoal !== undefined) ? uData.customGoal : 1000;
+        let targetSavings = getMonthGoalValue(m);
 
         let cardSpendLabels = [];
         let cardSpendValues = [];
@@ -2967,7 +3031,7 @@
             let values = userMonths.map(([id, m]) => {
                 let mTp = 0;
                 (m.expenses || []).forEach(ex => { mTp += (parseFloat(ex.p) || 0); });
-                let inc = users[currentUser]?.customIncome > 0 ? users[currentUser].customIncome : (mTp > 0 ? mTp * 1.2 : 5000);
+                let inc = getMonthIncomeValue(m, mTp);
                 return Math.round(inc - mTp);
             });
             return { labels, values, isRealHistory: true };
@@ -3425,7 +3489,7 @@
         const scheduledDate = new Date(year, month, targetDay, targetHour, targetMin, 0, 0);
         if (now < scheduledDate) return;
 
-        ensureCurrentDashboardMonthAutoSaved();
+        ensureCurrentDashboardMonthAutoSaved(false);
         if (!currentMonthId) return;
 
         isSendingAutoWaReport = true;
@@ -3466,6 +3530,9 @@
             }
         }
 
+        document.getElementById('income-edit-box').classList.add('hidden');
+        document.getElementById('goal-edit-box').classList.add('hidden');
+
         applyCardsLockUI();
         renderTableEdit(); 
         renderTableReadonly(); 
@@ -3474,7 +3541,7 @@
     }
 
     function buildCardSelectHTML(selectedCardId, onchangeHandler, isDisabled = false) {
-        let cards = getMonthCards();
+        let cards = getMonthCards(currentMonthId);
         let selectedCard = cards.find(c => c.id === selectedCardId);
         let styleAttr = selectedCard ? `background:${selectedCard.color}; color:#FFFFFF; border-color:${selectedCard.color};` : '';
         let disabledAttr = isDisabled ? 'disabled' : '';
@@ -3544,7 +3611,7 @@
     function renderTableEdit() {
         let m = monthsDB[currentMonthId];
         if (!m) return;
-        let cards = getMonthCards();
+        let cards = getMonthCards(currentMonthId);
         let tbody = document.getElementById('excel-table-body');
         tbody.innerHTML = '';
 
@@ -3659,6 +3726,7 @@
     
     function saveDOMtoDB() {
         let m = monthsDB[currentMonthId], newExp = [];
+        if (!m) return;
         m.expenses.forEach((_, i) => {
             let cEl = document.getElementById(`c_${i}`);
             let pEl = document.getElementById(`p_${i}`);
@@ -3677,12 +3745,17 @@
     }
 
     function saveMonthData() {
+        const editedMonthId = currentMonthId;
         saveDOMtoDB();
         cardsLocked = true;
         applyCardsLockUI();
         syncMonthsDB();
         calcCumulative();
-        navigate('dashboard');
+        if (editedMonthId && monthsDB[editedMonthId]) {
+            openMonth(editedMonthId);
+        } else {
+            navigate('dashboard');
+        }
     }
 
     function calcCumulative() {
@@ -3727,7 +3800,7 @@
     function renderSpendingInsights(m, ta) {
         let container = document.getElementById('spending-insights-container');
         if (!container) return;
-        let cards = getMonthCards();
+        let cards = getMonthCards(currentMonthId);
         let insights = computeInsightsData(m.expenses, cards, ta);
 
         container.innerHTML = `
@@ -3760,7 +3833,7 @@
         });
         document.getElementById('bento-planned').innerText = tp.toLocaleString() + " SAR";
 
-        let totalInc = users[currentUser].customIncome > 0 ? users[currentUser].customIncome : (tp > 0 ? tp * 1.2 : 5000);
+        let totalInc = getMonthIncomeValue(m, tp);
         document.getElementById('kpi-income').innerText = totalInc.toLocaleString() + " SAR";
         document.getElementById('kpi-expenses').innerText = ta.toLocaleString() + " SAR";
         let net = totalInc - ta;
@@ -3777,7 +3850,7 @@
         utilEl.innerText = utilPct + "%";
         utilEl.className = utilPct > 100 ? 'text-red' : 'text-green';
 
-        let cards = getMonthCards();
+        let cards = getMonthCards(currentMonthId);
         let cardsGrid = document.getElementById('cards-widgets-grid');
         let cardChartLabels = [];
         let cardChartValues = [];
@@ -3837,8 +3910,7 @@
         });
         if(!hasAlert) alertsUl.innerHTML = `<li>${translations[currentLang].defaultAlert}</li>`;
 
-        let uData = users[currentUser];
-        let targetSavings = (uData && uData.customGoal !== undefined) ? uData.customGoal : 1000;
+        let targetSavings = getMonthGoalValue(m);
         let minRemainingForGoal = Math.min(net, remPlanned);
         let achievedPct = 0;
         if (targetSavings === 0) achievedPct = minRemainingForGoal >= 0 ? 100 : 0;
