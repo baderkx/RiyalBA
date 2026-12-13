@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html dir="ltr" lang="en" id="html-root">
 <head>
     <meta charset="UTF-8">
@@ -205,7 +205,7 @@
 
         #progress-bars-container { max-height: 220px; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; width: 100%; padding-inline-end: 4px; }
         .progress-item { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #E5E7EB; display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 100%; box-sizing: border-box; }
-        .progress-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .progress-item:last { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .progress-cat-title { font-size: 13px; font-weight: 800; color: var(--text-main); overflow-wrap: anywhere; }
         .progress-val-sub { font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
         .progress-track { width: 100%; max-width: 100%; height: 8px; background: var(--bg-light); border-radius: 999px; overflow: hidden; border: 1px solid #E5E7EB; box-sizing: border-box; }
@@ -224,6 +224,51 @@
             margin-bottom: 10px;
             flex-wrap: wrap;
             gap: 12px;
+        }
+        .history-month-card.coming-soon-card {
+            background: #F8FAFC;
+            border-style: dashed;
+            border-color: #93C5FD;
+        }
+        .coming-soon-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FDE68A;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-inline-start: 8px;
+        }
+        .active-month-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #86EFAC;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-inline-start: 8px;
+        }
+        .btn-locked-soon {
+            background: #E2E8F0 !important;
+            color: #64748B !important;
+            cursor: not-allowed !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+        .next-month-modal-box {
+            background: #FFFFFF;
+            border: 1.5px solid #BFDBFE;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(0, 140, 255, 0.08);
         }
         .history-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .btn-pdf { background: #0F172A; color: #FFFFFF; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
@@ -922,7 +967,22 @@
                         <h2 style="margin: 0;" data-i18n="historyTitle">Monthly History</h2>
                         <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted);" data-i18n="autoHistoryHint">Months added or updated in Dashboard are saved here automatically.</p>
                     </div>
+                    <button id="add-next-month-btn" onclick="openAddNextMonthBox()" class="btn btn-primary" style="width: auto; padding: 10px 18px; margin: 0; font-size: 13.5px;" data-i18n="addNextMonthBtn">+ Add Next Month</button>
                 </div>
+
+                <!-- Box for Adding Next Month -->
+                <div id="add-next-month-box" class="next-month-modal-box hidden">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px;">
+                        <strong style="font-size: 15px; color: var(--brand-dark);" id="next-month-box-title">Add Next Month</strong>
+                        <button type="button" onclick="closeAddNextMonthBox()" class="action-btn" style="font-size: 15px; font-weight: 800;">✕</button>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 12px;" id="next-month-box-desc">Choose how you want to set up the upcoming month:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                        <button type="button" onclick="confirmAddNextMonth(true)" class="btn btn-primary" style="width: auto; margin: 0; padding: 10px 16px; font-size: 13px;" data-i18n="copyPlannedOnlyBtn">Copy Categories & Planned (Reset Actual)</button>
+                        <button type="button" onclick="confirmAddNextMonth(false)" class="btn btn-secondary" style="width: auto; margin: 0; padding: 10px 16px; font-size: 13px;" data-i18n="startEmptyMonthBtn">Start Empty Month</button>
+                    </div>
+                </div>
+
                 <div id="history-status-banner" class="site-toast-banner hidden" role="status">
                     <span id="history-status-text"></span>
                     <button type="button" onclick="hideHistoryStatusBanner()" class="action-btn" style="font-size:14px; font-weight:800; color:inherit;">✕</button>
@@ -1124,6 +1184,14 @@
             historyTitle: "Monthly History",
             autoHistoryHint: "Months added or updated in Dashboard are saved here automatically.",
             noMonthsInHistory: "No saved months yet. Open Dashboard to start a month automatically.",
+            addNextMonthBtn: "+ Add Next Month",
+            copyPlannedOnlyBtn: "Copy Categories & Planned (Reset Actual)",
+            startEmptyMonthBtn: "Start Empty Month",
+            comingSoonBadge: "⏳ Coming Soon (Opens on the 24th)",
+            activeMonthBadge: "✅ Active in Dashboard",
+            lockedUntil24Msg: "Opens automatically on the 24th",
+            nextMonthAlreadyExistsMsg: "Next month is already added in History.",
+            nextMonthAddedSuccessMsg: "✅ Next month has been added to History! It will automatically open in Dashboard on the 24th.",
             pdfBtn: "PDF Report",
             waSendBtn: "Send WhatsApp",
             waSending: "Sending...",
@@ -1250,6 +1318,14 @@
             historyTitle: "سجل الأشهر",
             autoHistoryHint: "أي شهر يضاف أو يُحدّث في الداش بورد يُحفظ هنا تلقائياً.",
             noMonthsInHistory: "لا توجد أشهر محفوظة حالياً. افتح الداش بورد ليتم إنشاء الشهر تلقائياً.",
+            addNextMonthBtn: "+ إضافة الشهر القادم",
+            copyPlannedOnlyBtn: "نسخ الفئات والمخطط له (تصفير الفعلي)",
+            startEmptyMonthBtn: "بدء شهر فارغ",
+            comingSoonBadge: "⏳ قريباً (يفتح يوم 24)",
+            activeMonthBadge: "✅ مفتوح في الرئيسية",
+            lockedUntil24Msg: "يفتح تلقائياً يوم 24",
+            nextMonthAlreadyExistsMsg: "الشهر القادم مضاف مسبقاً في السجل.",
+            nextMonthAddedSuccessMsg: "✅ تم إضافة الشهر القادم إلى السجل! سيُفتح تلقائياً في الداشبورد يوم 24.",
             pdfBtn: "تقرير PDF",
             waSendBtn: "إرسال واتساب",
             waSending: "جاري الإرسال...",
@@ -1486,6 +1562,7 @@
                 executeIdleSecurityLogout();
             } else {
                 resetIdleLogoutTimer(true);
+                ensureCurrentDashboardMonthAutoSaved();
                 checkAndRunScheduledWhatsAppReport();
             }
         }
@@ -1825,32 +1902,242 @@
         }
     }
 
-    function ensureCurrentDashboardMonthAutoSaved() {
-        if (!currentUser) return;
-        let now = new Date();
-        let monthName = now.toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US', { month: 'long', year: 'numeric' });
-        let existingId = null;
-        for (let id in monthsDB) {
-            let m = monthsDB[id];
-            if (m.userId === currentUser && !m.isDeleted) {
-                existingId = id;
-                if (!m.name) m.name = monthName;
-                break;
-            }
+    // --- Month Period & Day-24 Cycle Helpers ---
+    function getMonthKeyFromDate(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatMonthDisplayName(year, monthIndex, lang = currentLang) {
+        const d = new Date(year, monthIndex, 1);
+        return d.toLocaleString(lang === 'ar' ? 'ar-SA' : 'en-US', { month: 'long', year: 'numeric' });
+    }
+
+    // Active budgeting cycle switches to the upcoming month starting on the 24th of the current month
+    function getActiveBudgetCycleInfo(now = new Date()) {
+        const y = now.getFullYear();
+        const m = now.getMonth();
+        const day = now.getDate();
+        if (day >= 24) {
+            const targetDate = new Date(y, m + 1, 1);
+            return {
+                year: targetDate.getFullYear(),
+                monthIndex: targetDate.getMonth(),
+                monthKey: getMonthKeyFromDate(targetDate),
+                isPreOpenedBy24th: true
+            };
         }
-        if (!existingId) {
-            let id = Date.now().toString();
-            monthsDB[id] = {
-                userId: currentUser,
-                name: monthName,
-                isDeleted: false,
+        return {
+            year: y,
+            monthIndex: m,
+            monthKey: `${y}-${String(m + 1).padStart(2, '0')}`,
+            isPreOpenedBy24th: false
+        };
+    }
+
+    function getNextCycleInfo(now = new Date()) {
+        const active = getActiveBudgetCycleInfo(now);
+        const nextDate = new Date(active.year, active.monthIndex + 1, 1);
+        return {
+            year: nextDate.getFullYear(),
+            monthIndex: nextDate.getMonth(),
+            monthKey: getMonthKeyFromDate(nextDate),
+            displayName: formatMonthDisplayName(nextDate.getFullYear(), nextDate.getMonth())
+        };
+    }
+
+    function resolveMonthKeyForRecord(id, m) {
+        if (m && m.monthKey) return m.monthKey;
+        const ts = Number(id);
+        if (!isNaN(ts) && ts > 1000000000000) {
+            const d = new Date(ts);
+            if (!isNaN(d.getTime())) return getMonthKeyFromDate(d);
+        }
+        return null;
+    }
+
+    function isMonthLockedComingSoon(id, m) {
+        const active = getActiveBudgetCycleInfo(new Date());
+        const mKey = resolveMonthKeyForRecord(id, m);
+        if (!mKey) return false;
+        return mKey > active.monthKey;
+    }
+
+    function getDisplayMonthName(id, m) {
+        const mKey = resolveMonthKeyForRecord(id, m);
+        if (mKey && /^\d{4}-\d{2}$/.test(mKey)) {
+            const [yStr, mStr] = mKey.split('-');
+            return formatMonthDisplayName(parseInt(yStr, 10), parseInt(mStr, 10) - 1, currentLang);
+        }
+        return m.name || formatMonthDisplayName(new Date().getFullYear(), new Date().getMonth(), currentLang);
+    }
+
+    function clonePlannedOnlyFromMonth(sourceMonth) {
+        if (!sourceMonth) {
+            return {
                 cards: [],
                 expenses: [{ cat: "", p: '', a: '', cardId: '' }]
             };
-            existingId = id;
         }
+        const clonedCards = (sourceMonth.cards || []).map(c => ({
+            id: c.id,
+            name: c.name,
+            limit: c.limit,
+            color: c.color
+        }));
+        const clonedExpenses = (sourceMonth.expenses || [])
+            .filter(ex => (ex.cat && ex.cat.trim() !== '') || (parseFloat(ex.p) || 0) > 0)
+            .map(ex => ({
+                cat: ex.cat || '',
+                p: ex.p !== '' && ex.p !== undefined ? ex.p : '',
+                a: 0,
+                cardId: ex.cardId || ''
+            }));
+        if (clonedExpenses.length === 0) {
+            clonedExpenses.push({ cat: "", p: '', a: '', cardId: '' });
+        }
+        return {
+            cards: clonedCards,
+            expenses: clonedExpenses
+        };
+    }
+
+    function findLatestCompletedOrCurrentMonth(excludeMonthKey) {
+        let candidates = Object.entries(monthsDB)
+            .filter(([id, m]) => {
+                if (!m || m.userId !== currentUser || m.isDeleted) return false;
+                const k = resolveMonthKeyForRecord(id, m);
+                return k !== excludeMonthKey;
+            })
+            .sort((a, b) => {
+                const ka = resolveMonthKeyForRecord(a[0], a[1]) || '';
+                const kb = resolveMonthKeyForRecord(b[0], b[1]) || '';
+                if (ka !== kb) return kb.localeCompare(ka);
+                return Number(b[0]) - Number(a[0]);
+            });
+        return candidates.length > 0 ? candidates[0][1] : null;
+    }
+
+    function ensureCurrentDashboardMonthAutoSaved() {
+        if (!currentUser) return;
+        const activeCycle = getActiveBudgetCycleInfo(new Date());
+        const targetKey = activeCycle.monthKey;
+        const targetName = formatMonthDisplayName(activeCycle.year, activeCycle.monthIndex, currentLang);
+
+        let existingId = null;
+        let legacyUnkeyedId = null;
+
+        for (let id in monthsDB) {
+            let m = monthsDB[id];
+            if (!m || m.userId !== currentUser || m.isDeleted) continue;
+            let k = resolveMonthKeyForRecord(id, m);
+            if (k === targetKey) {
+                existingId = id;
+                m.monthKey = targetKey;
+                m.name = targetName;
+                break;
+            }
+            if (!m.monthKey && !legacyUnkeyedId) {
+                legacyUnkeyedId = id;
+            }
+        }
+
+        // Migrate legacy month record without monthKey only if we're not transitioning on the 24th into a brand new cycle
+        if (!existingId && legacyUnkeyedId && !activeCycle.isPreOpenedBy24th) {
+            existingId = legacyUnkeyedId;
+            monthsDB[existingId].monthKey = targetKey;
+            monthsDB[existingId].name = targetName;
+        }
+
+        if (!existingId) {
+            // Day 24 (or new month): Not found in History -> open with empty Actuals while preserving Categories & Planned from previous month
+            const previousMonth = findLatestCompletedOrCurrentMonth(targetKey);
+            const carriedData = clonePlannedOnlyFromMonth(previousMonth);
+            let newId = Date.now().toString();
+            monthsDB[newId] = {
+                userId: currentUser,
+                monthKey: targetKey,
+                name: targetName,
+                isDeleted: false,
+                cards: carriedData.cards,
+                expenses: carriedData.expenses
+            };
+            existingId = newId;
+        }
+
         currentMonthId = existingId;
         syncMonthsDB();
+    }
+
+    function openAddNextMonthBox() {
+        const nextInfo = getNextCycleInfo(new Date());
+        const box = document.getElementById('add-next-month-box');
+        const titleEl = document.getElementById('next-month-box-title');
+        const descEl = document.getElementById('next-month-box-desc');
+        if (!box) return;
+
+        // Check if next month already exists in History
+        for (let id in monthsDB) {
+            let m = monthsDB[id];
+            if (m && m.userId === currentUser && !m.isDeleted && resolveMonthKeyForRecord(id, m) === nextInfo.monthKey) {
+                showHistoryStatusBanner(`${translations[currentLang].nextMonthAlreadyExistsMsg} (${nextInfo.displayName})`, 'info');
+                return;
+            }
+        }
+
+        if (titleEl) {
+            titleEl.innerText = currentLang === 'ar'
+                ? `إضافة الشهر القادم: ${nextInfo.displayName}`
+                : `Add Next Month: ${nextInfo.displayName}`;
+        }
+        if (descEl) {
+            descEl.innerText = currentLang === 'ar'
+                ? 'سيظهر الشهر في السجل بحالة "قريباً" ويُفتح تلقائياً في الداشبورد يوم 24:'
+                : 'This month will appear in History as "Coming Soon" and open automatically in Dashboard on the 24th:';
+        }
+        box.classList.remove('hidden');
+    }
+
+    function closeAddNextMonthBox() {
+        const box = document.getElementById('add-next-month-box');
+        if (box) box.classList.add('hidden');
+    }
+
+    function confirmAddNextMonth(copyPlannedFromCurrent) {
+        if (!currentUser) return;
+        const nextInfo = getNextCycleInfo(new Date());
+
+        for (let id in monthsDB) {
+            let m = monthsDB[id];
+            if (m && m.userId === currentUser && !m.isDeleted && resolveMonthKeyForRecord(id, m) === nextInfo.monthKey) {
+                closeAddNextMonthBox();
+                showHistoryStatusBanner(translations[currentLang].nextMonthAlreadyExistsMsg, 'info');
+                return;
+            }
+        }
+
+        let initialData = {
+            cards: [],
+            expenses: [{ cat: "", p: '', a: '', cardId: '' }]
+        };
+
+        if (copyPlannedFromCurrent && currentMonthId && monthsDB[currentMonthId]) {
+            initialData = clonePlannedOnlyFromMonth(monthsDB[currentMonthId]);
+        }
+
+        const newId = (Date.now() + 1).toString();
+        monthsDB[newId] = {
+            userId: currentUser,
+            monthKey: nextInfo.monthKey,
+            name: nextInfo.displayName,
+            isDeleted: false,
+            cards: initialData.cards,
+            expenses: initialData.expenses
+        };
+
+        closeAddNextMonthBox();
+        syncMonthsDB();
+        loadHistory();
+        showHistoryStatusBanner(`${translations[currentLang].nextMonthAddedSuccessMsg} (${nextInfo.displayName})`, 'success');
     }
 
     function initApp() {
@@ -2259,6 +2546,7 @@
             renderTableEdit();
         } else if (pageId === 'history') {
             hideHistoryStatusBanner();
+            closeAddNextMonthBox();
             ensureCurrentDashboardMonthAutoSaved();
             loadHistory();
         } else if (pageId === 'profile') {
@@ -2271,36 +2559,72 @@
         let container = document.getElementById('history-container');
         if (!container) return;
         container.innerHTML = '';
-        let hasData = false;
 
-        for (let id in monthsDB) {
-            let m = monthsDB[id];
-            if (m.userId === currentUser && !m.isDeleted) {
-                hasData = true;
-                let summary = getMonthSummaryData(id);
-                container.innerHTML += `
-                    <div class="history-month-card">
-                        <div>
-                            <strong style="font-size:15px;">${m.name}</strong>
-                            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-                                ${translations[currentLang].kpiExpenses}: <strong>${summary.ta.toLocaleString()} SAR</strong> |
-                                ${translations[currentLang].kpiNet}: <strong class="${summary.net < 0 ? 'text-red' : 'text-green'}">${summary.net.toLocaleString()} SAR</strong>
-                            </div>
+        const userMonths = Object.entries(monthsDB)
+            .filter(([_, m]) => m && m.userId === currentUser && !m.isDeleted)
+            .sort((a, b) => {
+                const ka = resolveMonthKeyForRecord(a[0], a[1]) || '';
+                const kb = resolveMonthKeyForRecord(b[0], b[1]) || '';
+                if (ka !== kb) return kb.localeCompare(ka);
+                return Number(b[0]) - Number(a[0]);
+            });
+
+        if (userMonths.length === 0) {
+            container.innerHTML = `<div class="history-month-card"><span style="color:var(--text-muted); font-size:14px;">${translations[currentLang].noMonthsInHistory}</span></div>`;
+            calcCumulative();
+            return;
+        }
+
+        const nextCycle = getNextCycleInfo(new Date());
+        let hasUpcomingAdded = false;
+
+        userMonths.forEach(([id, m]) => {
+            const summary = getMonthSummaryData(id);
+            const displayName = getDisplayMonthName(id, m);
+            const isComingSoon = isMonthLockedComingSoon(id, m);
+            const mKey = resolveMonthKeyForRecord(id, m);
+            if (mKey === nextCycle.monthKey) hasUpcomingAdded = true;
+
+            const statusBadgeHTML = isComingSoon
+                ? `<span class="coming-soon-badge">${translations[currentLang].comingSoonBadge}</span>`
+                : (id === currentMonthId ? `<span class="active-month-badge">${translations[currentLang].activeMonthBadge}</span>` : '');
+
+            const openActionHTML = isComingSoon
+                ? `<button type="button" disabled title="${translations[currentLang].lockedUntil24Msg}" class="btn btn-locked-soon" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">🔒 ${translations[currentLang].openBtn}</button>`
+                : `<button onclick="openMonth('${id}')" class="btn btn-primary" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">${translations[currentLang].openBtn}</button>`;
+
+            const subDetailsHTML = isComingSoon
+                ? `${translations[currentLang].plannedBudget}: <strong>${summary.tp.toLocaleString()} SAR</strong> | <span style="color:#92400E;">${translations[currentLang].lockedUntil24Msg}</span>`
+                : `${translations[currentLang].kpiExpenses}: <strong>${summary.ta.toLocaleString()} SAR</strong> | ${translations[currentLang].kpiNet}: <strong class="${summary.net < 0 ? 'text-red' : 'text-green'}">${summary.net.toLocaleString()} SAR</strong>`;
+
+            container.innerHTML += `
+                <div class="history-month-card ${isComingSoon ? 'coming-soon-card' : ''}">
+                    <div>
+                        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+                            <strong style="font-size:15px;">${displayName}</strong>
+                            ${statusBadgeHTML}
                         </div>
-                        <div class="history-actions">
-                            <button onclick="openMonth('${id}')" class="btn btn-primary" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">${translations[currentLang].openBtn}</button>
-                            <button id="pdf-btn-${id}" onclick="downloadMonthPdfDirectly('${id}')" class="btn btn-pdf">${translations[currentLang].pdfBtn}</button>
-                            <button id="wa-btn-${id}" onclick="sendMonthPdfToWhatsApp('${id}')" class="btn btn-whatsapp">📲 ${translations[currentLang].waSendBtn}</button>
-                            <button onclick="deleteMonthFromHistory('${id}')" class="btn btn-delete-month">${translations[currentLang].deleteBtn}</button>
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                            ${subDetailsHTML}
                         </div>
                     </div>
-                `;
-            }
+                    <div class="history-actions">
+                        ${openActionHTML}
+                        <button id="pdf-btn-${id}" onclick="downloadMonthPdfDirectly('${id}')" class="btn btn-pdf">${translations[currentLang].pdfBtn}</button>
+                        <button id="wa-btn-${id}" onclick="sendMonthPdfToWhatsApp('${id}')" class="btn btn-whatsapp">📲 ${translations[currentLang].waSendBtn}</button>
+                        <button onclick="deleteMonthFromHistory('${id}')" class="btn btn-delete-month">${translations[currentLang].deleteBtn}</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        const addNextBtn = document.getElementById('add-next-month-btn');
+        if (addNextBtn) {
+            addNextBtn.disabled = hasUpcomingAdded;
+            addNextBtn.style.opacity = hasUpcomingAdded ? '0.55' : '1';
+            addNextBtn.style.cursor = hasUpcomingAdded ? 'not-allowed' : 'pointer';
         }
 
-        if (!hasData) {
-            container.innerHTML = `<div class="history-month-card"><span style="color:var(--text-muted); font-size:14px;">${translations[currentLang].noMonthsInHistory}</span></div>`;
-        }
         calcCumulative();
     }
 
@@ -2379,7 +2703,7 @@
         let cumulativeVal = 0;
         for (let id in monthsDB) {
             let itemM = monthsDB[id];
-            if (itemM.userId === currentUser && !itemM.isDeleted) {
+            if (itemM.userId === currentUser && !itemM.isDeleted && !isMonthLockedComingSoon(id, itemM)) {
                 (itemM.expenses || []).forEach(ex => {
                     cumulativeVal += ((parseFloat(ex.p) || 0) - (parseFloat(ex.a) || 0));
                 });
@@ -2403,11 +2727,16 @@
 
     function getMonthlyComparisonSeries(activeMonthId, fallbackRemPlanned) {
         let userMonths = Object.entries(monthsDB)
-            .filter(([_, m]) => m && m.userId === currentUser && !m.isDeleted)
-            .sort((a, b) => Number(a[0]) - Number(b[0]));
+            .filter(([id, m]) => m && m.userId === currentUser && !m.isDeleted && !isMonthLockedComingSoon(id, m))
+            .sort((a, b) => {
+                const ka = resolveMonthKeyForRecord(a[0], a[1]) || '';
+                const kb = resolveMonthKeyForRecord(b[0], b[1]) || '';
+                if (ka !== kb) return ka.localeCompare(kb);
+                return Number(a[0]) - Number(b[0]);
+            });
 
         if (userMonths.length >= 2) {
-            let labels = userMonths.map(([_, m]) => m.name || '-');
+            let labels = userMonths.map(([id, m]) => getDisplayMonthName(id, m));
             let values = userMonths.map(([id, m]) => {
                 let mTp = 0;
                 (m.expenses || []).forEach(ex => { mTp += (parseFloat(ex.p) || 0); });
@@ -2417,7 +2746,7 @@
             return { labels, values, isRealHistory: true };
         }
 
-        let currentLabel = monthsDB[activeMonthId]?.name || (currentLang === 'ar' ? 'الشهر الحالي' : 'Current');
+        let currentLabel = monthsDB[activeMonthId] ? getDisplayMonthName(activeMonthId, monthsDB[activeMonthId]) : (currentLang === 'ar' ? 'الشهر الحالي' : 'Current');
         let currentVal = Math.round(fallbackRemPlanned);
         return {
             labels: currentLang === 'ar' ? ['أغسطس', 'سبتمبر', 'أكتوبر', currentLabel] : ['Aug', 'Sep', 'Oct', currentLabel],
@@ -2437,7 +2766,7 @@
         if (!sheet) return null;
 
         destroyPdfCharts();
-        let monthTitle = data.m.name || 'Month';
+        let monthTitle = getDisplayMonthName(monthId, data.m);
         let uData = users[currentUser] || { fname: currentUser || 'User', lname: '' };
         let fullName = `${uData.fname || ''} ${uData.lname || ''}`.trim() || currentUser;
 
@@ -2887,14 +3216,18 @@
 
     function openMonth(id) {
         if (!monthsDB[id] || monthsDB[id].isDeleted) return;
+        if (isMonthLockedComingSoon(id, monthsDB[id])) {
+            showHistoryStatusBanner(translations[currentLang].lockedUntil24Msg, 'info');
+            return;
+        }
         currentMonthId = id;
         cardsLocked = true;
-        let nowMonthName = new Date().toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US', { month: 'long', year: 'numeric' });
-        if (!monthsDB[id].name) monthsDB[id].name = nowMonthName;
+        const displayName = getDisplayMonthName(id, monthsDB[id]);
+        monthsDB[id].name = displayName;
         syncMonthsDB();
 
         let prefix = currentLang === 'ar' ? 'نظرة عامة: ' : 'Overview: ';
-        document.getElementById('dash-month-title').innerText = prefix + monthsDB[id].name;
+        document.getElementById('dash-month-title').innerText = prefix + displayName;
         applyCardsLockUI();
         renderTableEdit(); 
         renderTableReadonly(); 
@@ -3003,7 +3336,12 @@
 
     function calcCumulative() {
         let cum = 0;
-        for (let id in monthsDB) { let m = monthsDB[id]; if (m.userId === currentUser && !m.isDeleted) m.expenses.forEach(ex => cum += ((parseFloat(ex.p)||0) - (parseFloat(ex.a)||0))); }
+        for (let id in monthsDB) {
+            let m = monthsDB[id];
+            if (m.userId === currentUser && !m.isDeleted && !isMonthLockedComingSoon(id, m)) {
+                m.expenses.forEach(ex => cum += ((parseFloat(ex.p)||0) - (parseFloat(ex.a)||0)));
+            }
+        }
         document.getElementById('bento-cumulative').innerText = cum.toLocaleString() + " SAR";
     }
 
