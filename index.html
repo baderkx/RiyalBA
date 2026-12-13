@@ -1106,7 +1106,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                     <div>
                         <h2 style="margin: 0;" data-i18n="historyTitle">Monthly History</h2>
-                        <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted);" data-i18n="autoHistoryHint">Months added or updated in Dashboard are saved here automatically.</p>
+                        <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted);" data-i18n="autoHistoryHint">Salary cycle starts on the 26th of each month. You can prepare next month here anytime.</p>
                     </div>
                     <button id="add-next-month-btn" onclick="openAddNextMonthBox()" class="btn btn-primary" style="width: auto; padding: 10px 18px; margin: 0; font-size: 13.5px;" data-i18n="addNextMonthBtn">+ Add Next Month</button>
                 </div>
@@ -1245,6 +1245,7 @@
             budgetUtilizationLabel: "Budget Utilization",
             cardRemainingSuffix: "Remaining",
             cardFullAmountLabel: "Full Balance",
+            cardPlannedLabel: "Planned",
             cardSpentLabel: "Spent",
             cardLeftLabel: "Remaining",
             manageCardsTitle: "Manage Cards",
@@ -1382,6 +1383,7 @@
             budgetUtilizationLabel: "نسبة استهلاك الميزانية",
             cardRemainingSuffix: "المتبقي",
             cardFullAmountLabel: "المبلغ الكامل",
+            cardPlannedLabel: "المخطط له",
             cardSpentLabel: "المنصرف",
             cardLeftLabel: "المتبقي",
             manageCardsTitle: "إدارة البطاقات",
@@ -2082,7 +2084,6 @@
         return d.toLocaleString(lang === 'ar' ? 'ar-SA' : 'en-US', { month: 'long', year: 'numeric' });
     }
 
-    // From day 26 onwards, the salary belongs to the next calendar month's cycle
     function getActiveBudgetCycleInfo(now = new Date()) {
         const y = now.getFullYear();
         const m = now.getMonth();
@@ -2364,7 +2365,6 @@
             }
         }
 
-        // Find the official active month to copy from (completely isolated clone)
         let sourceMonth = null;
         for (let id in monthsDB) {
             let m = monthsDB[id];
@@ -2377,7 +2377,6 @@
             sourceMonth = monthsDB[currentMonthId];
         }
 
-        const uData = users[currentUser] || {};
         let initialData = {
             cards: [],
             expenses: [{ cat: "", p: '', a: '', cardId: '' }],
@@ -2618,7 +2617,6 @@
         if(isNaN(val) || val <= 0 || !currentMonthId || !monthsDB[currentMonthId]) return;
         const m = monthsDB[currentMonthId];
         m.customIncome = val;
-        // Only update global default income if editing the official current/past month, never from an upcoming future month
         if (!isMonthUpcomingBefore26(currentMonthId, m)) {
             users[currentUser].customIncome = val;
         }
@@ -2641,7 +2639,6 @@
         if(isNaN(val) || val < 0 || !currentMonthId || !monthsDB[currentMonthId]) return;
         const m = monthsDB[currentMonthId];
         m.customGoal = val;
-        // Only update global default goal if editing the official current/past month, never from an upcoming future month
         if (!isMonthUpcomingBefore26(currentMonthId, m)) {
             users[currentUser].customGoal = val;
         }
@@ -3860,8 +3857,14 @@
             cardsGrid.innerHTML = '';
             cards.forEach(c => {
                 let fullAmount = parseFloat(c.limit) || 0;
+                let plannedOnCard = 0;
                 let spentOnCard = 0;
-                m.expenses.forEach(ex => { if (ex.cardId === c.id) spentOnCard += (parseFloat(ex.a) || 0); });
+                m.expenses.forEach(ex => {
+                    if (ex.cardId === c.id) {
+                        plannedOnCard += (parseFloat(ex.p) || 0);
+                        spentOnCard += (parseFloat(ex.a) || 0);
+                    }
+                });
                 let remCard = fullAmount - spentOnCard;
                 let colorClass = remCard < 0 ? 'text-red' : 'text-green';
                 cardsGrid.innerHTML += `
@@ -3875,6 +3878,10 @@
                             <div class="card-detail-row">
                                 <span>${translations[currentLang].cardFullAmountLabel}</span>
                                 <span>${fullAmount.toLocaleString()} SAR</span>
+                            </div>
+                            <div class="card-detail-row">
+                                <span>${translations[currentLang].cardPlannedLabel}</span>
+                                <span style="color: var(--brand-blue);">${plannedOnCard.toLocaleString()} SAR</span>
                             </div>
                             <div class="card-detail-row">
                                 <span>${translations[currentLang].cardSpentLabel}</span>
