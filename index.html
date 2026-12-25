@@ -255,6 +255,10 @@
             border-style: dashed;
             border-color: #93C5FD;
         }
+        .history-month-card.locked-month-card {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+        }
         .coming-soon-badge {
             display: inline-flex;
             align-items: center;
@@ -281,6 +285,19 @@
             border-radius: 999px;
             margin-inline-start: 8px;
         }
+        .locked-month-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #E2E8F0;
+            color: #334155;
+            border: 1px solid #CBD5E1;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-inline-start: 8px;
+        }
         .preview-soon-banner {
             display: flex;
             align-items: center;
@@ -290,6 +307,21 @@
             background: #FEF3C7;
             border: 1px solid #FDE68A;
             color: #92400E;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .locked-month-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #334155;
             padding: 12px 16px;
             border-radius: 12px;
             font-size: 13px;
@@ -312,7 +344,6 @@
         .btn-delete-month { background: #FEE2E2; color: var(--danger); border: 1px solid #FCA5A5; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
         .btn-delete-month:hover { background: var(--danger); color: #FFFFFF; }
 
-        /* Popup Modal for Previous Month Summary on the 26th */
         .summary-popup-overlay {
             position: fixed;
             inset: 0;
@@ -390,21 +421,9 @@
             border: 1px solid transparent;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
-        .site-toast-success {
-            background: #ECFDF5;
-            border-color: #6EE7B7;
-            color: #065F46;
-        }
-        .site-toast-error {
-            background: #FEF2F2;
-            border-color: #FCA5A5;
-            color: #991B1B;
-        }
-        .site-toast-info {
-            background: #EFF6FF;
-            border-color: #93C5FD;
-            color: #1E40AF;
-        }
+        .site-toast-success { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+        .site-toast-error { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+        .site-toast-info { background: #EFF6FF; border-color: #93C5FD; color: #1E40AF; }
 
         .whatsapp-setting-box {
             background: #F0FDF4;
@@ -445,10 +464,7 @@
             margin-bottom: 4px;
         }
         .wa-schedule-box select,
-        .wa-schedule-box input[type="time"] {
-            padding: 9px 10px;
-            font-size: 13px;
-        }
+        .wa-schedule-box input[type="time"] { padding: 9px 10px; font-size: 13px; }
         .otp-verify-box {
             background: #FFFFFF;
             border: 1px dashed #22C55E;
@@ -509,147 +525,27 @@
             justify-content: space-between;
             gap: 10px;
             font-family: 'Inter', 'Cairo', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: geometricPrecision;
             overflow: hidden;
         }
-        .pdf-top-header {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            padding: 0 2px;
-            gap: 14px;
-            flex-shrink: 0;
-        }
-        .pdf-logo-3-left {
-            width: 34px;
-            height: 34px;
-            background: transparent !important;
-            border: none;
-            box-shadow: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .pdf-user-name-only {
-            justify-self: end;
-            font-size: 13px;
-            font-weight: 800;
-            color: #0F172A;
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            padding: 0;
-            white-space: nowrap;
-        }
+        .pdf-top-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; flex-shrink: 0; }
+        .pdf-logo-3-left { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .pdf-user-name-only { justify-self: end; font-size: 13px; font-weight: 800; color: #0F172A; white-space: nowrap; }
         .pdf-center-title { text-align: center; }
         .pdf-center-title h2 { margin: 0; font-size: 18px; font-weight: 600; color: #0F172A; line-height: 1.2; }
         .pdf-center-title p { margin: 2px 0 0; font-size: 10.5px; font-weight: 600; color: #475569; line-height: 1.2; }
-
-        .pdf-hero-grid {
-            display: grid;
-            grid-template-columns: 0.92fr 1.08fr 1.12fr;
-            gap: 10px;
-            align-items: stretch;
-            flex-shrink: 0;
-        }
-        .pdf-kpi-col {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 5px;
-        }
-        .pdf-kpi-card {
-            border: 1.5px solid #94A3B8;
-            background: #F8FAFC;
-            border-radius: 9px;
-            padding: 6px 11px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-        .pdf-kpi-card small { font-size: 9px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.3px; }
+        .pdf-hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr 1.12fr; gap: 10px; align-items: stretch; flex-shrink: 0; }
+        .pdf-kpi-col { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
+        .pdf-kpi-card { border: 1.5px solid #94A3B8; background: #F8FAFC; border-radius: 9px; padding: 6px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .pdf-kpi-card small { font-size: 9px; font-weight: 800; color: #334155; text-transform: uppercase; }
         .pdf-kpi-card strong { font-size: 13px; font-weight: 800; color: #0F172A; }
-
-        .pdf-side-card {
-            border: 1.5px solid #94A3B8;
-            background: #F8FAFC;
-            border-radius: 11px;
-            padding: 9px 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 5px;
-        }
-        .pdf-side-card h4 {
-            margin: 0;
-            font-size: 12px;
-            font-weight: 800;
-            color: #0F172A;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .pdf-insight-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            background: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            border-radius: 7px;
-            padding: 4px 8px;
-            font-size: 10px;
-            font-weight: 700;
-        }
-        .pdf-insight-row span:first-child { color: #334155; white-space: nowrap; }
-        .pdf-insight-row span:last-child { color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-        .pdf-charts-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            flex: 1;
-            min-height: 0;
-        }
-        .pdf-panel {
-            border: 1.5px solid #94A3B8;
-            border-radius: 11px;
-            padding: 9px 11px;
-            background: #FFFFFF;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 4px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-            min-height: 0;
-        }
-        .pdf-panel h5 {
-            margin: 0;
-            font-size: 11.5px;
-            font-weight: 800;
-            color: #0F172A;
-            letter-spacing: -0.1px;
-            flex-shrink: 0;
-        }
+        .pdf-side-card { border: 1.5px solid #94A3B8; background: #F8FAFC; border-radius: 11px; padding: 9px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
+        .pdf-side-card h4 { margin: 0; font-size: 12px; font-weight: 800; color: #0F172A; }
+        .pdf-insight-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 7px; padding: 4px 8px; font-size: 10px; font-weight: 700; }
+        .pdf-charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; }
+        .pdf-panel { border: 1.5px solid #94A3B8; border-radius: 11px; padding: 9px 11px; background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-height: 0; }
+        .pdf-panel h5 { margin: 0; font-size: 11.5px; font-weight: 800; color: #0F172A; flex-shrink: 0; }
         .pdf-canvas-box { position: relative; flex: 1; min-height: 145px; max-height: 175px; width: 100%; }
-
-        .pdf-footer-bar {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding-top: 2px;
-            font-size: 10px;
-            font-weight: 600;
-            color: #64748B;
-            flex-shrink: 0;
-        }
+        .pdf-footer-bar { display: flex; justify-content: center; align-items: center; padding-top: 2px; font-size: 10px; font-weight: 600; color: #64748B; flex-shrink: 0; }
 
         footer { background: var(--brand-dark); color: white; padding: 25px 20px 15px; margin-top: auto; width: 100%; box-sizing: border-box; }
         .footer-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 15px; flex-wrap: wrap; gap: 15px; }
@@ -675,22 +571,6 @@
             .mobile-header-user { display: flex !important; align-items: center; gap: 8px; }
             .mobile-lang-setting { display: block !important; }
             .nav-links .lang-toggle-btn { display: none; }
-        }
-
-        @media print {
-            body * { visibility: hidden !important; }
-            #pdf-export-stage, #pdf-export-stage * { visibility: visible !important; }
-            #pdf-export-stage {
-                position: fixed !important;
-                left: 0 !important;
-                top: 0 !important;
-                width: 100% !important;
-                height: 100% !important;
-                opacity: 1 !important;
-                z-index: 999999 !important;
-                background: #FFFFFF !important;
-            }
-            @page { size: A4 landscape; margin: 0; }
         }
     </style>
 </head>
@@ -735,7 +615,7 @@
             <div style="margin-top: 22px;"><button onclick="switchLanguage()" class="lang-toggle-btn" id="auth-lang-btn">عربي / English</button></div>
         </div>
 
-        <!-- Onboarding Card (Asks Age & Gender once after Google Login) -->
+        <!-- Onboarding Card -->
         <div id="onboarding-form" class="auth-card hidden">
             <div class="auth-logo-box" style="margin-bottom: 14px;">
                 <div class="oikonomia-logo-1" style="color: #000000;">
@@ -780,7 +660,7 @@
         </div>
     </div>
 
-    <!-- Previous Month Summary Popup Modal (Shown on the 26th) -->
+    <!-- Previous Month Summary Popup Modal -->
     <div id="prev-month-summary-modal" class="summary-popup-overlay hidden" role="dialog" aria-modal="true">
         <div class="summary-popup-card">
             <div class="popup-done-icon">
@@ -845,10 +725,14 @@
                     <div id="dashboard-date-badge" class="date-badge">Loading date...</div>
                 </div>
 
-                <!-- Banner shown when user opens/edits the upcoming month before the 26th -->
                 <div id="upcoming-preview-banner" class="preview-soon-banner hidden">
-                    <span id="upcoming-preview-text">⏳ You are editing an upcoming month. It will be officially displayed on the 26th.</span>
-                    <button type="button" onclick="returnToOfficialActiveMonth()" class="btn btn-secondary" style="width: auto; margin: 0; padding: 6px 14px; font-size: 12.5px;" data-i18n="backToCurrentMonthBtn">Back to Active Month</button>
+                    <span id="upcoming-preview-text">⏳ You are editing an upcoming month.</span>
+                    <button type="button" onclick="returnToOfficialActiveMonth()" class="btn btn-secondary" style="width: auto; margin: 0; padding: 6px 14px; font-size: 12.5px;" data-i18n="backToCurrentMonthBtn">Back to Official Month</button>
+                </div>
+
+                <div id="locked-month-banner" class="locked-month-banner hidden">
+                    <span id="locked-month-text">🔒 This month is closed and locked (view-only).</span>
+                    <button type="button" onclick="returnToOfficialActiveMonth()" class="btn btn-secondary" style="width: auto; margin: 0; padding: 6px 14px; font-size: 12.5px;" data-i18n="backToCurrentMonthBtn">Back to Official Month</button>
                 </div>
 
                 <div class="summary-boxes-grid">
@@ -857,7 +741,7 @@
                             <div class="summary-metric-tile">
                                 <div style="display: flex; justify-content: space-between; align-items: center;">
                                     <p style="margin:0;" data-i18n="kpiIncome">Total Income</p>
-                                    <span onclick="toggleIncomeEdit()" style="cursor: pointer;">✏️</span>
+                                    <span id="edit-income-icon" onclick="toggleIncomeEdit()" style="cursor: pointer;">✏️</span>
                                 </div>
                                 <h3 id="kpi-income" style="color: var(--success);">0 SAR</h3>
                                 <div id="income-edit-box" class="hidden" style="margin-top: 6px;">
@@ -920,7 +804,7 @@
                     <div class="card" style="margin:0;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                             <h3 style="margin:0;" data-i18n="finGoals">Financial Goals</h3>
-                            <span onclick="toggleGoalEdit()" style="cursor: pointer;" title="Edit Target">✏️</span>
+                            <span id="edit-goal-icon" onclick="toggleGoalEdit()" style="cursor: pointer;" title="Edit Target">✏️</span>
                         </div>
                         <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;"><span data-i18n="monthlyTarget">Monthly Savings Target</span><span id="goal-target-text">1,000 SAR</span></div>
                         <div id="goal-edit-box" class="hidden" style="margin-bottom: 10px;">
@@ -946,7 +830,7 @@
                         <h3 style="margin:0;" data-i18n="transactionsTitle">Transactions</h3>
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                             <button onclick="toggleAddCardBox()" id="toggle-add-card-btn" class="btn" style="width: auto; padding: 10px 16px; margin:0; border-radius:6px; background: var(--bg-light); border: 1px solid var(--brand-blue); color: var(--brand-blue);" data-i18n="addCardBtn">+ Add Card</button>
-                            <button onclick="unlockCardsAndEditData()" class="btn btn-primary" style="width: auto; padding: 10px 20px; margin:0; border-radius:6px;" data-i18n="editDataBtn">Edit Data</button>
+                            <button onclick="unlockCardsAndEditData()" id="dash-edit-data-btn" class="btn btn-primary" style="width: auto; padding: 10px 20px; margin:0; border-radius:6px;" data-i18n="editDataBtn">Edit Data</button>
                         </div>
                     </div>
 
@@ -1049,6 +933,12 @@
                         </div>
                         <div><strong data-i18n="emailLabel">Google Email Address</strong><input type="email" id="edit-prof-email" disabled></div>
 
+                        <div>
+                            <strong data-i18n="salaryDayLabel">Salary / Reward Day (Cycle Start)</strong>
+                            <select id="edit-prof-salary-day" disabled style="margin-top:6px;"></select>
+                            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;" data-i18n="salaryDayHint">New months open automatically on this day, and previous months become locked (view-only).</div>
+                        </div>
+
                         <div class="whatsapp-setting-box">
                             <div>
                                 <strong data-i18n="phoneLabel">Phone Number (WhatsApp)</strong>
@@ -1106,12 +996,11 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                     <div>
                         <h2 style="margin: 0;" data-i18n="historyTitle">Monthly History</h2>
-                        <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted);" data-i18n="autoHistoryHint">Salary cycle starts on the 26th of each month. You can prepare next month here anytime.</p>
+                        <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted);" data-i18n="autoHistoryHint">Each month is completely independent. Previous cycles lock automatically on your salary day.</p>
                     </div>
                     <button id="add-next-month-btn" onclick="openAddNextMonthBox()" class="btn btn-primary" style="width: auto; padding: 10px 18px; margin: 0; font-size: 13.5px;" data-i18n="addNextMonthBtn">+ Add Next Month</button>
                 </div>
 
-                <!-- Box for Adding Next Month -->
                 <div id="add-next-month-box" class="next-month-modal-box hidden">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px;">
                         <strong style="font-size: 15px; color: var(--brand-dark);" id="next-month-box-title">Add Next Month</strong>
@@ -1280,7 +1169,6 @@
             monthlyTarget: "Monthly Savings Target",
             remDebts: "Remaining Debts",
             transactionsTitle: "Transactions",
-            noTransactionsMsg: "No transactions recorded for this month.",
             editDataBtn: "Edit Data",
             thCat: "Category",
             thPlanned: "Planned",
@@ -1301,6 +1189,8 @@
             ageLabel: "Age",
             genderLabel: "Gender",
             emailLabel: "Google Email Address",
+            salaryDayLabel: "Salary / Reward Day (Cycle Start)",
+            salaryDayHint: "New months open automatically on this day, and previous months become locked (view-only).",
             phoneLabel: "Phone Number (WhatsApp)",
             sendOtpBtn: "Send Code",
             verifyOtpBtn: "Verify",
@@ -1325,18 +1215,20 @@
             saveChangesBtn: "Save Changes",
             logoutBtn: "Logout",
             historyTitle: "Monthly History",
-            autoHistoryHint: "Salary cycle starts on the 26th of each month. You can prepare next month here anytime.",
+            autoHistoryHint: "Each month is completely independent. Previous cycles lock automatically on your salary day.",
             noMonthsInHistory: "No saved months yet. Open Dashboard to start a month automatically.",
             addNextMonthBtn: "+ Add Next Month",
             copyPlannedOnlyBtn: "Copy Categories & Planned (Reset Actual)",
             startEmptyMonthBtn: "Start Empty Month",
-            comingSoonBadge: "⏳ Coming Soon (Official on the 26th)",
-            activeMonthBadge: "✅ Official Active Month",
-            officialOn26Sub: "Editable now • Official display on the 26th",
+            comingSoonBadge: "⏳ Upcoming",
+            activeMonthBadge: "✅ Active Month",
+            lockedMonthBadge: "🔒 Locked (View Only)",
+            lockedMonthBannerText: "🔒 This month is closed and locked because its salary cycle ended. View & PDF only.",
+            officialOn26Sub: "Independent upcoming month • Editable now",
             backToCurrentMonthBtn: "Back to Official Month",
             popupDoneBtn: "Done",
-            nextMonthAlreadyExistsMsg: "Next month is already added in History.",
-            nextMonthAddedSuccessMsg: "✅ Next month added! You can open & edit it now, and it becomes official on the 26th.",
+            nextMonthAlreadyExistsMsg: "This upcoming month is already in History.",
+            nextMonthAddedSuccessMsg: "✅ Upcoming month added independently!",
             pdfBtn: "PDF Report",
             waSendBtn: "Send WhatsApp",
             waSending: "Sending...",
@@ -1344,9 +1236,10 @@
             deleteBtn: "Delete",
             confirmDeleteMonth: "Are you sure you want to delete this month?",
             openBtn: "Open / Edit",
+            viewOnlyBtn: "View Only",
             aboutSub: "Your ultimate intelligent partner for personal budgeting and analytics.",
             overviewTitle: "Platform Overview",
-            overviewDesc: "Oikonomia is a comprehensive personal finance platform built to give you clear monthly visibility and disciplined control over your money. It combines income and net-balance tracking, planned-versus-actual category budgeting, multi-card balance and spending monitoring, monthly savings goal tracking, smart overspending alerts, historical month archiving, and one-click landscape PDF reports with cloud sync.",
+            overviewDesc: "Oikonomia is a comprehensive personal finance platform built to give you clear monthly visibility and disciplined control over your money.",
             devTitle: "Created & Developed By",
             devName: "Bader Khalid Almalki",
             linkedinBtn: "🔗 LinkedIn Profile",
@@ -1418,7 +1311,6 @@
             monthlyTarget: "هدف الادخار الشهري",
             remDebts: "الديون المتبقية",
             transactionsTitle: "معاملات الشهر",
-            noTransactionsMsg: "لا توجد معاملات مسجلة لهذا الشهر.",
             editDataBtn: "تعديل البيانات",
             thCat: "الفئة",
             thPlanned: "المخطط له",
@@ -1439,6 +1331,8 @@
             ageLabel: "العمر",
             genderLabel: "الجنس",
             emailLabel: "البريد الإلكتروني (Google)",
+            salaryDayLabel: "يوم نزول الراتب أو المكافأة (بداية الدورة)",
+            salaryDayHint: "يُفتح الشهر الجديد تلقائياً في هذا اليوم، وتُقفل الأشهر السابقة للعرض فقط.",
             phoneLabel: "رقم الجوال (واتساب)",
             sendOtpBtn: "إرسال رمز التحقق",
             verifyOtpBtn: "تأكيد الرمز",
@@ -1463,18 +1357,20 @@
             saveChangesBtn: "حفظ التعديلات",
             logoutBtn: "تسجيل الخروج",
             historyTitle: "سجل الأشهر",
-            autoHistoryHint: "دورة الراتب تبدأ يوم 26 من كل شهر. يمكنك إضافة وتعديل الشهر القادم من هنا في أي وقت.",
+            autoHistoryHint: "كل شهر مستقل تماماً عن الآخر. تُقفل الأشهر السابقة تلقائياً في يوم نزول الراتب المحدد.",
             noMonthsInHistory: "لا توجد أشهر محفوظة حالياً. افتح الداش بورد ليتم إنشاء الشهر تلقائياً.",
-            addNextMonthBtn: "+ إضافة الشهر القادم",
+            addNextMonthBtn: "+ إضافة شهر قادم",
             copyPlannedOnlyBtn: "نسخ الفئات والمخطط له (تصفير الفعلي)",
             startEmptyMonthBtn: "بدء شهر فارغ",
-            comingSoonBadge: "⏳ قريباً (يُعرض رسمياً يوم 26)",
-            activeMonthBadge: "✅ الشهر الرسمي الحالي",
-            officialOn26Sub: "قابل للفتح والتعديل الآن • يُعرض رسمياً في الرئيسية يوم 26",
+            comingSoonBadge: "⏳ قادم",
+            activeMonthBadge: "✅ الشهر الحالي",
+            lockedMonthBadge: "🔒 مقفل (عرض فقط)",
+            lockedMonthBannerText: "🔒 هذا الشهر مغلق ومقفل لانتهاء دورة الراتب الخاصة به. المشاهدة وتصدير PDF فقط.",
+            officialOn26Sub: "شهر مستقل • قابل للتعديل الآن",
             backToCurrentMonthBtn: "العودة للشهر الرسمي الحالي",
             popupDoneBtn: "تم",
-            nextMonthAlreadyExistsMsg: "الشهر القادم مضاف مسبقاً في السجل.",
-            nextMonthAddedSuccessMsg: "✅ تم إضافة الشهر القادم! يمكنك فتحه وتعديله الآن، وسيُعرض رسمياً يوم 26.",
+            nextMonthAlreadyExistsMsg: "هذا الشهر القادم مضاف مسبقاً في السجل.",
+            nextMonthAddedSuccessMsg: "✅ تم إضافة الشهر القادم بشكل مستقل!",
             pdfBtn: "تقرير PDF",
             waSendBtn: "إرسال واتساب",
             waSending: "جاري الإرسال...",
@@ -1482,9 +1378,10 @@
             deleteBtn: "حذف",
             confirmDeleteMonth: "هل أنت متأكد من حذف هذا الشهر؟",
             openBtn: "فتح / تعديل",
+            viewOnlyBtn: "عرض فقط",
             aboutSub: "شريكك الذكي لإدارة ومراقبة ميزانيتك الشخصية بكل سهولة واحترافية.",
             overviewTitle: "فكرة المنصة والهدف",
-            overviewDesc: "صُممت منصة Oikonomia لتمنحك رؤية مالية شهرية واضحة وتحكماً دقيقاً في ميزانيتك الشخصية؛ فهي تجمع بين متابعة الدخل والصافي، ومقارنة المخطط بالفعلي لكل فئة، وإدارة أرصدة البطاقات ومصروفاتها، وقياس التقدم نحو هدف الادخار الشهري، وتقديم تنبيهات استباقية عند الاقتراب من الحد أو تجاوزه، مع حفظ سجل الأشهر ومزامنته سحابياً وتصدير تقارير PDF متكاملة.",
+            overviewDesc: "صُممت منصة Oikonomia لتمنحك رؤية مالية شهرية واضحة وتحكماً دقيقاً في ميزانيتك الشخصية.",
             devTitle: "تم التطوير بواسطة",
             devName: "Bader Khalid Almalki",
             linkedinBtn: "🔗 حساب لينكد إن",
@@ -1515,7 +1412,6 @@
         return list;
     }
 
-    const SALARY_CYCLE_START_DAY = 26;
     const AUTO_LOGOUT_IDLE_MS = 8 * 60 * 1000;
     const LAST_ACTIVE_STORAGE_KEY = 'RiyalBA_lastActiveAt';
 
@@ -1540,21 +1436,37 @@
     let donutChart = null, barChart = null, lineDaily = null, lineHistory = null, gaugeChart = null, cardSpendingChart = null, efficiencyChart = null;
     let pdfChartsInstances = [];
 
-    function getMonthIncomeValue(monthObj, tp) {
+    function getUserSalaryDay() {
         const uData = users[currentUser] || {};
+        const d = parseInt(uData.salaryDay, 10);
+        if (!isNaN(d) && d >= 1 && d <= 28) return d;
+        return 26;
+    }
+
+    function populateSalaryDayDropdown() {
+        const sel = document.getElementById('edit-prof-salary-day');
+        if (!sel) return;
+        const currentVal = String(getUserSalaryDay());
+        sel.innerHTML = '';
+        for (let d = 1; d <= 28; d++) {
+            const label = currentLang === 'ar' ? `يوم ${d} من كل شهر` : `Day ${d} of every month`;
+            sel.innerHTML += `<option value="${d}">${label}</option>`;
+        }
+        sel.value = currentVal;
+    }
+
+    // عزل كامل: قراءة الدخل والهدف من الشهر نفسه فقط بدون التأثير على الأشهر الأخرى
+    function getMonthIncomeValue(monthObj, tp) {
         if (monthObj && monthObj.customIncome !== undefined && monthObj.customIncome !== null && Number(monthObj.customIncome) > 0) {
             return Number(monthObj.customIncome);
         }
-        if (uData.customIncome > 0) return Number(uData.customIncome);
         return tp > 0 ? tp * 1.2 : 5000;
     }
 
     function getMonthGoalValue(monthObj) {
-        const uData = users[currentUser] || {};
         if (monthObj && monthObj.customGoal !== undefined && monthObj.customGoal !== null && !isNaN(Number(monthObj.customGoal))) {
             return Number(monthObj.customGoal);
         }
-        if (uData && uData.customGoal !== undefined) return Number(uData.customGoal);
         return 1000;
     }
 
@@ -1572,9 +1484,7 @@
             const allowDecimal = el.type === 'number' && el.step === 'any';
             if (allowDecimal && e.key === '.' && !String(el.value).includes('.')) return;
 
-            if (!/^[0-9]$/.test(e.key)) {
-                e.preventDefault();
-            }
+            if (!/^[0-9]$/.test(e.key)) e.preventDefault();
         });
 
         document.addEventListener('input', function(e) {
@@ -1666,14 +1576,8 @@
     }
 
     function stopIdleSecurityMonitor() {
-        if (idleLogoutTimer) {
-            clearTimeout(idleLogoutTimer);
-            idleLogoutTimer = null;
-        }
-        if (autoReportCheckInterval) {
-            clearInterval(autoReportCheckInterval);
-            autoReportCheckInterval = null;
-        }
+        if (idleLogoutTimer) { clearTimeout(idleLogoutTimer); idleLogoutTimer = null; }
+        if (autoReportCheckInterval) { clearInterval(autoReportCheckInterval); autoReportCheckInterval = null; }
     }
 
     async function executeIdleSecurityLogout() {
@@ -1682,9 +1586,7 @@
         autoLoggedOutOnIdle = true;
         stopIdleSecurityMonitor();
         clearUserLocalCache();
-        currentUser = null;
-        firebaseUid = null;
-        pendingGoogleUser = null;
+        currentUser = null; firebaseUid = null; pendingGoogleUser = null;
 
         document.getElementById('app-wrapper').classList.add('hidden');
         document.getElementById('auth-wrapper').classList.remove('hidden');
@@ -1699,23 +1601,18 @@
     function resetIdleLogoutTimer(forceWrite = false) {
         if (!currentUser && !firebaseUid) return;
         if (isSigningInWithPopup || autoLoggedOutOnIdle) return;
-
         const now = Date.now();
         const savedLast = Number(localStorage.getItem(LAST_ACTIVE_STORAGE_KEY) || 0);
         if (savedLast > 0 && (now - savedLast) >= AUTO_LOGOUT_IDLE_MS) {
             executeIdleSecurityLogout();
             return;
         }
-
         if (forceWrite || (now - lastActivityWriteTs) >= 5000) {
             localStorage.setItem(LAST_ACTIVE_STORAGE_KEY, String(now));
             lastActivityWriteTs = now;
         }
-
         if (idleLogoutTimer) clearTimeout(idleLogoutTimer);
-        idleLogoutTimer = setTimeout(() => {
-            executeIdleSecurityLogout();
-        }, AUTO_LOGOUT_IDLE_MS);
+        idleLogoutTimer = setTimeout(() => executeIdleSecurityLogout(), AUTO_LOGOUT_IDLE_MS);
     }
 
     ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(evtName => {
@@ -1769,7 +1666,6 @@
         let nameParts = (user.displayName || '').trim().split(/\s+/);
         let defaultFname = nameParts[0] || (user.email ? user.email.split('@')[0] : 'User');
         let defaultLname = nameParts.slice(1).join(' ');
-
         const cloudProf = (cloudData && cloudData.profile) ? cloudData.profile : null;
 
         if (!cloudData || !hasValidDemographics(cloudProf)) {
@@ -1802,6 +1698,7 @@
         const normalizedPhone = normalizeWhatsAppPhone(cloudProf.phone || '');
         const mergedProf = {
             ...cloudProf,
+            salaryDay: parseInt(cloudProf.salaryDay, 10) || 26,
             phone: normalizedPhone,
             waPhoneVerified: Boolean(normalizedPhone && cloudProf.waPhoneVerified && cloudProf.verifiedPhone === normalizedPhone),
             verifiedPhone: normalizedPhone && cloudProf.waPhoneVerified ? normalizedPhone : '',
@@ -1822,9 +1719,7 @@
     window.addEventListener('riyalba:signed-out', function() {
         stopIdleSecurityMonitor();
         clearUserLocalCache();
-        firebaseUid = null;
-        pendingGoogleUser = null;
-        currentUser = null;
+        firebaseUid = null; pendingGoogleUser = null; currentUser = null;
         document.getElementById('app-wrapper').classList.add('hidden');
         document.getElementById('auth-wrapper').classList.remove('hidden');
         document.getElementById('login-form').classList.remove('hidden');
@@ -1852,12 +1747,9 @@
 
         users = {
             [currentUser]: {
-                fname,
-                lname,
-                age,
-                gender,
-                email,
-                phone: phone,
+                fname, lname, age, gender, email,
+                salaryDay: 26,
+                phone,
                 verifiedPhone: '',
                 waPhoneVerified: false,
                 waAutoReport: false,
@@ -1865,8 +1757,6 @@
                 waAutoTime: '20:00',
                 waLastAutoSentMonth: '',
                 acknowledgedRolloverKey: '',
-                customIncome: 0,
-                customGoal: 1000,
                 photo,
                 profileCompleted: true
             }
@@ -1918,9 +1808,8 @@
         const currentInputPhone = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone')?.value.trim() || uData.phone || '');
         const isCurrentVerified = Boolean(currentInputPhone && uData.waPhoneVerified && uData.verifiedPhone === currentInputPhone);
 
-        if (isCurrentVerified) {
-            sendOtpBtn.classList.add('hidden');
-        } else {
+        if (isCurrentVerified) sendOtpBtn.classList.add('hidden');
+        else {
             sendOtpBtn.classList.remove('hidden');
             sendOtpBtn.disabled = profileLocked;
         }
@@ -1949,24 +1838,16 @@
             statusEl.innerText = translations[currentLang].waOtpInvalidMsg;
             return;
         }
-
         if (verifyBtn) verifyBtn.disabled = true;
 
         try {
             const response = await fetch(WHATSAPP_VERIFY_OTP_ENDPOINT, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    phone: currentPhone,
-                    code: entered,
-                    uid: firebaseUid || currentUser || null
-                })
+                body: JSON.stringify({ phone: currentPhone, code: entered, uid: firebaseUid || currentUser || null })
             });
-
             const data = await response.json();
-            if (!response.ok || !data.ok || !data.verified) {
-                throw new Error(data.error || 'Verification failed');
-            }
+            if (!response.ok || !data.ok || !data.verified) throw new Error(data.error || 'Verification failed');
 
             const uData = users[currentUser];
             uData.phone = currentPhone;
@@ -1984,7 +1865,6 @@
             statusEl.style.color = '#15803D';
             statusEl.innerText = translations[currentLang].waVerified;
         } catch (err) {
-            console.error('Verify OTP Error:', err);
             statusEl.style.display = 'block';
             statusEl.style.color = 'var(--danger)';
             statusEl.innerText = translations[currentLang].waOtpInvalidMsg;
@@ -2005,6 +1885,7 @@
         enforceNumericOnlyInputs();
         applyLanguage(currentLang);
         populateAgeDropdowns();
+        populateSalaryDayDropdown();
         populateWaScheduleDayDropdown();
         updateDashboardDate();
         document.getElementById('auth-wrapper').classList.remove('hidden');
@@ -2016,6 +1897,7 @@
         localStorage.setItem('RiyalBA_lang', currentLang);
         applyLanguage(currentLang);
         populateAgeDropdowns();
+        populateSalaryDayDropdown();
         populateWaScheduleDayDropdown();
         applyProfileLockUI();
         if (currentUser && users[currentUser]) {
@@ -2025,7 +1907,7 @@
         }
         updateDashboardDate();
         loadHistory();
-        if(currentMonthId) openMonth(currentMonthId);
+        if (currentMonthId) openMonth(currentMonthId);
     }
 
     function applyLanguage(lang) {
@@ -2037,44 +1919,40 @@
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
             let key = el.getAttribute('data-i18n');
-            if(translations[lang][key]) el.innerText = translations[lang][key];
+            if (translations[lang][key]) el.innerText = translations[lang][key];
         });
-
         document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
             let key = el.getAttribute('data-i18n-placeholder');
-            if(translations[lang][key]) el.setAttribute('placeholder', translations[lang][key]);
+            if (translations[lang][key]) el.setAttribute('placeholder', translations[lang][key]);
         });
     }
 
     function populateAgeDropdowns() {
         [document.getElementById('onb-age'), document.getElementById('edit-prof-age')].forEach(sel => {
-            if(!sel) return;
+            if (!sel) return;
             let currentVal = sel.value;
             sel.innerHTML = `<option value="" disabled selected>${currentLang === 'ar' ? 'العمر' : 'Age'}</option>`;
-            for(let i = 12; i <= 80; i++) sel.innerHTML += `<option value="${i}">${i} ${currentLang === 'ar' ? 'سنة' : 'years'}</option>`;
-            if(currentVal) sel.value = currentVal;
+            for (let i = 12; i <= 80; i++) sel.innerHTML += `<option value="${i}">${i} ${currentLang === 'ar' ? 'سنة' : 'years'}</option>`;
+            if (currentVal) sel.value = currentVal;
         });
     }
 
     function getLongFormattedDate() {
         let now = new Date();
-        let options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        return now.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', options);
+        return now.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     }
 
     function updateDashboardDate() {
         let dateEl = document.getElementById('dashboard-date-badge');
-        if(dateEl) dateEl.innerText = getLongFormattedDate();
+        if (dateEl) dateEl.innerText = getLongFormattedDate();
     }
 
     function syncMonthsDB() {
         pushStateToCloud();
-        if (document.getElementById('page-history')?.classList.contains('active')) {
-            loadHistory();
-        }
+        if (document.getElementById('page-history')?.classList.contains('active')) loadHistory();
     }
 
-    // --- Salary Cycle Helpers (Starts on the 26th of each month) ---
+    // --- Salary / Reward Cycle Helpers ---
     function getMonthKeyFromDate(d) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
@@ -2088,7 +1966,8 @@
         const y = now.getFullYear();
         const m = now.getMonth();
         const day = now.getDate();
-        if (day >= SALARY_CYCLE_START_DAY) {
+        const startDay = getUserSalaryDay();
+        if (day >= startDay) {
             const targetDate = new Date(y, m + 1, 1);
             return {
                 year: targetDate.getFullYear(),
@@ -2105,9 +1984,18 @@
         };
     }
 
+    // يأخذ آخر شهر موجود في السجل ويضيف الشهر الذي يليه بلا حدود
     function getNextCycleInfo(now = new Date()) {
         const active = getActiveBudgetCycleInfo(now);
-        const nextDate = new Date(active.year, active.monthIndex + 1, 1);
+        let maxKey = active.monthKey;
+        for (let id in monthsDB) {
+            const m = monthsDB[id];
+            if (!m || m.userId !== currentUser || m.isDeleted) continue;
+            const k = resolveMonthKeyForRecord(id, m);
+            if (k && k > maxKey) maxKey = k;
+        }
+        const [yStr, mStr] = maxKey.split('-');
+        const nextDate = new Date(parseInt(yStr, 10), parseInt(mStr, 10), 1);
         return {
             year: nextDate.getFullYear(),
             monthIndex: nextDate.getMonth(),
@@ -2126,11 +2014,19 @@
         return null;
     }
 
-    function isMonthUpcomingBefore26(id, m) {
+    function isMonthUpcoming(id, m) {
         const active = getActiveBudgetCycleInfo(new Date());
         const mKey = resolveMonthKeyForRecord(id, m);
         if (!mKey) return false;
         return mKey > active.monthKey;
+    }
+
+    // قفل الأشهر السابقة تلقائياً بمجرد دخول موعد الراتب الجديد
+    function isMonthLocked(id, m) {
+        const active = getActiveBudgetCycleInfo(new Date());
+        const mKey = resolveMonthKeyForRecord(id, m);
+        if (!mKey) return false;
+        return mKey < active.monthKey;
     }
 
     function getDisplayMonthName(id, m) {
@@ -2143,13 +2039,12 @@
     }
 
     function clonePlannedOnlyFromMonth(sourceMonth) {
-        const uData = users[currentUser] || {};
         if (!sourceMonth) {
             return {
                 cards: [],
                 expenses: [{ cat: "", p: '', a: '', cardId: '' }],
-                customIncome: uData.customIncome > 0 ? Number(uData.customIncome) : 0,
-                customGoal: uData.customGoal !== undefined ? Number(uData.customGoal) : 1000
+                customIncome: 0,
+                customGoal: 1000
             };
         }
         const clonedCards = (sourceMonth.cards || []).map(c => ({
@@ -2166,9 +2061,7 @@
                 a: 0,
                 cardId: String(ex.cardId || '')
             }));
-        if (clonedExpenses.length === 0) {
-            clonedExpenses.push({ cat: "", p: '', a: '', cardId: '' });
-        }
+        if (clonedExpenses.length === 0) clonedExpenses.push({ cat: "", p: '', a: '', cardId: '' });
         return {
             cards: clonedCards,
             expenses: clonedExpenses,
@@ -2196,34 +2089,19 @@
     function showPreviousMonthSummaryPopup(prevEntry, newCycleKey) {
         const modal = document.getElementById('prev-month-summary-modal');
         if (!modal || !prevEntry) return;
-
         const summary = getMonthSummaryData(prevEntry.id);
         const prevName = getDisplayMonthName(prevEntry.id, prevEntry.month);
 
-        const titleEl = document.getElementById('popup-prev-month-title');
-        const subEl = document.getElementById('popup-prev-month-sub');
-        const incEl = document.getElementById('popup-prev-income');
-        const expEl = document.getElementById('popup-prev-expenses');
+        document.getElementById('popup-prev-month-title').innerText = currentLang === 'ar' ? `ملخص شهر ${prevName}` : `${prevName} Summary`;
+        document.getElementById('popup-prev-month-sub').innerText = currentLang === 'ar'
+            ? 'تم إغلاق دورة الراتب السابقة وقفلها للعرض فقط. اضغط "تم" للانتقال إلى الشهر الجديد.'
+            : 'Previous salary cycle is now closed & locked (view-only). Press "Done" to open the new month.';
+        document.getElementById('popup-prev-income').innerText = `${summary.totalInc.toLocaleString()} SAR`;
+        document.getElementById('popup-prev-expenses').innerText = `${summary.ta.toLocaleString()} SAR`;
         const netEl = document.getElementById('popup-prev-net');
-        const savEl = document.getElementById('popup-prev-savings');
-
-        if (titleEl) {
-            titleEl.innerText = currentLang === 'ar'
-                ? `ملخص شهر ${prevName}`
-                : `${prevName} Summary`;
-        }
-        if (subEl) {
-            subEl.innerText = currentLang === 'ar'
-                ? 'تم إغلاق دورة الراتب السابقة بنجاح. اضغط "تم" للانتقال إلى الشهر الجديد.'
-                : 'Your previous salary cycle is complete. Press "Done" to open the new month on Dashboard.';
-        }
-        if (incEl) incEl.innerText = `${summary.totalInc.toLocaleString()} SAR`;
-        if (expEl) expEl.innerText = `${summary.ta.toLocaleString()} SAR`;
-        if (netEl) {
-            netEl.innerText = `${summary.net.toLocaleString()} SAR`;
-            netEl.className = summary.net < 0 ? 'text-red' : 'text-green';
-        }
-        if (savEl) savEl.innerText = `${summary.savingsRate}%`;
+        netEl.innerText = `${summary.net.toLocaleString()} SAR`;
+        netEl.className = summary.net < 0 ? 'text-red' : 'text-green';
+        document.getElementById('popup-prev-savings').innerText = `${summary.savingsRate}%`;
 
         pendingSummaryPopupAckKey = newCycleKey;
         modal.classList.remove('hidden');
@@ -2232,20 +2110,16 @@
     function confirmPreviousMonthSummaryPopup() {
         const modal = document.getElementById('prev-month-summary-modal');
         if (modal) modal.classList.add('hidden');
-
         if (currentUser && users[currentUser] && pendingSummaryPopupAckKey) {
             users[currentUser].acknowledgedRolloverKey = pendingSummaryPopupAckKey;
             pushStateToCloud();
         }
         pendingSummaryPopupAckKey = null;
-
         ensureCurrentDashboardMonthAutoSaved(false);
-        if (currentMonthId) {
-            openMonth(currentMonthId);
-        }
+        if (currentMonthId) openMonth(currentMonthId);
     }
 
-    function ensureCurrentDashboardMonthAutoSaved(keepPreviewSelection = false) {
+    function ensureCurrentDashboardMonthAutoSaved(keepPreviewOrLockedSelection = false) {
         if (!currentUser) return;
         const activeCycle = getActiveBudgetCycleInfo(new Date());
         const targetKey = activeCycle.monthKey;
@@ -2264,9 +2138,7 @@
                 m.name = targetName;
                 break;
             }
-            if (!m.monthKey && !legacyUnkeyedId) {
-                legacyUnkeyedId = id;
-            }
+            if (!m.monthKey && !legacyUnkeyedId) legacyUnkeyedId = id;
         }
 
         if (!existingOfficialId && legacyUnkeyedId && !activeCycle.isPreOpenedBySalaryDay) {
@@ -2293,16 +2165,12 @@
             existingOfficialId = newId;
         }
 
-        const isViewingValidUpcomingPreview = keepPreviewSelection &&
+        const isViewingValidOtherMonth = keepPreviewOrLockedSelection &&
             currentMonthId &&
             monthsDB[currentMonthId] &&
-            !monthsDB[currentMonthId].isDeleted &&
-            isMonthUpcomingBefore26(currentMonthId, monthsDB[currentMonthId]);
+            !monthsDB[currentMonthId].isDeleted;
 
-        if (!isViewingValidUpcomingPreview) {
-            currentMonthId = existingOfficialId;
-        }
-
+        if (!isViewingValidOtherMonth) currentMonthId = existingOfficialId;
         syncMonthsDB();
 
         const uData = users[currentUser];
@@ -2313,9 +2181,7 @@
 
     function returnToOfficialActiveMonth() {
         ensureCurrentDashboardMonthAutoSaved(false);
-        if (currentMonthId) {
-            openMonth(currentMonthId);
-        }
+        if (currentMonthId) openMonth(currentMonthId);
     }
 
     function openAddNextMonthBox() {
@@ -2333,16 +2199,10 @@
             }
         }
 
-        if (titleEl) {
-            titleEl.innerText = currentLang === 'ar'
-                ? `إضافة الشهر القادم: ${nextInfo.displayName}`
-                : `Add Next Month: ${nextInfo.displayName}`;
-        }
-        if (descEl) {
-            descEl.innerText = currentLang === 'ar'
-                ? 'سيظهر الشهر في السجل بحالة "قريباً" ويمكنك فتحه وتعديله الآن دون أي تأثير على الشهر الحالي، وسيُعرض رسمياً يوم 26:'
-                : 'This month will appear as "Coming Soon" so you can open & edit it independently without affecting the current month, and becomes official on the 26th:';
-        }
+        titleEl.innerText = currentLang === 'ar' ? `إضافة شهر قادم: ${nextInfo.displayName}` : `Add Upcoming Month: ${nextInfo.displayName}`;
+        descEl.innerText = currentLang === 'ar'
+            ? 'سيُضاف الشهر بشكل مستقل تماماً عن الأشهر الأخرى ويمكنك تعديله الآن:'
+            : 'This month will be added completely independently and can be edited now:';
         box.classList.remove('hidden');
     }
 
@@ -2351,10 +2211,9 @@
         if (box) box.classList.add('hidden');
     }
 
-    function confirmAddNextMonth(copyPlannedFromCurrent) {
+    function confirmAddNextMonth(copyPlannedFromLatest) {
         if (!currentUser) return;
         const nextInfo = getNextCycleInfo(new Date());
-        const activeCycle = getActiveBudgetCycleInfo(new Date());
 
         for (let id in monthsDB) {
             let m = monthsDB[id];
@@ -2365,28 +2224,20 @@
             }
         }
 
+        // نسخ القالب فقط من أحدث شهر موجود (إن اختار المستخدم ذلك) دون ربطه بأي تعديل مستقبلي
         let sourceMonth = null;
-        for (let id in monthsDB) {
-            let m = monthsDB[id];
-            if (m && m.userId === currentUser && !m.isDeleted && resolveMonthKeyForRecord(id, m) === activeCycle.monthKey) {
-                sourceMonth = m;
-                break;
-            }
-        }
-        if (!sourceMonth && currentMonthId && monthsDB[currentMonthId]) {
-            sourceMonth = monthsDB[currentMonthId];
-        }
+        const sorted = Object.entries(monthsDB)
+            .filter(([_, m]) => m && m.userId === currentUser && !m.isDeleted)
+            .sort((a, b) => (resolveMonthKeyForRecord(b[0], b[1]) || '').localeCompare(resolveMonthKeyForRecord(a[0], a[1]) || ''));
+        if (sorted.length > 0) sourceMonth = sorted[0][1];
 
         let initialData = {
             cards: [],
             expenses: [{ cat: "", p: '', a: '', cardId: '' }],
-            customIncome: getMonthIncomeValue(sourceMonth, 0),
-            customGoal: getMonthGoalValue(sourceMonth)
+            customIncome: 0,
+            customGoal: 1000
         };
-
-        if (copyPlannedFromCurrent && sourceMonth) {
-            initialData = clonePlannedOnlyFromMonth(sourceMonth);
-        }
+        if (copyPlannedFromLatest && sourceMonth) initialData = clonePlannedOnlyFromMonth(sourceMonth);
 
         const newId = (Date.now() + 1).toString();
         monthsDB[newId] = JSON.parse(JSON.stringify({
@@ -2431,11 +2282,7 @@
         stopIdleSecurityMonitor();
         autoLoggedOutOnIdle = true;
         clearUserLocalCache();
-        try {
-            if (window.riyalbaAuth) await window.riyalbaAuth.logoutGmail();
-        } catch (err) {
-            console.error(err);
-        }
+        try { if (window.riyalbaAuth) await window.riyalbaAuth.logoutGmail(); } catch (_) {}
         location.reload();
     }
 
@@ -2445,6 +2292,7 @@
             'edit-prof-lname',
             'edit-prof-age',
             'edit-prof-gender',
+            'edit-prof-salary-day',
             'edit-prof-phone',
             'edit-prof-wa-auto'
         ];
@@ -2482,35 +2330,25 @@
     }
 
     function loadUserProfile() {
+        populateSalaryDayDropdown();
         populateWaScheduleDayDropdown();
         let uData = users[currentUser] || {
-            fname: currentUser,
-            lname: '',
-            gender: 'male',
-            age: '25',
-            email: currentUser,
-            phone: '',
-            verifiedPhone: '',
-            waPhoneVerified: false,
-            waAutoReport: false,
-            waAutoDay: 'last_day',
-            waAutoTime: '20:00',
-            customIncome: 0,
-            customGoal: 1000,
-            photo: null
+            fname: currentUser, lname: '', gender: 'male', age: '25', email: currentUser,
+            salaryDay: 26, phone: '', verifiedPhone: '', waPhoneVerified: false,
+            waAutoReport: false, waAutoDay: 'last_day', waAutoTime: '20:00', photo: null
         };
         let fullName = (uData.fname + ' ' + uData.lname).trim() || currentUser;
         document.getElementById('user-display').innerText = fullName;
         document.getElementById('mobile-user-display').innerText = fullName;
-        
+
         let picContainers = [document.getElementById('profile-initial'), document.getElementById('mobile-profile-initial'), document.getElementById('profile-page-initial')];
         picContainers.forEach((container, idx) => {
-            if(!container) return;
-            if(uData.photo) {
+            if (!container) return;
+            if (uData.photo) {
                 container.outerHTML = `<img src="${uData.photo}" class="profile-pic" id="${container.id}" style="${idx === 1 ? 'width: 30px; height: 30px;' : (idx === 2 ? 'width: 90px; height: 90px;' : '')}">`;
-            } else { 
-                container.innerText = fullName.charAt(0).toUpperCase(); 
-                container.style.backgroundColor = uData.gender === 'female' ? 'var(--brand-pink)' : 'var(--brand-blue)'; 
+            } else {
+                container.innerText = fullName.charAt(0).toUpperCase();
+                container.style.backgroundColor = uData.gender === 'female' ? 'var(--brand-pink)' : 'var(--brand-blue)';
             }
         });
         document.getElementById('prof-name').innerText = fullName;
@@ -2520,6 +2358,7 @@
         document.getElementById('edit-prof-age').value = uData.age;
         document.getElementById('edit-prof-gender').value = uData.gender;
         document.getElementById('edit-prof-email').value = uData.email || currentUser;
+        document.getElementById('edit-prof-salary-day').value = String(getUserSalaryDay());
         document.getElementById('edit-prof-phone').value = uData.phone || '';
         document.getElementById('edit-prof-wa-auto').checked = Boolean(uData.waAutoReport);
         document.getElementById('edit-prof-wa-day').value = uData.waAutoDay || 'last_day';
@@ -2546,6 +2385,7 @@
     function saveProfileEdits() {
         if (profileLocked) return;
         let uData = users[currentUser];
+        let salaryDay = parseInt(document.getElementById('edit-prof-salary-day').value, 10) || 26;
         let phoneNormalized = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone').value.trim());
         let waAuto = document.getElementById('edit-prof-wa-auto').checked;
         let waDay = document.getElementById('edit-prof-wa-day').value || 'last_day';
@@ -2554,37 +2394,27 @@
 
         if (phoneNormalized) {
             if (phoneNormalized.length < 10) {
-                statusEl.style.display = 'block';
-                statusEl.style.color = 'var(--danger)';
-                statusEl.innerText = translations[currentLang].waPhoneRequired;
-                return;
+                statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waPhoneRequired; return;
             }
             const isVerifiedForThisNumber = Boolean(uData.waPhoneVerified && uData.verifiedPhone === phoneNormalized);
             if (!isVerifiedForThisNumber) {
-                statusEl.style.display = 'block';
-                statusEl.style.color = 'var(--danger)';
-                statusEl.innerText = translations[currentLang].waVerifyBeforeSaveMsg;
-                const otpBox = document.getElementById('wa-otp-input-box');
-                if (otpBox) otpBox.classList.remove('hidden');
+                statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waVerifyBeforeSaveMsg;
+                document.getElementById('wa-otp-input-box')?.classList.remove('hidden');
                 return;
             }
         } else {
-            uData.waPhoneVerified = false;
-            uData.verifiedPhone = '';
-            waAuto = false;
+            uData.waPhoneVerified = false; uData.verifiedPhone = ''; waAuto = false;
         }
 
         if (waAuto && !phoneNormalized) {
-            statusEl.style.display = 'block';
-            statusEl.style.color = 'var(--danger)';
-            statusEl.innerText = translations[currentLang].waPhoneRequired;
-            return;
+            statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waPhoneRequired; return;
         }
 
         uData.fname = document.getElementById('edit-prof-fname').value.trim();
         uData.lname = document.getElementById('edit-prof-lname').value.trim();
         uData.age = document.getElementById('edit-prof-age').value;
         uData.gender = document.getElementById('edit-prof-gender').value;
+        uData.salaryDay = salaryDay;
         uData.phone = phoneNormalized;
         uData.waAutoReport = waAuto;
         uData.waAutoDay = waDay;
@@ -2595,6 +2425,8 @@
 
         profileLocked = true;
         loadUserProfile();
+        ensureCurrentDashboardMonthAutoSaved(false);
+        loadHistory();
 
         statusEl.style.display = 'block';
         statusEl.style.color = '#15803D';
@@ -2603,68 +2435,66 @@
     }
 
     function toggleIncomeEdit() {
+        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let box = document.getElementById('income-edit-box');
         box.classList.toggle('hidden');
-        if(!box.classList.contains('hidden')) {
+        if (!box.classList.contains('hidden')) {
             const m = monthsDB[currentMonthId];
-            const currentInc = (m && m.customIncome > 0) ? m.customIncome : (users[currentUser].customIncome || '');
-            document.getElementById('income-input-field').value = currentInc;
+            document.getElementById('income-input-field').value = (m && m.customIncome > 0) ? m.customIncome : '';
         }
     }
 
     function saveIncomeDirect() {
+        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let val = parseFloat(document.getElementById('income-input-field').value);
-        if(isNaN(val) || val <= 0 || !currentMonthId || !monthsDB[currentMonthId]) return;
-        const m = monthsDB[currentMonthId];
-        m.customIncome = val;
-        if (!isMonthUpcomingBefore26(currentMonthId, m)) {
-            users[currentUser].customIncome = val;
-        }
+        if (isNaN(val) || val <= 0) return;
+        monthsDB[currentMonthId].customIncome = val;
         document.getElementById('income-edit-box').classList.add('hidden');
         calc();
         syncMonthsDB();
     }
 
     function toggleGoalEdit() {
+        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let box = document.getElementById('goal-edit-box');
         box.classList.toggle('hidden');
-        if(!box.classList.contains('hidden')) {
-            const m = monthsDB[currentMonthId];
-            document.getElementById('goal-input-field').value = getMonthGoalValue(m);
+        if (!box.classList.contains('hidden')) {
+            document.getElementById('goal-input-field').value = getMonthGoalValue(monthsDB[currentMonthId]);
         }
     }
 
     function saveGoalDirect() {
+        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let val = parseFloat(document.getElementById('goal-input-field').value);
-        if(isNaN(val) || val < 0 || !currentMonthId || !monthsDB[currentMonthId]) return;
-        const m = monthsDB[currentMonthId];
-        m.customGoal = val;
-        if (!isMonthUpcomingBefore26(currentMonthId, m)) {
-            users[currentUser].customGoal = val;
-        }
+        if (isNaN(val) || val < 0) return;
+        monthsDB[currentMonthId].customGoal = val;
         document.getElementById('goal-edit-box').classList.add('hidden');
         calc();
         syncMonthsDB();
     }
 
     function applyCardsLockUI() {
+        const isLockedMonth = currentMonthId && monthsDB[currentMonthId] && isMonthLocked(currentMonthId, monthsDB[currentMonthId]);
+        const effectiveLocked = cardsLocked || isLockedMonth;
+
         let addBtn = document.getElementById('toggle-add-card-btn');
         let formRow = document.getElementById('add-card-form-row');
         let editPageFormRow = document.getElementById('edit-page-card-form-row');
         let lockedNote = document.getElementById('cards-locked-note');
         if (addBtn) {
-            addBtn.disabled = cardsLocked;
-            addBtn.style.opacity = cardsLocked ? '0.5' : '1';
-            addBtn.style.cursor = cardsLocked ? 'not-allowed' : 'pointer';
+            addBtn.disabled = effectiveLocked;
+            addBtn.style.opacity = effectiveLocked ? '0.5' : '1';
+            addBtn.style.cursor = effectiveLocked ? 'not-allowed' : 'pointer';
         }
-        if (formRow) formRow.classList.toggle('hidden', cardsLocked);
-        if (editPageFormRow) editPageFormRow.classList.toggle('hidden', cardsLocked);
-        if (lockedNote) lockedNote.classList.toggle('hidden', !cardsLocked);
-        renderCardsManageList();
-        renderTableReadonly();
+        if (formRow) formRow.classList.toggle('hidden', effectiveLocked);
+        if (editPageFormRow) editPageFormRow.classList.toggle('hidden', effectiveLocked);
+        if (lockedNote) lockedNote.classList.toggle('hidden', !effectiveLocked);
+        renderCardsManageList(effectiveLocked);
+        renderTableReadonly(effectiveLocked);
     }
 
     function unlockCardsAndEditData() {
+        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         cardsLocked = false;
         applyCardsLockUI();
         renderTableEdit();
@@ -2674,8 +2504,7 @@
     function getRandomCardColor(usedColors = []) {
         let available = CARD_COLOR_PALETTE.filter(c => !usedColors.includes(c));
         if (available.length > 0) return available[Math.floor(Math.random() * available.length)];
-        let hue = Math.floor(Math.random() * 360);
-        return `hsl(${hue}, 75%, 48%)`;
+        return `hsl(${Math.floor(Math.random() * 360)}, 75%, 48%)`;
     }
 
     function getMonthCards(monthId = currentMonthId) {
@@ -2684,60 +2513,51 @@
         if (!m.cards) m.cards = [];
         let used = m.cards.map(c => c.color).filter(Boolean);
         m.cards.forEach(c => {
-            if (!c.color) {
-                let col = getRandomCardColor(used);
-                c.color = col;
-                used.push(col);
-            }
+            if (!c.color) { let col = getRandomCardColor(used); c.color = col; used.push(col); }
         });
         return m.cards;
     }
 
     function toggleAddCardBox() {
-        if (cardsLocked) return;
-        let box = document.getElementById('add-card-box');
-        box.classList.toggle('hidden');
-        renderCardsManageList();
+        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
+        document.getElementById('add-card-box').classList.toggle('hidden');
+        renderCardsManageList(false);
     }
 
     function createCardRecord(name, limit) {
-        if (cardsLocked) return;
+        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let cards = getMonthCards(currentMonthId);
         let usedColors = cards.map(c => c.color);
-        cards.push({ id: 'card_' + Date.now(), name: name, limit: limit, color: getRandomCardColor(usedColors) });
+        cards.push({ id: 'card_' + Date.now(), name, limit, color: getRandomCardColor(usedColors) });
         syncMonthsDB();
-        renderCardsManageList();
-        renderTableReadonly();
+        renderCardsManageList(false);
+        renderTableReadonly(false);
         renderTableEdit();
         calc();
     }
 
     function addNewCard() {
-        if (cardsLocked) return;
         let nameInput = document.getElementById('new-card-name');
         let limitInput = document.getElementById('new-card-limit');
         let name = nameInput.value.trim();
         let limit = parseFloat(limitInput.value);
         if (!name || isNaN(limit) || limit < 0) return;
         createCardRecord(name, limit);
-        nameInput.value = '';
-        limitInput.value = '';
+        nameInput.value = ''; limitInput.value = '';
     }
 
     function addNewCardFromEditPage() {
-        if (cardsLocked) return;
         let nameInput = document.getElementById('edit-new-card-name');
         let limitInput = document.getElementById('edit-new-card-limit');
         let name = nameInput.value.trim();
         let limit = parseFloat(limitInput.value);
         if (!name || isNaN(limit) || limit < 0) return;
         createCardRecord(name, limit);
-        nameInput.value = '';
-        limitInput.value = '';
+        nameInput.value = ''; limitInput.value = '';
     }
 
     function editCardInline(cardId, nameInputId, limitInputId, colorInputId) {
-        if (cardsLocked) return;
+        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let m = monthsDB[currentMonthId];
         let nameVal = document.getElementById(nameInputId).value.trim();
         let limitVal = parseFloat(document.getElementById(limitInputId).value);
@@ -2745,43 +2565,33 @@
         if (!nameVal || isNaN(limitVal) || limitVal < 0) return;
         let cardObj = (m.cards || []).find(c => c.id === cardId);
         if (cardObj) {
-            cardObj.name = nameVal;
-            cardObj.limit = limitVal;
-            cardObj.color = colorVal;
-            syncMonthsDB();
-            renderCardsManageList();
-            renderTableReadonly();
-            renderTableEdit();
-            calc();
+            cardObj.name = nameVal; cardObj.limit = limitVal; cardObj.color = colorVal;
+            syncMonthsDB(); renderCardsManageList(false); renderTableReadonly(false); renderTableEdit(); calc();
         }
     }
 
     function deleteCard(cardId) {
-        if (cardsLocked) return;
+        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let m = monthsDB[currentMonthId];
         m.cards = (m.cards || []).filter(c => c.id !== cardId);
         m.expenses.forEach(ex => { if (ex.cardId === cardId) ex.cardId = ''; });
-        syncMonthsDB();
-        renderCardsManageList();
-        renderTableReadonly();
-        renderTableEdit();
-        calc();
+        syncMonthsDB(); renderCardsManageList(false); renderTableReadonly(false); renderTableEdit(); calc();
     }
 
-    function buildCardManageItemsHTML(prefix) {
+    function buildCardManageItemsHTML(prefix, isLocked = cardsLocked) {
         let cards = getMonthCards(currentMonthId);
-        let disabledAttr = cardsLocked ? 'disabled' : '';
+        let disabledAttr = isLocked ? 'disabled' : '';
         return cards.map((c, idx) => {
             let colorId = `${prefix}_card_edit_color_${idx}`;
             let nameId = `${prefix}_card_edit_name_${idx}`;
             let limitId = `${prefix}_card_edit_limit_${idx}`;
-            let actionButtons = cardsLocked ? '' : `
+            let actionButtons = isLocked ? '' : `
                 <button onclick="editCardInline('${c.id}', '${nameId}', '${limitId}', '${colorId}')" class="btn btn-primary" style="width:auto; padding:6px 12px; margin:0; font-size:12px;">${translations[currentLang].updateCardBtn}</button>
                 <button onclick="deleteCard('${c.id}')" class="action-btn" title="Delete">🗑️</button>
             `;
             return `
                 <div class="card-manage-row" style="border-inline-start: 4px solid ${c.color};">
-                    <input type="color" id="${colorId}" value="${c.color}" title="Color" ${disabledAttr}>
+                    <input type="color" id="${colorId}" value="${c.color}" ${disabledAttr}>
                     <input type="text" id="${nameId}" value="${c.name}" ${disabledAttr}>
                     <input type="number" id="${limitId}" inputmode="decimal" step="any" value="${c.limit}" min="0" ${disabledAttr}>
                     ${actionButtons}
@@ -2790,43 +2600,39 @@
         }).join('');
     }
 
-    function renderCardsManageList() {
+    function renderCardsManageList(isLocked = cardsLocked) {
         let container = document.getElementById('cards-manage-list');
-        if (container) container.innerHTML = buildCardManageItemsHTML('dash');
+        if (container) container.innerHTML = buildCardManageItemsHTML('dash', isLocked);
         let editContainer = document.getElementById('edit-cards-manage-list');
-        if (editContainer) editContainer.innerHTML = buildCardManageItemsHTML('edit');
+        if (editContainer) editContainer.innerHTML = buildCardManageItemsHTML('edit', isLocked);
     }
 
     function updateExpenseCardInDashboard(expIndex, cardId) {
-        if (cardsLocked) return;
+        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let m = monthsDB[currentMonthId];
-        if (m && m.expenses[expIndex]) {
-            m.expenses[expIndex].cardId = cardId;
-            syncMonthsDB();
-            calc();
-        }
+        if (m && m.expenses[expIndex]) { m.expenses[expIndex].cardId = cardId; syncMonthsDB(); calc(); }
     }
 
     function cancelEditMonth() {
         cardsLocked = true;
-        if (currentMonthId && monthsDB[currentMonthId] && !monthsDB[currentMonthId].isDeleted) {
-            openMonth(currentMonthId);
-        } else {
-            navigate('dashboard');
-        }
+        if (currentMonthId && monthsDB[currentMonthId] && !monthsDB[currentMonthId].isDeleted) openMonth(currentMonthId);
+        else navigate('dashboard');
     }
 
     function navigate(pageId) {
+        if (pageId === 'edit-month' && currentMonthId && isMonthLocked(currentMonthId, monthsDB[currentMonthId])) {
+            pageId = 'dashboard';
+        }
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
         document.getElementById('page-' + pageId).classList.add('active');
         const navEl = document.getElementById('nav-' + pageId);
         if (navEl) navEl.classList.add('active');
-        if(pageId === 'dashboard') {
+
+        if (pageId === 'dashboard') {
             cardsLocked = true;
             ensureCurrentDashboardMonthAutoSaved(true);
             applyCardsLockUI();
-            renderTableReadonly();
             calc();
         } else if (pageId === 'edit-month' && currentMonthId) {
             cardsLocked = false;
@@ -2863,39 +2669,41 @@
             return;
         }
 
-        const nextCycle = getNextCycleInfo(new Date());
         const activeCycle = getActiveBudgetCycleInfo(new Date());
-        let hasUpcomingAdded = false;
 
         userMonths.forEach(([id, m]) => {
             const summary = getMonthSummaryData(id);
             const displayName = getDisplayMonthName(id, m);
-            const isComingSoon = isMonthUpcomingBefore26(id, m);
+            const locked = isMonthLocked(id, m);
+            const upcoming = isMonthUpcoming(id, m);
             const mKey = resolveMonthKeyForRecord(id, m);
-            if (mKey === nextCycle.monthKey) hasUpcomingAdded = true;
+            const isActive = (mKey === activeCycle.monthKey);
 
-            const isOfficialActive = (mKey === activeCycle.monthKey);
+            let badgeHTML = '';
+            let cardClass = 'history-month-card';
+            if (locked) {
+                badgeHTML = `<span class="locked-month-badge">${translations[currentLang].lockedMonthBadge}</span>`;
+                cardClass += ' locked-month-card';
+            } else if (upcoming) {
+                badgeHTML = `<span class="coming-soon-badge">${translations[currentLang].comingSoonBadge}</span>`;
+                cardClass += ' coming-soon-card';
+            } else if (isActive) {
+                badgeHTML = `<span class="active-month-badge">${translations[currentLang].activeMonthBadge}</span>`;
+            }
 
-            const statusBadgeHTML = isComingSoon
-                ? `<span class="coming-soon-badge">${translations[currentLang].comingSoonBadge}</span>`
-                : (isOfficialActive ? `<span class="active-month-badge">${translations[currentLang].activeMonthBadge}</span>` : '');
+            const openLabel = locked ? translations[currentLang].viewOnlyBtn : translations[currentLang].openBtn;
+            const openActionHTML = `<button onclick="openMonth('${id}')" class="btn ${locked ? 'btn-secondary' : 'btn-primary'}" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">${openLabel}</button>`;
 
-            const openActionHTML = `<button onclick="openMonth('${id}')" class="btn ${isComingSoon ? 'btn-secondary' : 'btn-primary'}" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">${translations[currentLang].openBtn}</button>`;
-
-            const subDetailsHTML = isComingSoon
-                ? `${translations[currentLang].plannedBudget}: <strong>${summary.tp.toLocaleString()} SAR</strong> | <span style="color:#92400E;">${translations[currentLang].officialOn26Sub}</span>`
-                : `${translations[currentLang].kpiExpenses}: <strong>${summary.ta.toLocaleString()} SAR</strong> | ${translations[currentLang].kpiNet}: <strong class="${summary.net < 0 ? 'text-red' : 'text-green'}">${summary.net.toLocaleString()} SAR</strong>`;
+            const subDetailsHTML = `${translations[currentLang].plannedBudget}: <strong>${summary.tp.toLocaleString()} SAR</strong> | ${translations[currentLang].kpiExpenses}: <strong>${summary.ta.toLocaleString()} SAR</strong> | ${translations[currentLang].kpiNet}: <strong class="${summary.net < 0 ? 'text-red' : 'text-green'}">${summary.net.toLocaleString()} SAR</strong>`;
 
             container.innerHTML += `
-                <div class="history-month-card ${isComingSoon ? 'coming-soon-card' : ''}">
+                <div class="${cardClass}">
                     <div>
                         <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
                             <strong style="font-size:15px;">${displayName}</strong>
-                            ${statusBadgeHTML}
+                            ${badgeHTML}
                         </div>
-                        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-                            ${subDetailsHTML}
-                        </div>
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${subDetailsHTML}</div>
                     </div>
                     <div class="history-actions">
                         ${openActionHTML}
@@ -2907,11 +2715,12 @@
             `;
         });
 
+        // زر إضافة الأشهر المستقبلية يبقى مفعلاً دائماً لإضافة أشهر أكثر
         const addNextBtn = document.getElementById('add-next-month-btn');
         if (addNextBtn) {
-            addNextBtn.disabled = hasUpcomingAdded;
-            addNextBtn.style.opacity = hasUpcomingAdded ? '0.55' : '1';
-            addNextBtn.style.cursor = hasUpcomingAdded ? 'not-allowed' : 'pointer';
+            addNextBtn.disabled = false;
+            addNextBtn.style.opacity = '1';
+            addNextBtn.style.cursor = 'pointer';
         }
 
         calcCumulative();
@@ -2931,20 +2740,14 @@
     function computeInsightsData(expensesList, cardsList, totalActual) {
         let activeItems = (expensesList || []).filter(ex => ex.cat || (parseFloat(ex.p)||0) > 0 || (parseFloat(ex.a)||0) > 0);
         let highestItem = { name: '-', val: 0 };
-        let onTrackCount = 0;
-        let overBudgetCount = 0;
-        let unassignedSpend = 0;
+        let onTrackCount = 0, overBudgetCount = 0, unassignedSpend = 0;
 
         activeItems.forEach((ex, idx) => {
-            let p = parseFloat(ex.p) || 0;
-            let a = parseFloat(ex.a) || 0;
+            let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0;
             let name = ex.cat || `Item ${idx + 1}`;
             if (a > highestItem.val) highestItem = { name, val: a };
-            if (p > 0 && a > p) overBudgetCount++;
-            else onTrackCount++;
-
-            let hasValidCard = (cardsList || []).some(c => c.id === ex.cardId);
-            if (!hasValidCard) unassignedSpend += a;
+            if (p > 0 && a > p) overBudgetCount++; else onTrackCount++;
+            if (!(cardsList || []).some(c => c.id === ex.cardId)) unassignedSpend += a;
         });
 
         let avgSpend = activeItems.length > 0 ? Math.round(totalActual / activeItems.length) : 0;
@@ -2955,46 +2758,31 @@
         let m = monthsDB[monthId] || { expenses: [], cards: [] };
         let tp = 0, ta = 0, cats = [], pData = [], aData = [];
         (m.expenses || []).forEach((ex, idx) => {
-            let p = parseFloat(ex.p) || 0;
-            let a = parseFloat(ex.a) || 0;
-            tp += p;
-            ta += a;
-            let catName = ex.cat || `Item ${idx + 1}`;
-            cats.push(catName);
-            pData.push(p);
-            aData.push(a);
+            let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0;
+            tp += p; ta += a;
+            cats.push(ex.cat || `Item ${idx + 1}`);
+            pData.push(p); aData.push(a);
         });
-        if (cats.length === 0) {
-            cats = ['General'];
-            pData = [0];
-            aData = [0];
-        }
+        if (cats.length === 0) { cats = ['General']; pData = [0]; aData = [0]; }
         let totalInc = getMonthIncomeValue(m, tp);
         let net = totalInc - ta;
         let remPlanned = totalInc - tp;
         let savingsRate = totalInc > 0 ? Math.max(0, Math.round((net / totalInc) * 100)) : 0;
         let cards = getMonthCards(monthId);
-        let cardsTotal = cards.reduce((s, c) => s + (parseFloat(c.limit) || 0), 0);
         let targetSavings = getMonthGoalValue(m);
 
-        let cardSpendLabels = [];
-        let cardSpendValues = [];
-        let cardSpendColors = [];
+        let cardSpendLabels = [], cardSpendValues = [], cardSpendColors = [];
         cards.forEach(c => {
             let spent = 0;
             (m.expenses || []).forEach(ex => { if (ex.cardId === c.id) spent += (parseFloat(ex.a) || 0); });
-            cardSpendLabels.push(c.name);
-            cardSpendValues.push(spent);
-            cardSpendColors.push(c.color);
+            cardSpendLabels.push(c.name); cardSpendValues.push(spent); cardSpendColors.push(c.color);
         });
 
         let cumulativeVal = 0;
         for (let id in monthsDB) {
             let itemM = monthsDB[id];
-            if (itemM.userId === currentUser && !itemM.isDeleted && !isMonthUpcomingBefore26(id, itemM)) {
-                (itemM.expenses || []).forEach(ex => {
-                    cumulativeVal += ((parseFloat(ex.p) || 0) - (parseFloat(ex.a) || 0));
-                });
+            if (itemM.userId === currentUser && !itemM.isDeleted && !isMonthUpcoming(id, itemM)) {
+                (itemM.expenses || []).forEach(ex => { cumulativeVal += ((parseFloat(ex.p) || 0) - (parseFloat(ex.a) || 0)); });
             }
         }
 
@@ -3004,41 +2792,30 @@
             : (minForGoal >= targetSavings ? 100 : Math.min(100, Math.max(0, Math.round((minForGoal / targetSavings) * 100))));
 
         let insights = computeInsightsData(m.expenses || [], cards, ta);
-
-        return {
-            m, tp, ta, totalInc, net, remPlanned, savingsRate, cumulativeVal,
-            cats, pData, aData, cards, cardsTotal,
-            cardSpendLabels, cardSpendValues, cardSpendColors,
-            targetSavings, minForGoal, goalPct, insights
-        };
+        return { m, tp, ta, totalInc, net, remPlanned, savingsRate, cumulativeVal, cats, pData, aData, cards, cardSpendLabels, cardSpendValues, cardSpendColors, targetSavings, minForGoal, goalPct, insights };
     }
 
     function getMonthlyComparisonSeries(activeMonthId, fallbackRemPlanned) {
         let userMonths = Object.entries(monthsDB)
-            .filter(([id, m]) => m && m.userId === currentUser && !m.isDeleted && (!isMonthUpcomingBefore26(id, m) || id === activeMonthId))
-            .sort((a, b) => {
-                const ka = resolveMonthKeyForRecord(a[0], a[1]) || '';
-                const kb = resolveMonthKeyForRecord(b[0], b[1]) || '';
-                if (ka !== kb) return ka.localeCompare(kb);
-                return Number(a[0]) - Number(b[0]);
-            });
+            .filter(([id, m]) => m && m.userId === currentUser && !m.isDeleted && (!isMonthUpcoming(id, m) || id === activeMonthId))
+            .sort((a, b) => (resolveMonthKeyForRecord(a[0], a[1]) || '').localeCompare(resolveMonthKeyForRecord(b[0], b[1]) || ''));
 
         if (userMonths.length >= 2) {
-            let labels = userMonths.map(([id, m]) => getDisplayMonthName(id, m));
-            let values = userMonths.map(([id, m]) => {
-                let mTp = 0;
-                (m.expenses || []).forEach(ex => { mTp += (parseFloat(ex.p) || 0); });
-                let inc = getMonthIncomeValue(m, mTp);
-                return Math.round(inc - mTp);
-            });
-            return { labels, values, isRealHistory: true };
+            return {
+                labels: userMonths.map(([id, m]) => getDisplayMonthName(id, m)),
+                values: userMonths.map(([id, m]) => {
+                    let mTp = 0;
+                    (m.expenses || []).forEach(ex => { mTp += (parseFloat(ex.p) || 0); });
+                    return Math.round(getMonthIncomeValue(m, mTp) - mTp);
+                }),
+                isRealHistory: true
+            };
         }
 
         let currentLabel = monthsDB[activeMonthId] ? getDisplayMonthName(activeMonthId, monthsDB[activeMonthId]) : (currentLang === 'ar' ? 'الشهر الحالي' : 'Current');
-        let currentVal = Math.round(fallbackRemPlanned);
         return {
             labels: currentLang === 'ar' ? ['أغسطس', 'سبتمبر', 'أكتوبر', currentLabel] : ['Aug', 'Sep', 'Oct', currentLabel],
-            values: [1200, 800, 1500, currentVal],
+            values: [1200, 800, 1500, Math.round(fallbackRemPlanned)],
             isRealHistory: false
         };
     }
@@ -3052,219 +2829,60 @@
         let data = getMonthSummaryData(monthId);
         let sheet = document.getElementById('pdf-report-sheet');
         if (!sheet) return null;
-
         destroyPdfCharts();
         let monthTitle = getDisplayMonthName(monthId, data.m);
         let uData = users[currentUser] || { fname: currentUser || 'User', lname: '' };
         let fullName = `${uData.fname || ''} ${uData.lname || ''}`.trim() || currentUser;
 
-        let minSourceName = data.net <= data.remPlanned
-            ? translations[currentLang].kpiNet
-            : translations[currentLang].remainingFromPlanned;
-        let goalStatusLine = currentLang === 'ar'
-            ? `المعتمد (${minSourceName}): ${data.minForGoal.toLocaleString()} SAR (${data.goalPct}%)`
-            : `Counted (${minSourceName}): ${data.minForGoal.toLocaleString()} SAR (${data.goalPct}%)`;
-
         sheet.innerHTML = `
             <div class="pdf-top-header">
-                <div class="pdf-logo-3-left">
-                    <svg viewBox="0 0 100 100" style="width: 30px; height: 30px;">
-                        <g transform="translate(50,50) rotate(-45) translate(-50,-50)" fill="none" stroke="#000000" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="44" y="10" width="12" height="78"/>
-                            <path d="M 44 10 L 16 10 L 22 19 L 44 19 Z"/>
-                            <path d="M 56 10 L 72 10 L 66 17 L 56 17 Z"/>
-                            <rect x="40" y="27" width="20" height="23" rx="2" fill="#FFFFFF"/>
-                            <rect x="45" y="31" width="10" height="15" rx="1"/>
-                            <path d="M 40 30 L 16 30 L 22 23 L 40 23 Z"/>
-                            <path d="M 60 30 L 72 30 L 66 24 L 60 24 Z"/>
-                            <line x1="48" y1="60" x2="54" y2="60"/>
-                            <line x1="48" y1="68" x2="54" y2="68"/>
-                            <line x1="48" y1="76" x2="54" y2="76"/>
-                            <line x1="49" y1="88" x2="49" y2="96"/>
-                        </g>
-                    </svg>
-                </div>
+                <div class="pdf-logo-3-left"></div>
                 <div class="pdf-center-title">
-                    <h2 style="font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: -0.4px;">Oikonomia <span style="font-size:14px; font-weight:700; color:#475569;">— ${monthTitle}</span></h2>
+                    <h2>Oikonomia — ${monthTitle}</h2>
                     <p>${translations[currentLang].aboutSub}</p>
                 </div>
                 <div class="pdf-user-name-only">${fullName}</div>
             </div>
-
             <div class="pdf-hero-grid">
                 <div class="pdf-kpi-col">
-                    <div class="pdf-kpi-card">
-                        <small>${translations[currentLang].kpiIncome}</small>
-                        <strong class="text-green">${data.totalInc.toLocaleString()} SAR</strong>
-                    </div>
-                    <div class="pdf-kpi-card">
-                        <small>${translations[currentLang].kpiExpenses}</small>
-                        <strong class="text-red">${data.ta.toLocaleString()} SAR</strong>
-                    </div>
-                    <div class="pdf-kpi-card">
-                        <small>${translations[currentLang].kpiNet}</small>
-                        <strong class="${data.net < 0 ? 'text-red' : 'text-green'}">${data.net.toLocaleString()} SAR</strong>
-                    </div>
-                    <div class="pdf-kpi-card">
-                        <small>${translations[currentLang].kpiSavings}</small>
-                        <strong>${data.savingsRate}%</strong>
-                    </div>
+                    <div class="pdf-kpi-card"><small>${translations[currentLang].kpiIncome}</small><strong class="text-green">${data.totalInc.toLocaleString()} SAR</strong></div>
+                    <div class="pdf-kpi-card"><small>${translations[currentLang].kpiExpenses}</small><strong class="text-red">${data.ta.toLocaleString()} SAR</strong></div>
+                    <div class="pdf-kpi-card"><small>${translations[currentLang].kpiNet}</small><strong class="${data.net < 0 ? 'text-red' : 'text-green'}">${data.net.toLocaleString()} SAR</strong></div>
+                    <div class="pdf-kpi-card"><small>${translations[currentLang].kpiSavings}</small><strong>${data.savingsRate}%</strong></div>
                 </div>
-
                 <div class="pdf-side-card">
-                    <h4> ${translations[currentLang].finGoals}</h4>
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700;">
-                        <span>${translations[currentLang].monthlyTarget}</span>
-                        <span>${data.targetSavings.toLocaleString()} SAR</span>
-                    </div>
-                    <div style="background:#E2E8F0; height:8px; border-radius:999px; overflow:hidden;">
-                        <div style="background:${data.goalPct >= 100 ? '#10B981' : '#008CFF'}; width:${data.goalPct}%; height:100%;"></div>
-                    </div>
-                    <div style="font-size:10px; font-weight:700; color:${data.goalPct >= 100 ? '#10B981' : '#475569'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${goalStatusLine}</div>
-                    <div style="font-size:10px; font-weight:700; color:#475569;">${translations[currentLang].remDebts}: <strong class="text-red">0 SAR</strong></div>
+                    <h4>${translations[currentLang].finGoals}</h4>
+                    <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;"><span>${translations[currentLang].monthlyTarget}</span><span>${data.targetSavings.toLocaleString()} SAR</span></div>
+                    <div style="background:#E2E8F0; height:8px; border-radius:999px; overflow:hidden;"><div style="background:${data.goalPct >= 100 ? '#10B981' : '#008CFF'}; width:${data.goalPct}%; height:100%;"></div></div>
                 </div>
-
                 <div class="pdf-side-card">
-                    <h4> ${translations[currentLang].topInsightsTitle}</h4>
-                    <div class="pdf-insight-row">
-                        <span>${translations[currentLang].highestCatLabel}</span>
-                        <span>${data.insights.highestItem.name} (${data.insights.highestItem.val.toLocaleString()} SAR)</span>
-                    </div>
-                    <div class="pdf-insight-row">
-                        <span>${translations[currentLang].avgItemLabel}</span>
-                        <span>${data.insights.avgSpend.toLocaleString()} SAR</span>
-                    </div>
-                    <div class="pdf-insight-row">
-                        <span>${translations[currentLang].onTrackCatsLabel} / ${translations[currentLang].overBudgetCatsLabel}</span>
-                        <span><strong class="text-green">${data.insights.onTrackCount}</strong> / <strong class="text-red">${data.insights.overBudgetCount}</strong></span>
-                    </div>
-                    <div class="pdf-insight-row">
-                        <span>${translations[currentLang].unassignedSpendLabel}</span>
-                        <span>${data.insights.unassignedSpend.toLocaleString()} SAR</span>
-                    </div>
+                    <h4>${translations[currentLang].topInsightsTitle}</h4>
+                    <div class="pdf-insight-row"><span>${translations[currentLang].highestCatLabel}</span><span>${data.insights.highestItem.name} (${data.insights.highestItem.val.toLocaleString()} SAR)</span></div>
+                    <div class="pdf-insight-row"><span>${translations[currentLang].avgItemLabel}</span><span>${data.insights.avgSpend.toLocaleString()} SAR</span></div>
                 </div>
             </div>
-
             <div class="pdf-charts-grid">
-                <div class="pdf-panel">
-                    <h5>${translations[currentLang].chartDist}</h5>
-                    <div class="pdf-canvas-box"><canvas id="pdfDonutCanvas"></canvas></div>
-                </div>
-                <div class="pdf-panel">
-                    <h5>${translations[currentLang].chartEfficiency}</h5>
-                    <div class="pdf-canvas-box"><canvas id="pdfEfficiencyCanvas"></canvas></div>
-                </div>
-                <div class="pdf-panel">
-                    <h5>${translations[currentLang].chartDaily}</h5>
-                    <div class="pdf-canvas-box"><canvas id="pdfDailyCanvas"></canvas></div>
-                </div>
-                <div class="pdf-panel">
-                    <h5>${translations[currentLang].chartHistory}</h5>
-                    <div class="pdf-canvas-box"><canvas id="pdfHistoryCanvas"></canvas></div>
-                </div>
-                <div class="pdf-panel">
-                    <h5>${translations[currentLang].chartByCard}</h5>
-                    <div class="pdf-canvas-box"><canvas id="pdfCardSpendCanvas"></canvas></div>
-                </div>
-                <div class="pdf-panel">
-                    <h5>${translations[currentLang].chartBar}</h5>
-                    <div class="pdf-canvas-box"><canvas id="pdfBarCanvas"></canvas></div>
-                </div>
+                <div class="pdf-panel"><h5>${translations[currentLang].chartDist}</h5><div class="pdf-canvas-box"><canvas id="pdfDonutCanvas"></canvas></div></div>
+                <div class="pdf-panel"><h5>${translations[currentLang].chartEfficiency}</h5><div class="pdf-canvas-box"><canvas id="pdfEfficiencyCanvas"></canvas></div></div>
+                <div class="pdf-panel"><h5>${translations[currentLang].chartDaily}</h5><div class="pdf-canvas-box"><canvas id="pdfDailyCanvas"></canvas></div></div>
+                <div class="pdf-panel"><h5>${translations[currentLang].chartHistory}</h5><div class="pdf-canvas-box"><canvas id="pdfHistoryCanvas"></canvas></div></div>
+                <div class="pdf-panel"><h5>${translations[currentLang].chartByCard}</h5><div class="pdf-canvas-box"><canvas id="pdfCardSpendCanvas"></canvas></div></div>
+                <div class="pdf-panel"><h5>${translations[currentLang].chartBar}</h5><div class="pdf-canvas-box"><canvas id="pdfBarCanvas"></canvas></div></div>
             </div>
-
-            <div class="pdf-footer-bar">
-                <span>&copy; 2026 Oikonomia. All Rights Reserved.</span>
-            </div>
+            <div class="pdf-footer-bar"><span>&copy; 2026 Oikonomia. All Rights Reserved.</span></div>
         `;
 
         let comp = getMonthlyComparisonSeries(monthId, data.remPlanned);
-        let highDpr = 4;
-        let baseLegendOpts = {
-            responsive: true,
-            maintainAspectRatio: false,
-            devicePixelRatio: highDpr,
-            animation: false,
-            plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 10, padding: 6, color: '#0F172A', font: { size: 9.5, weight: 'bold' } } } }
-        };
-
         let donutLabels = (data.tp === 0 && data.ta === 0) ? ['No Data'] : data.cats;
         let donutValues = (data.tp === 0 && data.ta === 0) ? [1] : data.aData;
 
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfDonutCanvas').getContext('2d'), {
-            type: 'doughnut',
-            data: { labels: donutLabels, datasets: [{ data: donutValues, backgroundColor: getDistinctPalette(donutValues.length, 0), borderColor: '#FFFFFF', borderWidth: 2.2 }] },
-            options: { responsive: true, maintainAspectRatio: false, devicePixelRatio: highDpr, animation: false, plugins: { legend: { display: true, position: 'right', labels: { boxWidth: 10, padding: 5, color: '#0F172A', font: { size: 9, weight: 'bold' } } } } }
-        }));
-
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfDonutCanvas').getContext('2d'), { type: 'doughnut', data: { labels: donutLabels, datasets: [{ data: donutValues, backgroundColor: getDistinctPalette(donutValues.length, 0) }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
         let effData = data.pData.map((p, idx) => p > 0 ? Math.min(100, Math.max(0, Math.round((data.aData[idx] / p) * 100))) : 0);
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfEfficiencyCanvas').getContext('2d'), {
-            type: 'radar',
-            data: {
-                labels: data.cats,
-                datasets: [{
-                    label: translations[currentLang].chartConsumptionRate,
-                    data: effData,
-                    backgroundColor: 'rgba(20, 184, 166, 0.24)',
-                    borderColor: '#0D9488',
-                    borderWidth: 2.4,
-                    pointBackgroundColor: getDistinctPalette(effData.length, 13),
-                    pointBorderColor: '#FFFFFF',
-                    pointBorderWidth: 1.8,
-                    pointRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                devicePixelRatio: highDpr,
-                animation: false,
-                plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 10, padding: 5, color: '#0F172A', font: { size: 9, weight: 'bold' } } } },
-                scales: {
-                    r: {
-                        beginAtZero: true,
-                        max: 100,
-                        ticks: { stepSize: 25, display: false },
-                        grid: { color: '#94A3B8', lineWidth: 1 },
-                        angleLines: { color: '#CBD5E1', lineWidth: 1 },
-                        pointLabels: { color: '#0F172A', font: { size: 9, weight: 'bold' } }
-                    }
-                }
-            }
-        }));
-
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfDailyCanvas').getContext('2d'), {
-            type: 'line',
-            data: { labels: ['W1', 'W2', 'W3', 'W4'], datasets: [{ label: translations[currentLang].kpiExpenses, data: [data.ta * 0.2, data.ta * 0.4, data.ta * 0.7, data.ta], borderColor: '#059669', borderWidth: 3.2, backgroundColor: 'rgba(16, 185, 129, 0.18)', fill: true, tension: 0.35, pointRadius: 4.5, pointBorderColor: '#FFFFFF', pointBorderWidth: 1.8, pointBackgroundColor: getDistinctPalette(4, 7) }] },
-            options: { ...baseLegendOpts, scales: { x: { grid: { display: false }, ticks: { color: '#0F172A', font: { size: 9.5, weight: 'bold' } } }, y: { beginAtZero: true, grid: { color: '#CBD5E1' }, ticks: { color: '#1E293B', font: { size: 9.5, weight: 'bold' } } } } }
-        }));
-
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfHistoryCanvas').getContext('2d'), {
-            type: 'line',
-            data: { labels: comp.labels, datasets: [{ label: translations[currentLang].remainingFromPlanned, data: comp.values, borderColor: '#C026D3', borderWidth: 3.2, backgroundColor: 'rgba(217, 70, 239, 0.18)', fill: true, tension: 0.35, pointRadius: 4.5, pointBorderColor: '#FFFFFF', pointBorderWidth: 1.8, pointBackgroundColor: getDistinctPalette(comp.values.length, 11) }] },
-            options: { ...baseLegendOpts, scales: { x: { grid: { display: false }, ticks: { color: '#0F172A', font: { size: 9.5, weight: 'bold' } } }, y: { beginAtZero: true, grid: { color: '#CBD5E1' }, ticks: { color: '#1E293B', font: { size: 9.5, weight: 'bold' } } } } }
-        }));
-
-        let hasCardValues = data.cardSpendLabels.length > 0;
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfCardSpendCanvas').getContext('2d'), {
-            type: 'bar',
-            data: {
-                labels: hasCardValues ? data.cardSpendLabels : [translations[currentLang].thCard],
-                datasets: [{
-                    label: translations[currentLang].actualSpending,
-                    data: hasCardValues ? data.cardSpendValues : [0],
-                    backgroundColor: hasCardValues ? data.cardSpendColors : ['#6366F1'],
-                    borderRadius: 6,
-                    maxBarThickness: 42
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, devicePixelRatio: highDpr, animation: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: '#0F172A', font: { size: 9.5, weight: 'bold' } } }, y: { beginAtZero: true, grid: { color: '#CBD5E1' }, ticks: { color: '#1E293B', font: { size: 9.5, weight: 'bold' } } } } }
-        }));
-
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfBarCanvas').getContext('2d'), {
-            type: 'bar',
-            data: { labels: data.cats, datasets: [{ label: translations[currentLang].thPlanned, data: data.pData, backgroundColor: '#0284C7', borderRadius: 4 }, { label: translations[currentLang].thActual, data: data.aData, backgroundColor: '#EA580C', borderRadius: 4 }] },
-            options: { ...baseLegendOpts, scales: { x: { grid: { display: false }, ticks: { color: '#0F172A', font: { size: 9, weight: 'bold' }, maxRotation: 25, minRotation: 0 } }, y: { beginAtZero: true, grid: { color: '#CBD5E1' }, ticks: { color: '#1E293B', font: { size: 9.5, weight: 'bold' } } } } }
-        }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfEfficiencyCanvas').getContext('2d'), { type: 'radar', data: { labels: data.cats, datasets: [{ label: translations[currentLang].chartConsumptionRate, data: effData, backgroundColor: 'rgba(20, 184, 166, 0.24)', borderColor: '#0D9488' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { r: { beginAtZero: true, max: 100 } } } }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfDailyCanvas').getContext('2d'), { type: 'line', data: { labels: ['W1', 'W2', 'W3', 'W4'], datasets: [{ label: translations[currentLang].kpiExpenses, data: [data.ta * 0.2, data.ta * 0.4, data.ta * 0.7, data.ta], borderColor: '#059669', fill: true }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfHistoryCanvas').getContext('2d'), { type: 'line', data: { labels: comp.labels, datasets: [{ label: translations[currentLang].remainingFromPlanned, data: comp.values, borderColor: '#C026D3', fill: true }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfCardSpendCanvas').getContext('2d'), { type: 'bar', data: { labels: data.cardSpendLabels.length ? data.cardSpendLabels : ['-'], datasets: [{ data: data.cardSpendValues.length ? data.cardSpendValues : [0], backgroundColor: data.cardSpendColors.length ? data.cardSpendColors : ['#6366F1'] }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfBarCanvas').getContext('2d'), { type: 'bar', data: { labels: data.cats, datasets: [{ label: translations[currentLang].thPlanned, data: data.pData, backgroundColor: '#0284C7' }, { label: translations[currentLang].thActual, data: data.aData, backgroundColor: '#EA580C' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
 
         return { sheet, monthTitle };
     }
@@ -3272,100 +2890,42 @@
     async function buildMonthPdfArtifact(monthId) {
         let rendered = renderPdfSheetContent(monthId);
         if (!rendered || !rendered.sheet) return null;
-
         if (document.fonts && document.fonts.ready) await document.fonts.ready;
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise(resolve => setTimeout(resolve, 250));
-
-        const sheetWidth = 1122;
-        const sheetHeight = 793;
-
-        const canvas = await html2canvas(rendered.sheet, {
-            scale: 3,
-            width: sheetWidth,
-            height: sheetHeight,
-            windowWidth: sheetWidth,
-            windowHeight: sheetHeight,
-            useCORS: true,
-            allowTaint: true,
-            backgroundColor: '#FFFFFF',
-            imageSmoothingEnabled: true,
-            imageSmoothingQuality: 'high',
-            logging: false
-        });
-
-        const imgData = canvas.toDataURL('image/png', 1.0);
+        const canvas = await html2canvas(rendered.sheet, { scale: 2.5, width: 1122, height: 793, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: false });
-        const pageW = pdf.internal.pageSize.getWidth();
-        const pageH = pdf.internal.pageSize.getHeight();
-
-        pdf.addImage(imgData, 'PNG', 0, 0, pageW, pageH, undefined, 'SLOW');
-
-        let safeFileName = `Oikonomia-${rendered.monthTitle.replace(/[^\w\u0600-\u06FF-]+/g, '_')}.pdf`;
-        return { pdf, safeFileName, monthTitle: rendered.monthTitle };
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        pdf.addImage(canvas.toDataURL('image/png', 1.0), 'PNG', 0, 0, pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight());
+        return { pdf, safeFileName: `Oikonomia-${rendered.monthTitle.replace(/[^\w\u0600-\u06FF-]+/g, '_')}.pdf`, monthTitle: rendered.monthTitle };
     }
 
     async function downloadMonthPdfDirectly(monthId) {
         let btn = document.getElementById(`pdf-btn-${monthId}`);
         if (btn) { btn.disabled = true; btn.innerText = translations[currentLang].downloadingPdf; }
-
-        const resetBtn = () => {
+        try {
+            const artifact = await buildMonthPdfArtifact(monthId);
+            if (artifact) artifact.pdf.save(artifact.safeFileName);
+        } finally {
             destroyPdfCharts();
             if (btn) { btn.disabled = false; btn.innerText = translations[currentLang].pdfBtn; }
-        };
-
-        try {
-            if (typeof html2canvas === 'function' && window.jspdf && typeof window.jspdf.jsPDF === 'function') {
-                const artifact = await buildMonthPdfArtifact(monthId);
-                if (artifact) artifact.pdf.save(artifact.safeFileName);
-                resetBtn();
-            } else {
-                window.print();
-                resetBtn();
-            }
-        } catch (err) {
-            console.error('PDF Export Error:', err);
-            resetBtn();
         }
     }
 
     async function sendMonthPdfToWhatsApp(monthId) {
         let uData = users[currentUser] || {};
         let phone = normalizeWhatsAppPhone(uData.phone || '');
-        if (phone.length < 10) {
-            showHistoryStatusBanner(translations[currentLang].waPhoneRequired, 'error');
-            return;
-        }
-        if (!uData.waPhoneVerified || uData.verifiedPhone !== phone) {
-            showHistoryStatusBanner(translations[currentLang].waReportNeedVerify, 'error');
-            return;
-        }
-
+        if (phone.length < 10) { showHistoryStatusBanner(translations[currentLang].waPhoneRequired, 'error'); return; }
+        if (!uData.waPhoneVerified || uData.verifiedPhone !== phone) { showHistoryStatusBanner(translations[currentLang].waReportNeedVerify, 'error'); return; }
         let btn = document.getElementById(`wa-btn-${monthId}`);
         if (btn) { btn.disabled = true; btn.innerText = translations[currentLang].waSending; }
-        showHistoryStatusBanner(
-            currentLang === 'ar' ? 'جاري تجهيز وإرسال تقرير PDF إلى واتساب...' : 'Generating and sending PDF report to WhatsApp...',
-            'info'
-        );
-
-        const resetBtn = () => {
-            destroyPdfCharts();
-            if (btn) { btn.disabled = false; btn.innerText = `📲 ${translations[currentLang].waSendBtn}`; }
-        };
-
         try {
             await dispatchMonthPdfToWhatsApp(monthId, phone);
             showHistoryStatusBanner(translations[currentLang].waReportSentSuccess, 'success');
         } catch (err) {
-            const detail = err?.message || '';
-            console.error('WhatsApp Report Send Error:', detail);
-            showHistoryStatusBanner(
-                detail ? `${translations[currentLang].waReportSentFailed} (${detail})` : translations[currentLang].waReportSentFailed,
-                'error'
-            );
+            showHistoryStatusBanner(translations[currentLang].waReportSentFailed, 'error');
         } finally {
-            resetBtn();
+            destroyPdfCharts();
+            if (btn) { btn.disabled = false; btn.innerText = `📲 ${translations[currentLang].waSendBtn}`; }
         }
     }
 
@@ -3373,54 +2933,18 @@
         if (profileLocked) return;
         const statusEl = document.getElementById('wa-save-status');
         const sendBtn = document.getElementById('send-wa-otp-btn');
-        const rawPhone = document.getElementById('edit-prof-phone')?.value.trim() || '';
-        const phone = normalizeWhatsAppPhone(rawPhone);
-
-        if (phone.length < 10) {
-            statusEl.style.display = 'block';
-            statusEl.style.color = 'var(--danger)';
-            statusEl.innerText = translations[currentLang].waPhoneRequired;
-            return;
-        }
-
+        const phone = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone')?.value.trim() || '');
+        if (phone.length < 10) { statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waPhoneRequired; return; }
         if (sendBtn) sendBtn.disabled = true;
-        statusEl.style.display = 'block';
-        statusEl.style.color = 'var(--text-muted)';
-        statusEl.innerText = currentLang === 'ar' ? 'جاري إرسال رمز التحقق...' : 'Sending verification code...';
-
         try {
-            const response = await fetch(WHATSAPP_OTP_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    phone: phone,
-                    uid: firebaseUid || currentUser || 'anonymous'
-                })
-            });
-
-            const rawText = await response.text();
-            let data = null;
-            try { data = JSON.parse(rawText); } catch (_) { data = { rawText }; }
-
-            if (!response.ok || !data || data.ok !== true) {
-                const serverMsg = data?.error || data?.message || data?.rawText || `HTTP ${response.status}`;
-                console.error('OTP Server Rejected:', response.status, data);
-                throw new Error(typeof serverMsg === 'string' ? serverMsg : JSON.stringify(serverMsg));
-            }
-
+            const response = await fetch(WHATSAPP_OTP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, uid: firebaseUid || currentUser || 'anonymous' }) });
+            const data = await response.json();
+            if (!response.ok || !data.ok) throw new Error(data.error || 'OTP failed');
             pendingWaPhone = phone;
-            const otpBox = document.getElementById('wa-otp-input-box');
-            if (otpBox) otpBox.classList.remove('hidden');
-            const codeInput = document.getElementById('wa-otp-code-input');
-            if (codeInput) { codeInput.value = ''; codeInput.focus(); }
-
-            statusEl.style.color = '#15803D';
-            statusEl.innerText = translations[currentLang].waOtpSentMsg;
+            document.getElementById('wa-otp-input-box')?.classList.remove('hidden');
+            statusEl.style.display = 'block'; statusEl.style.color = '#15803D'; statusEl.innerText = translations[currentLang].waOtpSentMsg;
         } catch (err) {
-            const detail = err?.message || String(err);
-            console.error('Send OTP Error Detail:', detail);
-            statusEl.style.color = 'var(--danger)';
-            statusEl.innerText = `${translations[currentLang].waOtpSendFailedMsg} (${detail})`;
+            statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waOtpSendFailedMsg;
         } finally {
             if (sendBtn) sendBtn.disabled = false;
         }
@@ -3428,38 +2952,14 @@
 
     async function dispatchMonthPdfToWhatsApp(monthId, phone) {
         const artifact = await buildMonthPdfArtifact(monthId);
-        if (!artifact || !artifact.pdf) throw new Error('Failed to generate PDF');
-
-        const dataUri = artifact.pdf.output('datauristring');
-        const pdfBase64 = typeof dataUri === 'string' && dataUri.includes(',') ? dataUri.split(',')[1] : '';
-        if (!pdfBase64) throw new Error('Empty PDF data');
-
-        const caption = currentLang === 'ar'
-            ? `تقريرك المالي لشهر ${artifact.monthTitle} من منصة Oikonomia`
-            : `Your Oikonomia financial report for ${artifact.monthTitle}`;
-
+        const pdfBase64 = artifact.pdf.output('datauristring').split(',')[1];
         const response = await fetch(WHATSAPP_API_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                phone: normalizeWhatsAppPhone(phone),
-                uid: firebaseUid || currentUser || 'anonymous',
-                fileName: artifact.safeFileName,
-                caption: caption,
-                pdfBase64: pdfBase64
-            })
+            body: JSON.stringify({ phone: normalizeWhatsAppPhone(phone), uid: firebaseUid || currentUser || 'anonymous', fileName: artifact.safeFileName, caption: `Oikonomia - ${artifact.monthTitle}`, pdfBase64 })
         });
-
-        const rawText = await response.text();
-        let resData = null;
-        try { resData = JSON.parse(rawText); } catch (_) { resData = { rawText }; }
-
-        if (!response.ok || !resData || resData.ok !== true) {
-            const serverMsg = resData?.error || resData?.message || resData?.rawText || `HTTP ${response.status}`;
-            console.error('WhatsApp Report Rejected:', response.status, resData);
-            throw new Error(typeof serverMsg === 'string' ? serverMsg : JSON.stringify(serverMsg));
-        }
-        return resData;
+        const resData = await response.json();
+        if (!response.ok || !resData.ok) throw new Error(resData.error || 'WA send failed');
     }
 
     async function checkAndRunScheduledWhatsAppReport() {
@@ -3467,35 +2967,20 @@
         const uData = users[currentUser];
         const phone = normalizeWhatsAppPhone(uData.phone || '');
         if (!uData.waAutoReport || phone.length < 10 || !uData.waPhoneVerified) return;
-
         const now = new Date();
-        const year = now.getFullYear();
-        const month = now.getMonth();
-        const monthKey = `${year}-${String(month + 1).padStart(2, '0')}`;
+        const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
         if (uData.waLastAutoSentMonth === monthKey) return;
-
-        const lastDayOfMonth = new Date(year, month + 1, 0).getDate();
-        const targetDay = (uData.waAutoDay && uData.waAutoDay !== 'last_day')
-            ? Math.min(lastDayOfMonth, Math.max(1, parseInt(uData.waAutoDay, 10) || lastDayOfMonth))
-            : lastDayOfMonth;
-
-        const [targetHourStr, targetMinStr] = String(uData.waAutoTime || '20:00').split(':');
-        const targetHour = parseInt(targetHourStr, 10) || 20;
-        const targetMin = parseInt(targetMinStr, 10) || 0;
-
-        const scheduledDate = new Date(year, month, targetDay, targetHour, targetMin, 0, 0);
-        if (now < scheduledDate) return;
-
+        const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const targetDay = (uData.waAutoDay && uData.waAutoDay !== 'last_day') ? Math.min(lastDay, parseInt(uData.waAutoDay, 10) || lastDay) : lastDay;
+        const [h, min] = String(uData.waAutoTime || '20:00').split(':').map(n => parseInt(n, 10) || 0);
+        if (now < new Date(now.getFullYear(), now.getMonth(), targetDay, h, min)) return;
         ensureCurrentDashboardMonthAutoSaved(false);
         if (!currentMonthId) return;
-
         isSendingAutoWaReport = true;
         try {
             await dispatchMonthPdfToWhatsApp(currentMonthId, phone);
             uData.waLastAutoSentMonth = monthKey;
             pushStateToCloud();
-        } catch (err) {
-            console.error('Scheduled Monthly WhatsApp Report Error:', err?.message || err);
         } finally {
             destroyPdfCharts();
             isSendingAutoWaReport = false;
@@ -3508,32 +2993,41 @@
         cardsLocked = true;
         const displayName = getDisplayMonthName(id, monthsDB[id]);
         monthsDB[id].name = displayName;
-        const isUpcomingPreview = isMonthUpcomingBefore26(id, monthsDB[id]);
+
+        const locked = isMonthLocked(id, monthsDB[id]);
+        const upcoming = isMonthUpcoming(id, monthsDB[id]);
         syncMonthsDB();
 
         let prefix = currentLang === 'ar' ? 'نظرة عامة: ' : 'Overview: ';
         document.getElementById('dash-month-title').innerText = prefix + displayName;
 
         const previewBanner = document.getElementById('upcoming-preview-banner');
-        const previewText = document.getElementById('upcoming-preview-text');
-        if (previewBanner && previewText) {
-            if (isUpcomingPreview) {
-                previewText.innerText = currentLang === 'ar'
-                    ? `⏳ أنت الآن تستعرض وتعدّل شهر (${displayName}) القادم — سيُعرض رسمياً في الرئيسية يوم 26.`
-                    : `⏳ You are previewing & editing upcoming (${displayName}) — it will officially display on the 26th.`;
+        const lockedBanner = document.getElementById('locked-month-banner');
+        if (previewBanner) {
+            if (!locked && upcoming) {
+                document.getElementById('upcoming-preview-text').innerText = currentLang === 'ar'
+                    ? `⏳ أنت تستعرض وتعدّل شهر (${displayName}) بشكل مستقل.`
+                    : `⏳ Viewing & editing independent upcoming month (${displayName}).`;
                 previewBanner.classList.remove('hidden');
-            } else {
-                previewBanner.classList.add('hidden');
-            }
+            } else previewBanner.classList.add('hidden');
         }
+        if (lockedBanner) {
+            if (locked) {
+                document.getElementById('locked-month-text').innerText = translations[currentLang].lockedMonthBannerText;
+                lockedBanner.classList.remove('hidden');
+            } else lockedBanner.classList.add('hidden');
+        }
+
+        document.getElementById('edit-income-icon')?.classList.toggle('hidden', locked);
+        document.getElementById('edit-goal-icon')?.classList.toggle('hidden', locked);
+        document.getElementById('dash-edit-data-btn')?.classList.toggle('hidden', locked);
 
         document.getElementById('income-edit-box').classList.add('hidden');
         document.getElementById('goal-edit-box').classList.add('hidden');
 
         applyCardsLockUI();
-        renderTableEdit(); 
-        renderTableReadonly(); 
-        calc(); 
+        renderTableEdit();
+        calc();
         navigate('dashboard');
     }
 
@@ -3550,23 +3044,16 @@
         return `<select class="table-card-select" style="${styleAttr}" ${disabledAttr} onchange="${onchangeHandler}">${options}</select>`;
     }
 
-    function renderTableReadonly() {
+    function renderTableReadonly(isLocked = cardsLocked) {
         let m = monthsDB[currentMonthId];
         if (!m) return;
         let tbody = document.getElementById('readonly-table-body');
         tbody.innerHTML = '';
         m.expenses.forEach((ex, i) => {
-            if(!ex.cat && ex.p === '' && ex.a === '') return;
+            if (!ex.cat && ex.p === '' && ex.a === '') return;
             let rem = (parseFloat(ex.p)||0) - (parseFloat(ex.a)||0);
-            let cardSelect = buildCardSelectHTML(ex.cardId || '', `updateExpenseCardInDashboard(${i}, this.value); renderTableReadonly();`, cardsLocked);
-            tbody.innerHTML += `
-                <tr>
-                    <td>${ex.cat || '-'}</td>
-                    <td>${ex.p || 0} SAR</td>
-                    <td>${ex.a || 0} SAR</td>
-                    <td>${cardSelect}</td>
-                    <td class="${rem < 0 ? 'text-red' : 'text-green'}">${Math.abs(rem)} SAR</td>
-                </tr>`;
+            let cardSelect = buildCardSelectHTML(ex.cardId || '', `updateExpenseCardInDashboard(${i}, this.value); renderTableReadonly(${isLocked});`, isLocked);
+            tbody.innerHTML += `<tr><td>${ex.cat || '-'}</td><td>${ex.p || 0} SAR</td><td>${ex.a || 0} SAR</td><td>${cardSelect}</td><td class="${rem < 0 ? 'text-red' : 'text-green'}">${Math.abs(rem)} SAR</td></tr>`;
         });
     }
 
@@ -3574,13 +3061,9 @@
         if (fromIndex === null || toIndex === null || fromIndex === toIndex) return;
         saveDOMtoDB();
         let list = monthsDB[currentMonthId].expenses;
-        if (!list[fromIndex] || toIndex < 0 || toIndex >= list.length) return;
         const [movedItem] = list.splice(fromIndex, 1);
         list.splice(toIndex, 0, movedItem);
-        renderTableEdit();
-        renderTableReadonly();
-        calc();
-        syncMonthsDB();
+        renderTableEdit(); calc(); syncMonthsDB();
     }
 
     function updateEditTableTotals() {
@@ -3588,21 +3071,15 @@
         if (!m) return;
         let sumP = 0, sumA = 0;
         m.expenses.forEach((_, i) => {
-            let pEl = document.getElementById(`p_${i}`);
-            let aEl = document.getElementById(`a_${i}`);
-            if (pEl) sumP += parseFloat(pEl.value) || 0;
-            if (aEl) sumA += parseFloat(aEl.value) || 0;
+            sumP += parseFloat(document.getElementById(`p_${i}`)?.value) || 0;
+            sumA += parseFloat(document.getElementById(`a_${i}`)?.value) || 0;
         });
         let sumRem = sumP - sumA;
-        let spEl = document.getElementById('sum-planned');
-        let saEl = document.getElementById('sum-actual');
-        let srEl = document.getElementById('sum-remaining');
-        if (spEl) spEl.innerText = sumP.toLocaleString() + ' SAR';
-        if (saEl) saEl.innerText = sumA.toLocaleString() + ' SAR';
-        if (srEl) {
-            srEl.innerText = Math.abs(sumRem).toLocaleString() + ' SAR';
-            srEl.className = sumRem < 0 ? 'text-red' : 'text-green';
-        }
+        document.getElementById('sum-planned').innerText = sumP.toLocaleString() + ' SAR';
+        document.getElementById('sum-actual').innerText = sumA.toLocaleString() + ' SAR';
+        const srEl = document.getElementById('sum-remaining');
+        srEl.innerText = Math.abs(sumRem).toLocaleString() + ' SAR';
+        srEl.className = sumRem < 0 ? 'text-red' : 'text-green';
     }
 
     function renderTableEdit() {
@@ -3615,11 +3092,7 @@
         m.expenses.forEach((ex, i) => {
             let rem = (parseFloat(ex.p) || 0) - (parseFloat(ex.a) || 0);
             let cardOptions = `<option value="">${translations[currentLang].selectCardDefault}</option>`;
-            cards.forEach(c => {
-                let sel = (ex.cardId === c.id) ? 'selected' : '';
-                cardOptions += `<option value="${c.id}" ${sel}>${c.name}</option>`;
-            });
-
+            cards.forEach(c => { cardOptions += `<option value="${c.id}" ${ex.cardId === c.id ? 'selected' : ''}>${c.name}</option>`; });
             let tr = document.createElement('tr');
             tr.setAttribute('data-index', i);
             tr.innerHTML = `
@@ -3631,135 +3104,58 @@
                 <td id="r_${i}">${rem}</td>
                 <td><button onclick="deleteRow(${i})" class="action-btn">🗑️</button></td>
             `;
-
             const handle = tr.querySelector('.drag-handle-cell');
             handle.addEventListener('mousedown', () => { tr.draggable = true; });
             handle.addEventListener('mouseup', () => { tr.draggable = false; });
-
-            tr.addEventListener('dragstart', (e) => {
-                draggedRowIndex = i;
-                tr.classList.add('dragging-row');
-                e.dataTransfer.effectAllowed = 'move';
-            });
-
-            tr.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                if (draggedRowIndex === null || draggedRowIndex === i) return;
-                tr.classList.remove('drag-over-top', 'drag-over-bottom');
-                tr.classList.add(draggedRowIndex > i ? 'drag-over-top' : 'drag-over-bottom');
-            });
-
-            tr.addEventListener('dragleave', () => {
-                tr.classList.remove('drag-over-top', 'drag-over-bottom');
-            });
-
-            tr.addEventListener('drop', (e) => {
-                e.preventDefault();
-                tr.classList.remove('drag-over-top', 'drag-over-bottom');
-                if (draggedRowIndex !== null && draggedRowIndex !== i) {
-                    reorderExpenseRows(draggedRowIndex, i);
-                }
-                draggedRowIndex = null;
-            });
-
-            tr.addEventListener('dragend', () => {
-                tr.draggable = false;
-                tr.classList.remove('dragging-row');
-                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
-                draggedRowIndex = null;
-            });
-
-            let touchTargetIndex = null;
-            handle.addEventListener('touchstart', () => {
-                draggedRowIndex = i;
-                touchTargetIndex = i;
-                tr.classList.add('dragging-row');
-            }, { passive: true });
-
-            handle.addEventListener('touchmove', (e) => {
-                if (draggedRowIndex === null) return;
-                e.preventDefault();
-                const touch = e.touches[0];
-                const elem = document.elementFromPoint(touch.clientX, touch.clientY);
-                const targetRow = elem ? elem.closest('tr[data-index]') : null;
-                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
-                if (targetRow) {
-                    const overIdx = parseInt(targetRow.getAttribute('data-index'), 10);
-                    if (!isNaN(overIdx) && overIdx !== draggedRowIndex) {
-                        touchTargetIndex = overIdx;
-                        targetRow.classList.add(draggedRowIndex > overIdx ? 'drag-over-top' : 'drag-over-bottom');
-                    }
-                }
-            }, { passive: false });
-
-            handle.addEventListener('touchend', () => {
-                tr.classList.remove('dragging-row');
-                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
-                if (draggedRowIndex !== null && touchTargetIndex !== null && draggedRowIndex !== touchTargetIndex) {
-                    reorderExpenseRows(draggedRowIndex, touchTargetIndex);
-                }
-                draggedRowIndex = null;
-                touchTargetIndex = null;
-            });
-
+            tr.addEventListener('dragstart', (e) => { draggedRowIndex = i; tr.classList.add('dragging-row'); e.dataTransfer.effectAllowed = 'move'; });
+            tr.addEventListener('dragover', (e) => { e.preventDefault(); });
+            tr.addEventListener('drop', (e) => { e.preventDefault(); if (draggedRowIndex !== null && draggedRowIndex !== i) reorderExpenseRows(draggedRowIndex, i); draggedRowIndex = null; });
+            tr.addEventListener('dragend', () => { tr.draggable = false; tr.classList.remove('dragging-row'); draggedRowIndex = null; });
             tbody.appendChild(tr);
             calcEditRow(i);
         });
-
         updateEditTableTotals();
     }
 
     function deleteRow(i) { saveDOMtoDB(); monthsDB[currentMonthId].expenses.splice(i, 1); renderTableEdit(); calc(); syncMonthsDB(); }
     function calcEditRow(i) {
-        let p = parseFloat(document.getElementById(`p_${i}`).value)||0;
-        let a = parseFloat(document.getElementById(`a_${i}`).value)||0;
-        let rem = p - a;
+        let rem = (parseFloat(document.getElementById(`p_${i}`).value)||0) - (parseFloat(document.getElementById(`a_${i}`).value)||0);
         let td = document.getElementById(`r_${i}`);
         td.innerText = Math.abs(rem) + " SAR";
         td.className = rem < 0 ? 'text-red' : 'text-green';
         updateEditTableTotals();
     }
     function addNewRow() { saveDOMtoDB(); monthsDB[currentMonthId].expenses.push({ cat: "", p: '', a: '', cardId: '' }); renderTableEdit(); }
-    
+
     function saveDOMtoDB() {
         let m = monthsDB[currentMonthId], newExp = [];
         if (!m) return;
         m.expenses.forEach((_, i) => {
             let cEl = document.getElementById(`c_${i}`);
-            let pEl = document.getElementById(`p_${i}`);
-            let aEl = document.getElementById(`a_${i}`);
-            let cardEl = document.getElementById(`card_${i}`);
-            if(!cEl) return;
-            let c = cEl.value.trim();
-            let p = pEl.value;
-            let a = aEl.value;
-            let cardId = cardEl ? cardEl.value : '';
-            if(c !== '' || p !== '' || a !== '') {
-                newExp.push({ cat: c, p: p === '' ? '' : parseFloat(p), a: a === '' ? '' : parseFloat(a), cardId: cardId });
-            }
+            if (!cEl) return;
+            let c = cEl.value.trim(), p = document.getElementById(`p_${i}`).value, a = document.getElementById(`a_${i}`).value, cardId = document.getElementById(`card_${i}`)?.value || '';
+            if (c !== '' || p !== '' || a !== '') newExp.push({ cat: c, p: p === '' ? '' : parseFloat(p), a: a === '' ? '' : parseFloat(a), cardId });
         });
         m.expenses = newExp;
     }
 
     function saveMonthData() {
+        if (isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         const editedMonthId = currentMonthId;
         saveDOMtoDB();
         cardsLocked = true;
         applyCardsLockUI();
         syncMonthsDB();
         calcCumulative();
-        if (editedMonthId && monthsDB[editedMonthId]) {
-            openMonth(editedMonthId);
-        } else {
-            navigate('dashboard');
-        }
+        if (editedMonthId && monthsDB[editedMonthId]) openMonth(editedMonthId);
+        else navigate('dashboard');
     }
 
     function calcCumulative() {
         let cum = 0;
         for (let id in monthsDB) {
             let m = monthsDB[id];
-            if (m.userId === currentUser && !m.isDeleted && !isMonthUpcomingBefore26(id, m)) {
+            if (m.userId === currentUser && !m.isDeleted && !isMonthUpcoming(id, m)) {
                 m.expenses.forEach(ex => cum += ((parseFloat(ex.p)||0) - (parseFloat(ex.a)||0)));
             }
         }
@@ -3770,53 +3166,26 @@
         let container = document.getElementById('progress-bars-container');
         if (!container) return;
         let validItems = m.expenses.filter(ex => ex.cat || (parseFloat(ex.p)||0) > 0 || (parseFloat(ex.a)||0) > 0);
-        if (validItems.length === 0) {
-            container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); margin:0;">${translations[currentLang].noProgressData}</p>`;
-            return;
-        }
+        if (validItems.length === 0) { container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); margin:0;">${translations[currentLang].noProgressData}</p>`; return; }
         container.innerHTML = validItems.map((ex, idx) => {
-            let label = ex.cat || `Item ${idx + 1}`;
-            let p = parseFloat(ex.p) || 0;
-            let a = parseFloat(ex.a) || 0;
+            let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0;
             let pct = p > 0 ? Math.round((a / p) * 100) : (a > 0 ? 100 : 0);
             let barPct = Math.min(100, Math.max(0, pct));
             let barColor = getBudgetConsumptionColor(pct);
             let textColor = pct > 100 ? 'var(--danger)' : (pct === 100 ? 'var(--success)' : 'var(--text-muted)');
-            return `
-                <div class="progress-item">
-                    <div class="progress-cat-title">${label}</div>
-                    <div class="progress-val-sub" style="color:${textColor};">${a.toLocaleString()} / ${p.toLocaleString()} SAR (${pct}%)</div>
-                    <div class="progress-track">
-                        <div class="progress-fill" style="width:${barPct}%; background:${barColor};"></div>
-                    </div>
-                </div>
-            `;
+            return `<div class="progress-item"><div class="progress-cat-title">${ex.cat || `Item ${idx + 1}`}</div><div class="progress-val-sub" style="color:${textColor};">${a.toLocaleString()} / ${p.toLocaleString()} SAR (${pct}%)</div><div class="progress-track"><div class="progress-fill" style="width:${barPct}%; background:${barColor};"></div></div></div>`;
         }).join('');
     }
 
     function renderSpendingInsights(m, ta) {
         let container = document.getElementById('spending-insights-container');
         if (!container) return;
-        let cards = getMonthCards(currentMonthId);
-        let insights = computeInsightsData(m.expenses, cards, ta);
-
+        let insights = computeInsightsData(m.expenses, getMonthCards(currentMonthId), ta);
         container.innerHTML = `
-            <div class="stat-mini-box">
-                <span style="color:var(--text-muted);">${translations[currentLang].highestCatLabel}</span>
-                <span>${insights.highestItem.name} (${insights.highestItem.val.toLocaleString()} SAR)</span>
-            </div>
-            <div class="stat-mini-box">
-                <span style="color:var(--text-muted);">${translations[currentLang].avgItemLabel}</span>
-                <span>${insights.avgSpend.toLocaleString()} SAR</span>
-            </div>
-            <div class="stat-mini-box">
-                <span style="color:var(--text-muted);">${translations[currentLang].onTrackCatsLabel} / ${translations[currentLang].overBudgetCatsLabel}</span>
-                <span><strong class="text-green">${insights.onTrackCount}</strong> / <strong class="text-red">${insights.overBudgetCount}</strong></span>
-            </div>
-            <div class="stat-mini-box" style="margin-bottom:0;">
-                <span style="color:var(--text-muted);">${translations[currentLang].unassignedSpendLabel}</span>
-                <span>${insights.unassignedSpend.toLocaleString()} SAR</span>
-            </div>
+            <div class="stat-mini-box"><span style="color:var(--text-muted);">${translations[currentLang].highestCatLabel}</span><span>${insights.highestItem.name} (${insights.highestItem.val.toLocaleString()} SAR)</span></div>
+            <div class="stat-mini-box"><span style="color:var(--text-muted);">${translations[currentLang].avgItemLabel}</span><span>${insights.avgSpend.toLocaleString()} SAR</span></div>
+            <div class="stat-mini-box"><span style="color:var(--text-muted);">${translations[currentLang].onTrackCatsLabel} / ${translations[currentLang].overBudgetCatsLabel}</span><span><strong class="text-green">${insights.onTrackCount}</strong> / <strong class="text-red">${insights.overBudgetCount}</strong></span></div>
+            <div class="stat-mini-box" style="margin-bottom:0;"><span style="color:var(--text-muted);">${translations[currentLang].unassignedSpendLabel}</span><span>${insights.unassignedSpend.toLocaleString()} SAR</span></div>
         `;
     }
 
@@ -3829,7 +3198,6 @@
             tp += p; ta += a; cats.push(ex.cat || `Item ${i+1}`); aData.push(a); pData.push(p);
         });
         document.getElementById('bento-planned').innerText = tp.toLocaleString() + " SAR";
-
         let totalInc = getMonthIncomeValue(m, tp);
         document.getElementById('kpi-income').innerText = totalInc.toLocaleString() + " SAR";
         document.getElementById('kpi-expenses').innerText = ta.toLocaleString() + " SAR";
@@ -3849,226 +3217,76 @@
 
         let cards = getMonthCards(currentMonthId);
         let cardsGrid = document.getElementById('cards-widgets-grid');
-        let cardChartLabels = [];
-        let cardChartValues = [];
-        let cardChartColors = [];
-
-        if (cards.length > 0) {
-            cardsGrid.innerHTML = '';
-            cards.forEach(c => {
-                let fullAmount = parseFloat(c.limit) || 0;
-                let plannedOnCard = 0;
-                let spentOnCard = 0;
-                m.expenses.forEach(ex => {
-                    if (ex.cardId === c.id) {
-                        plannedOnCard += (parseFloat(ex.p) || 0);
-                        spentOnCard += (parseFloat(ex.a) || 0);
-                    }
-                });
-                let remCard = fullAmount - spentOnCard;
-                let colorClass = remCard < 0 ? 'text-red' : 'text-green';
-                cardsGrid.innerHTML += `
-                    <div class="kpi-card" style="border-top: 4px solid ${c.color};">
-                        <p style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                            <span>${translations[currentLang].cardRemainingSuffix}</span>
-                            <span class="card-colored-badge" style="background:${c.color}; padding:2px 8px; font-size:11px;">${c.name}</span>
-                        </p>
-                        <h3 class="${colorClass}">${remCard.toLocaleString()} SAR</h3>
-                        <div class="card-details-list">
-                            <div class="card-detail-row">
-                                <span>${translations[currentLang].cardFullAmountLabel}</span>
-                                <span>${fullAmount.toLocaleString()} SAR</span>
-                            </div>
-                            <div class="card-detail-row">
-                                <span>${translations[currentLang].cardPlannedLabel}</span>
-                                <span style="color: var(--brand-blue);">${plannedOnCard.toLocaleString()} SAR</span>
-                            </div>
-                            <div class="card-detail-row">
-                                <span>${translations[currentLang].cardSpentLabel}</span>
-                                <span class="text-red">${spentOnCard.toLocaleString()} SAR</span>
-                            </div>
-                            <div class="card-detail-row">
-                                <span>${translations[currentLang].cardLeftLabel}</span>
-                                <span class="${colorClass}">${remCard.toLocaleString()} SAR</span>
-                            </div>
-                        </div>
+        let cardChartLabels = [], cardChartValues = [], cardChartColors = [];
+        cardsGrid.innerHTML = '';
+        cards.forEach(c => {
+            let fullAmount = parseFloat(c.limit) || 0, plannedOnCard = 0, spentOnCard = 0;
+            m.expenses.forEach(ex => { if (ex.cardId === c.id) { plannedOnCard += (parseFloat(ex.p) || 0); spentOnCard += (parseFloat(ex.a) || 0); } });
+            let remCard = fullAmount - spentOnCard;
+            let colorClass = remCard < 0 ? 'text-red' : 'text-green';
+            cardsGrid.innerHTML += `
+                <div class="kpi-card" style="border-top: 4px solid ${c.color};">
+                    <p style="display:flex; align-items:center; justify-content:space-between; gap:6px;"><span>${translations[currentLang].cardRemainingSuffix}</span><span class="card-colored-badge" style="background:${c.color}; padding:2px 8px; font-size:11px;">${c.name}</span></p>
+                    <h3 class="${colorClass}">${remCard.toLocaleString()} SAR</h3>
+                    <div class="card-details-list">
+                        <div class="card-detail-row"><span>${translations[currentLang].cardFullAmountLabel}</span><span>${fullAmount.toLocaleString()} SAR</span></div>
+                        <div class="card-detail-row"><span>${translations[currentLang].cardPlannedLabel}</span><span style="color: var(--brand-blue);">${plannedOnCard.toLocaleString()} SAR</span></div>
+                        <div class="card-detail-row"><span>${translations[currentLang].cardSpentLabel}</span><span class="text-red">${spentOnCard.toLocaleString()} SAR</span></div>
+                        <div class="card-detail-row"><span>${translations[currentLang].cardLeftLabel}</span><span class="${colorClass}">${remCard.toLocaleString()} SAR</span></div>
                     </div>
-                `;
-                cardChartLabels.push(c.name);
-                cardChartValues.push(spentOnCard);
-                cardChartColors.push(c.color);
-            });
-        } else {
-            cardsGrid.innerHTML = '';
-        }
+                </div>`;
+            cardChartLabels.push(c.name); cardChartValues.push(spentOnCard); cardChartColors.push(c.color);
+        });
 
         let alertsUl = document.getElementById('alerts-list');
         alertsUl.innerHTML = '';
         let hasAlert = false;
         m.expenses.forEach(ex => {
-            let p = parseFloat(ex.p)||0; let a = parseFloat(ex.a)||0;
-            if(a > p && p > 0) {
-                alertsUl.innerHTML += `<li style="color:var(--danger)">Category <strong>${ex.cat}</strong> has exceeded the planned budget!</li>`;
-                hasAlert = true;
-            } else if(a >= p * 0.85 && p > 0) {
-                alertsUl.innerHTML += `<li style="color:var(--warning)">Category <strong>${ex.cat}</strong> is approaching its budget limit.</li>`;
-                hasAlert = true;
-            }
+            let p = parseFloat(ex.p)||0, a = parseFloat(ex.a)||0;
+            if (a > p && p > 0) { alertsUl.innerHTML += `<li style="color:var(--danger)">Category <strong>${ex.cat}</strong> has exceeded the planned budget!</li>`; hasAlert = true; }
+            else if (a >= p * 0.85 && p > 0) { alertsUl.innerHTML += `<li style="color:var(--warning)">Category <strong>${ex.cat}</strong> is approaching its budget limit.</li>`; hasAlert = true; }
         });
-        if(!hasAlert) alertsUl.innerHTML = `<li>${translations[currentLang].defaultAlert}</li>`;
+        if (!hasAlert) alertsUl.innerHTML = `<li>${translations[currentLang].defaultAlert}</li>`;
 
         let targetSavings = getMonthGoalValue(m);
         let minRemainingForGoal = Math.min(net, remPlanned);
-        let achievedPct = 0;
-        if (targetSavings === 0) achievedPct = minRemainingForGoal >= 0 ? 100 : 0;
-        else achievedPct = minRemainingForGoal >= targetSavings ? 100 : Math.min(100, Math.max(0, Math.round((minRemainingForGoal / targetSavings) * 100)));
-
+        let achievedPct = targetSavings === 0 ? (minRemainingForGoal >= 0 ? 100 : 0) : (minRemainingForGoal >= targetSavings ? 100 : Math.min(100, Math.max(0, Math.round((minRemainingForGoal / targetSavings) * 100))));
         document.getElementById('goal-target-text').innerText = targetSavings.toLocaleString() + " SAR";
         let goalBar = document.getElementById('goal-progress-bar');
         goalBar.style.width = achievedPct + "%";
         goalBar.style.background = achievedPct >= 100 ? 'var(--success)' : 'var(--brand-blue)';
-
-        let goalStatusEl = document.getElementById('goal-status-text');
-        if (goalStatusEl) {
-            let minSourceName = net <= remPlanned ? translations[currentLang].kpiNet : translations[currentLang].remainingFromPlanned;
-            goalStatusEl.innerText = currentLang === 'ar'
-                ? `المعتمد (أقلهما - ${minSourceName}): ${minRemainingForGoal.toLocaleString()} SAR (${achievedPct}%)`
-                : `Counted (Min - ${minSourceName}): ${minRemainingForGoal.toLocaleString()} SAR (${achievedPct}%)`;
-            goalStatusEl.className = achievedPct >= 100 ? 'text-green' : '';
-        }
+        document.getElementById('goal-status-text').innerText = `${minRemainingForGoal.toLocaleString()} SAR (${achievedPct}%)`;
 
         renderBudgetConsumption(m);
         renderSpendingInsights(m, ta);
         updateCharts(tp, ta, cats, pData, aData, { labels: cardChartLabels, values: cardChartValues, colors: cardChartColors }, remPlanned);
     }
 
-    function updateCharts(tp, ta, cats, pData, aData, cardChartData = { labels: [], values: [], colors: [] }, remPlanned = 0) {
+    function updateCharts(tp, ta, cats, pData, aData, cardChartData, remPlanned) {
         let donutLabels = (tp === 0 && ta === 0) ? ['No Data'] : cats;
         let donutValues = (tp === 0 && ta === 0) ? [1] : aData;
-
-        if(donutChart) donutChart.destroy();
-        donutChart = new Chart(document.getElementById('donutChart').getContext('2d'), {
-            type: 'doughnut',
-            data: { labels: donutLabels, datasets: [{ data: donutValues, backgroundColor: getDistinctPalette(donutValues.length, 0) }] },
-            options: { responsive: true, maintainAspectRatio: false }
-        });
-        
-        if(barChart) barChart.destroy();
-        barChart = new Chart(document.getElementById('barChart').getContext('2d'), {
-            type: 'bar',
-            data: {
-                labels: cats,
-                datasets: [
-                    { label: translations[currentLang].thPlanned, data: pData, backgroundColor: '#008CFF', borderRadius: 4 },
-                    { label: translations[currentLang].thActual, data: aData, backgroundColor: '#F59E0B', borderRadius: 4 }
-                ]
-            },
-            options: { responsive: true, maintainAspectRatio: false }
-        });
-        
-        if(lineDaily) lineDaily.destroy();
-        lineDaily = new Chart(document.getElementById('lineChartDaily').getContext('2d'), {
-            type: 'line',
-            data: {
-                labels: ['W1', 'W2', 'W3', 'W4'],
-                datasets: [{
-                    label: translations[currentLang].kpiExpenses,
-                    data: [ta*0.2, ta*0.4, ta*0.7, ta],
-                    borderColor: '#10B981',
-                    backgroundColor: 'rgba(16, 185, 129, 0.14)',
-                    pointBackgroundColor: getDistinctPalette(4, 5),
-                    pointRadius: 4,
-                    fill: true
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false }
-        });
-        
-        if(lineHistory) lineHistory.destroy();
+        if (donutChart) donutChart.destroy();
+        donutChart = new Chart(document.getElementById('donutChart').getContext('2d'), { type: 'doughnut', data: { labels: donutLabels, datasets: [{ data: donutValues, backgroundColor: getDistinctPalette(donutValues.length, 0) }] }, options: { responsive: true, maintainAspectRatio: false } });
+        if (barChart) barChart.destroy();
+        barChart = new Chart(document.getElementById('barChart').getContext('2d'), { type: 'bar', data: { labels: cats, datasets: [{ label: translations[currentLang].thPlanned, data: pData, backgroundColor: '#008CFF' }, { label: translations[currentLang].thActual, data: aData, backgroundColor: '#F59E0B' }] }, options: { responsive: true, maintainAspectRatio: false } });
+        if (lineDaily) lineDaily.destroy();
+        lineDaily = new Chart(document.getElementById('lineChartDaily').getContext('2d'), { type: 'line', data: { labels: ['W1', 'W2', 'W3', 'W4'], datasets: [{ label: translations[currentLang].kpiExpenses, data: [ta*0.2, ta*0.4, ta*0.7, ta], borderColor: '#10B981', fill: true }] }, options: { responsive: true, maintainAspectRatio: false } });
+        if (lineHistory) lineHistory.destroy();
         let compSeries = getMonthlyComparisonSeries(currentMonthId, remPlanned);
-        lineHistory = new Chart(document.getElementById('lineChartHistory').getContext('2d'), {
-            type: 'line',
-            data: {
-                labels: compSeries.labels,
-                datasets: [{
-                    label: translations[currentLang].remainingFromPlanned,
-                    data: compSeries.values,
-                    borderColor: '#8B5CF6',
-                    backgroundColor: 'rgba(139, 92, 246, 0.14)',
-                    fill: true,
-                    tension: 0.3,
-                    pointRadius: 4,
-                    pointBackgroundColor: getDistinctPalette(compSeries.values.length, 9)
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false }
-        });
-        
-        if(gaugeChart) gaugeChart.destroy();
-        gaugeChart = new Chart(document.getElementById('gaugeChart').getContext('2d'), {
-            type: 'doughnut',
-            data: {
-                labels: [translations[currentLang].actualSpending, translations[currentLang].remainingFromPlanned],
-                datasets: [{
-                    data: (tp===0&&ta===0)?[0,1]:[ta, Math.max(0, tp-ta)],
-                    backgroundColor: ['#EF4444', '#06B6D4']
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, rotation: -90, circumference: 180, cutout: '80%' }
-        });
-
-        if(cardSpendingChart) cardSpendingChart.destroy();
-        let hasCardValues = cardChartData.labels.length > 0;
-        cardSpendingChart = new Chart(document.getElementById('cardSpendingChart').getContext('2d'), {
-            type: 'bar',
-            data: {
-                labels: hasCardValues ? cardChartData.labels : [translations[currentLang].thCard],
-                datasets: [{
-                    label: translations[currentLang].actualSpending,
-                    data: hasCardValues ? cardChartData.values : [0],
-                    backgroundColor: hasCardValues ? cardChartData.colors : ['#6366F1'],
-                    borderRadius: 6
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-        });
-        
-        if(efficiencyChart) efficiencyChart.destroy();
+        lineHistory = new Chart(document.getElementById('lineChartHistory').getContext('2d'), { type: 'line', data: { labels: compSeries.labels, datasets: [{ label: translations[currentLang].remainingFromPlanned, data: compSeries.values, borderColor: '#8B5CF6', fill: true }] }, options: { responsive: true, maintainAspectRatio: false } });
+        if (gaugeChart) gaugeChart.destroy();
+        gaugeChart = new Chart(document.getElementById('gaugeChart').getContext('2d'), { type: 'doughnut', data: { labels: [translations[currentLang].actualSpending, translations[currentLang].remainingFromPlanned], datasets: [{ data: (tp===0&&ta===0)?[0,1]:[ta, Math.max(0, tp-ta)], backgroundColor: ['#EF4444', '#06B6D4'] }] }, options: { responsive: true, maintainAspectRatio: false, rotation: -90, circumference: 180, cutout: '80%' } });
+        if (cardSpendingChart) cardSpendingChart.destroy();
+        cardSpendingChart = new Chart(document.getElementById('cardSpendingChart').getContext('2d'), { type: 'bar', data: { labels: cardChartData.labels.length ? cardChartData.labels : ['-'], datasets: [{ data: cardChartData.values.length ? cardChartData.values : [0], backgroundColor: cardChartData.colors.length ? cardChartData.colors : ['#6366F1'] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+        if (efficiencyChart) efficiencyChart.destroy();
         let effData = pData.map((p, idx) => p > 0 ? Math.min(100, Math.max(0, Math.round((aData[idx] / p) * 100))) : 0);
-        efficiencyChart = new Chart(document.getElementById('efficiencyChart').getContext('2d'), {
-            type: 'radar',
-            data: {
-                labels: cats,
-                datasets: [{
-                    label: translations[currentLang].chartConsumptionRate,
-                    data: effData,
-                    backgroundColor: 'rgba(20, 184, 166, 0.2)',
-                    borderColor: '#14B8A6',
-                    pointBackgroundColor: getDistinctPalette(effData.length, 13),
-                    pointBorderColor: '#fff',
-                    pointHoverBackgroundColor: '#fff',
-                    pointHoverBorderColor: '#14B8A6'
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, scales: { r: { beginAtZero: true, max: 100 } } }
-        });
+        efficiencyChart = new Chart(document.getElementById('efficiencyChart').getContext('2d'), { type: 'radar', data: { labels: cats, datasets: [{ label: translations[currentLang].chartConsumptionRate, data: effData, backgroundColor: 'rgba(20, 184, 166, 0.2)', borderColor: '#14B8A6' }] }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { beginAtZero: true, max: 100 } } } });
     }
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import {
-    getAuth,
-    GoogleAuthProvider,
-    signInWithPopup,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDUc87fDlu4E7TWE3l8ZSUzZC1xjVQctrE",
@@ -4085,42 +3303,17 @@
   const db = getFirestore(app);
   const provider = new GoogleAuthProvider();
 
-  async function loginWithGmail() {
-    const result = await signInWithPopup(auth, provider);
-    return result.user;
-  }
-
-  async function logoutGmail() {
-    await signOut(auth);
-  }
-
-  async function saveRiyalBAData(uid, data) {
-    if (!uid) return;
-    await setDoc(doc(db, "users", uid), {
-      ...data,
-      updatedAt: new Date().toISOString()
-    }, { merge: true });
-  }
-
-  async function loadRiyalBAData(uid) {
-    if (!uid) return null;
-    const snap = await getDoc(doc(db, "users", uid));
-    return snap.exists() ? snap.data() : null;
-  }
-
   window.riyalbaAuth = {
-    loginWithGmail,
-    logoutGmail,
-    saveRiyalBAData,
-    loadRiyalBAData
+    loginWithGmail: async () => (await signInWithPopup(auth, provider)).user,
+    logoutGmail: async () => { await signOut(auth); },
+    saveRiyalBAData: async (uid, data) => { if (uid) await setDoc(doc(db, "users", uid), { ...data, updatedAt: new Date().toISOString() }, { merge: true }); },
+    loadRiyalBAData: async (uid) => { if (!uid) return null; const snap = await getDoc(doc(db, "users", uid)); return snap.exists() ? snap.data() : null; }
   };
 
   onAuthStateChanged(auth, async (user) => {
     if (user) {
-      const cloudData = await loadRiyalBAData(user.uid);
-      window.dispatchEvent(new CustomEvent("riyalba:ready", {
-        detail: { user, cloudData }
-      }));
+      const cloudData = await window.riyalbaAuth.loadRiyalBAData(user.uid);
+      window.dispatchEvent(new CustomEvent("riyalba:ready", { detail: { user, cloudData } }));
     } else {
       window.dispatchEvent(new CustomEvent("riyalba:signed-out"));
     }
