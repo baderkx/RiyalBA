@@ -18,7 +18,6 @@
             --success: #10B981;
             --danger: #EF4444;
             --warning: #F59E0B;
-            --whatsapp: #25D366;
             --bg-white: #FFFFFF;
             --bg-light: #F8FAFC;
             --text-main: #111827;
@@ -40,18 +39,8 @@
             unicode-bidi: isolate;
             justify-content: center;
         }
-        .oikonomia-logo-1 svg {
-            width: 34px;
-            height: 34px;
-            flex-shrink: 0;
-        }
-        .oikonomia-logo-1 span {
-            font-family: 'Inter', sans-serif;
-            font-size: 28px;
-            font-weight: 500;
-            letter-spacing: -0.5px;
-            line-height: 1;
-        }
+        .oikonomia-logo-1 svg { width: 34px; height: 34px; flex-shrink: 0; }
+        .oikonomia-logo-1 span { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 500; letter-spacing: -0.5px; line-height: 1; }
         .oikonomia-logo-2 {
             display: inline-flex;
             align-items: center;
@@ -68,8 +57,8 @@
         .input-group { margin-bottom: 12px; }
         body.lang-ar .input-group { text-align: right; }
         body.lang-en .input-group { text-align: left; }
-        input, select { width: 100%; padding: 12px; border: 1px solid var(--brand-gray); border-radius: 8px; font-family: inherit; font-size: 15px; box-sizing: border-box; background: white; transition: 0.2s; }
-        input:focus, select:focus { outline: none; border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(0, 140, 255, 0.1); }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--brand-gray); border-radius: 8px; font-family: inherit; font-size: 15px; box-sizing: border-box; background: white; transition: 0.2s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(0, 140, 255, 0.1); }
         input:disabled, select:disabled { background-color: #F3F4F6; color: #6B7280; cursor: not-allowed; opacity: 0.85; border-color: #E5E7EB; }
         
         .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.25s; }
@@ -82,10 +71,75 @@
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
         header { background: var(--bg-white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 0 20px; display: flex; justify-content: space-between; align-items: center; height: 75px; flex-wrap: wrap; }
-        .nav-links { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
-        .nav-link { color: var(--text-muted); text-decoration: none; font-weight: 600; cursor: pointer; padding: 25px 0; font-size: 14px;}
-        .nav-link.active { color: var(--brand-blue); border-bottom: 3px solid var(--brand-blue); }
-        
+        .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+        .nav-dropdown { position: relative; display: inline-block; }
+        .nav-dropdown-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 25px 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .nav-dropdown-btn:hover, .nav-dropdown.active-parent .nav-dropdown-btn {
+            color: var(--brand-blue);
+        }
+        .nav-dropdown.active-parent .nav-dropdown-btn {
+            border-bottom: 3px solid var(--brand-blue);
+        }
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            min-width: 220px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            padding: 8px;
+            z-index: 1200;
+        }
+        body.lang-en .nav-dropdown-menu { left: 0; }
+        body.lang-ar .nav-dropdown-menu { right: 0; }
+        .nav-dropdown.open .nav-dropdown-menu { display: block; }
+        .nav-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-dropdown-item:hover { background: #F1F5F9; color: var(--brand-blue); }
+        .nav-dropdown-item.active { background: #EFF6FF; color: var(--brand-blue); font-weight: 700; }
+
+        .profile-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 999px;
+            transition: background 0.2s;
+            border: 1px solid transparent;
+        }
+        .profile-trigger:hover {
+            background: #F1F5F9;
+            border-color: #E2E8F0;
+        }
         .profile-pic { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 16px; border: 2px solid white; box-shadow: 0 0 0 2px var(--brand-gray); object-fit: cover; }
         .main-content { padding: 20px; max-width: 1400px; margin: 0 auto; flex: 1; width: 100%; box-sizing: border-box; }
         .page { display: none; }
@@ -97,73 +151,25 @@
         .kpi-card p { margin: 0; color: var(--text-muted); font-size: 11px; text-transform: uppercase; font-weight: 700; }
         .kpi-card h3 { margin: 8px 0 0; font-size: 20px; font-weight: 800; color: var(--brand-dark); }
 
-        .summary-boxes-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        .summary-group-box {
-            background: var(--bg-white);
-            border-radius: 16px;
-            padding: 20px;
-            border: 1px solid var(--brand-gray);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.025);
-            box-sizing: border-box;
-        }
-        .summary-items-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-        .summary-metric-tile {
-            background: var(--bg-light);
-            border: 1px solid #E5E7EB;
-            border-radius: 12px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 6px;
-            box-sizing: border-box;
-        }
-        .summary-metric-tile p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 11px;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-        .summary-metric-tile h3 {
-            margin: 0;
-            font-size: 19px;
-            font-weight: 800;
-            color: var(--brand-dark);
-        }
+        .summary-boxes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .summary-group-box { background: var(--bg-white); border-radius: 16px; padding: 20px; border: 1px solid var(--brand-gray); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.025); box-sizing: border-box; }
+        .summary-items-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .summary-metric-tile { background: var(--bg-light); border: 1px solid #E5E7EB; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; box-sizing: border-box; }
+        .summary-metric-tile p { margin: 0; color: var(--text-muted); font-size: 11px; text-transform: uppercase; font-weight: 700; }
+        .summary-metric-tile h3 { margin: 0; font-size: 19px; font-weight: 800; color: var(--brand-dark); }
 
-        .card-details-list {
-            margin-top: 10px;
-            padding-top: 8px;
-            border-top: 1px solid var(--bg-light);
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .card-detail-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-muted);
-        }
-        .card-detail-row span:last-child {
-            color: var(--text-main);
-        }
+        .card-details-list { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--bg-light); display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; }
+        .card-detail-row { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); }
+        .card-detail-row span:last-child { color: var(--text-main); }
         
         .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 25px; }
         .analytics-card { background: var(--bg-white); border-radius: 16px; padding: 20px; border: 1px solid var(--brand-gray); box-shadow: 0 4px 10px rgba(0,0,0,0.02); box-sizing: border-box; min-width: 0; }
         .analytics-card h3 { margin-top: 0; margin-bottom: 12px; font-size: 16px; font-weight: 800; }
+
+        .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .guide-card { background: var(--bg-light); border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; }
+        .guide-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--brand-blue); }
+        .guide-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
 
         table { width: 100%; border-collapse: collapse; min-width: 550px; }
         th, td { padding: 12px; border-bottom: 1px solid var(--bg-light); }
@@ -172,59 +178,18 @@
         th { background: var(--bg-light); color: var(--text-muted); font-size: 12px; text-transform: uppercase; font-weight: 700;}
         td { font-weight: 600; font-size: 14px; }
 
-        .drag-handle-cell {
-            width: 36px;
-            text-align: center !important;
-            cursor: grab;
-            color: var(--text-muted);
-            user-select: none;
-            touch-action: none;
-            font-size: 18px;
-            letter-spacing: 1px;
-        }
-        .drag-handle-cell:active {
-            cursor: grabbing;
-            color: var(--brand-blue);
-        }
-        tr.dragging-row {
-            opacity: 0.45;
-            background-color: #EFF6FF !important;
-        }
-        tr.drag-over-top {
-            border-top: 3px solid var(--brand-blue) !important;
-        }
-        tr.drag-over-bottom {
-            border-bottom: 3px solid var(--brand-blue) !important;
-        }
+        .drag-handle-cell { width: 36px; text-align: center !important; cursor: grab; color: var(--text-muted); user-select: none; touch-action: none; font-size: 18px; letter-spacing: 1px; }
+        .drag-handle-cell:active { cursor: grabbing; color: var(--brand-blue); }
+        tr.dragging-row { opacity: 0.45; background-color: #EFF6FF !important; }
         
         .text-green { color: var(--success) !important; }
         .text-red { color: var(--danger) !important; }
 
-        .card-colored-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #FFFFFF;
-            white-space: nowrap;
-        }
-        .card-manage-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            background: var(--bg-white);
-            border: 1px solid var(--brand-gray);
-        }
+        .card-colored-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+        .card-manage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--bg-white); border: 1px solid var(--brand-gray); }
         .card-manage-row input[type="text"] { width: 140px; padding: 6px 10px; font-size: 13px; }
         .card-manage-row input[type="number"] { width: 110px; padding: 6px 10px; font-size: 13px; }
         .card-manage-row input[type="color"] { width: 34px; height: 32px; padding: 2px; border: 1px solid var(--brand-gray); border-radius: 6px; cursor: pointer; background: white; }
-        .card-manage-row input[type="color"]:disabled { cursor: not-allowed; opacity: 0.6; }
         .table-card-select { padding: 6px 10px; font-size: 13px; border-radius: 8px; border: 1px solid var(--brand-gray); background: var(--bg-light); font-weight: 700; min-width: 135px; cursor: pointer; }
         .table-card-select:disabled { cursor: not-allowed; opacity: 0.92; }
 
@@ -238,295 +203,48 @@
 
         .stat-mini-box { background: var(--bg-light); border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
 
-        .history-month-card {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            background: white;
-            border: 1px solid var(--brand-gray);
-            border-radius: 12px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .history-month-card.coming-soon-card {
-            background: #F8FAFC;
-            border-style: dashed;
-            border-color: #93C5FD;
-        }
-        .history-month-card.locked-month-card {
-            background: #F8FAFC;
-            border-color: #CBD5E1;
-        }
-        .coming-soon-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #FEF3C7;
-            color: #92400E;
-            border: 1px solid #FDE68A;
-            font-size: 11.5px;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 999px;
-            margin-inline-start: 8px;
-        }
-        .active-month-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #DCFCE7;
-            color: #166534;
-            border: 1px solid #86EFAC;
-            font-size: 11.5px;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 999px;
-            margin-inline-start: 8px;
-        }
-        .locked-month-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #E2E8F0;
-            color: #334155;
-            border: 1px solid #CBD5E1;
-            font-size: 11.5px;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 999px;
-            margin-inline-start: 8px;
-        }
-        .preview-soon-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: #FEF3C7;
-            border: 1px solid #FDE68A;
-            color: #92400E;
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-        .locked-month-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: #F1F5F9;
-            border: 1px solid #CBD5E1;
-            color: #334155;
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-        .next-month-modal-box {
-            background: #FFFFFF;
-            border: 1.5px solid #BFDBFE;
-            border-radius: 14px;
-            padding: 18px 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 6px 18px rgba(0, 140, 255, 0.08);
-        }
+        .history-month-card { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: white; border: 1px solid var(--brand-gray); border-radius: 12px; margin-bottom: 10px; flex-wrap: wrap; gap: 12px; }
+        .history-month-card.coming-soon-card { background: #F8FAFC; border-style: dashed; border-color: #93C5FD; }
+        .history-month-card.locked-month-card { background: #F8FAFC; border-color: #CBD5E1; }
+        .coming-soon-badge { display: inline-flex; align-items: center; gap: 5px; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-inline-start: 8px; }
+        .active-month-badge { display: inline-flex; align-items: center; gap: 5px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-inline-start: 8px; }
+        .locked-month-badge { display: inline-flex; align-items: center; gap: 5px; background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-inline-start: 8px; }
+        .preview-soon-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #FEF3C7; border: 1px solid #FDE68A; color: #92400E; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+        .locked-month-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #F1F5F9; border: 1px solid #CBD5E1; color: #334155; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+        .next-month-modal-box { background: #FFFFFF; border: 1.5px solid #BFDBFE; border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(0, 140, 255, 0.08); }
         .history-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .btn-pdf { background: #0F172A; color: #FFFFFF; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
         .btn-pdf:hover { background: #1E293B; }
-        .btn-whatsapp { background: #16A34A; color: #FFFFFF; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
-        .btn-whatsapp:hover { background: #15803D; }
+        .btn-email { background: #008CFF; color: #FFFFFF; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
+        .btn-email:hover { background: #0070cc; }
         .btn-delete-month { background: #FEE2E2; color: var(--danger); border: 1px solid #FCA5A5; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
         .btn-delete-month:hover { background: var(--danger); color: #FFFFFF; }
 
-        .summary-popup-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.58);
-            backdrop-filter: blur(4px);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        .summary-popup-card {
-            background: #FFFFFF;
-            border-radius: 22px;
-            width: 100%;
-            max-width: 460px;
-            padding: 28px 24px;
-            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
-            border: 1px solid #E2E8F0;
-            text-align: center;
-            animation: popupSlideIn 0.25s ease-out;
-        }
-        @keyframes popupSlideIn {
-            from { opacity: 0; transform: translateY(14px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .popup-done-icon {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: #DCFCE7;
-            color: #16A34A;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-            border: 2px solid #86EFAC;
-        }
-        .popup-summary-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin: 18px 0;
-        }
-        .popup-stat-box {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 12px 10px;
-            text-align: center;
-        }
-        .popup-stat-box small {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-        .popup-stat-box strong {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--brand-dark);
-        }
+        .summary-popup-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .summary-popup-card { background: #FFFFFF; border-radius: 22px; width: 100%; max-width: 460px; padding: 28px 24px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22); border: 1px solid #E2E8F0; text-align: center; animation: popupSlideIn 0.25s ease-out; }
+        @keyframes popupSlideIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .popup-done-icon { width: 62px; height: 62px; border-radius: 50%; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; border: 2px solid #86EFAC; }
+        .popup-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+        .popup-stat-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 10px; text-align: center; }
+        .popup-stat-box small { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+        .popup-stat-box strong { font-size: 16px; font-weight: 800; color: var(--brand-dark); }
 
-        .site-toast-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 13px 18px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            border: 1px solid transparent;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
+        .site-toast-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-radius: 12px; font-size: 14px; font-weight: 700; margin-bottom: 16px; border: 1px solid transparent; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
         .site-toast-success { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
         .site-toast-error { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
         .site-toast-info { background: #EFF6FF; border-color: #93C5FD; color: #1E40AF; }
 
-        .whatsapp-setting-box {
-            background: #F0FDF4;
-            border: 1px solid #86EFAC;
-            border-radius: 12px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .whatsapp-toggle-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            cursor: pointer;
-        }
-        .whatsapp-toggle-row input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #16A34A;
-            cursor: pointer;
-        }
-        .wa-schedule-box {
-            background: #FFFFFF;
-            border: 1px solid #BBF7D0;
-            border-radius: 10px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .wa-schedule-box label {
-            font-size: 12px;
-            font-weight: 700;
-            color: #166534;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .wa-schedule-box select,
-        .wa-schedule-box input[type="time"] { padding: 9px 10px; font-size: 13px; }
-        .otp-verify-box {
-            background: #FFFFFF;
-            border: 1px dashed #22C55E;
-            border-radius: 10px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .otp-status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            width: fit-content;
-        }
-        .otp-verified { background: #DCFCE7; color: #166534; }
-        .otp-unverified { background: #FEF3C7; color: #92400E; }
+        .email-setting-box { background: #EFF6FF; border: 1px solid #93C5FD; border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .email-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+        .email-toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brand-blue); cursor: pointer; }
+        .email-schedule-box { background: #FFFFFF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .email-schedule-box label { font-size: 12px; font-weight: 700; color: #1E40AF; display: block; margin-bottom: 4px; }
+        .email-schedule-box select, .email-schedule-box input[type="time"] { padding: 9px 10px; font-size: 13px; }
 
-        .profile-lock-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            color: #1E40AF;
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
+        .profile-lock-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
 
-        .pdf-export-stage {
-            position: fixed;
-            left: -5000px;
-            top: 0;
-            width: 1122px;
-            height: 793px;
-            opacity: 0.01;
-            background: #FFFFFF;
-            z-index: -50;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .pdf-landscape-sheet {
-            background: #FFFFFF;
-            width: 1122px;
-            height: 793px;
-            padding: 12px 18px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            font-family: 'Inter', 'Cairo', sans-serif;
-            overflow: hidden;
-        }
+        .pdf-export-stage { position: fixed; left: -5000px; top: 0; width: 1122px; height: 793px; opacity: 0.01; background: #FFFFFF; z-index: -50; pointer-events: none; overflow: hidden; }
+        .pdf-landscape-sheet { background: #FFFFFF; width: 1122px; height: 793px; padding: 12px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; font-family: 'Inter', 'Cairo', sans-serif; overflow: hidden; }
         .pdf-top-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; flex-shrink: 0; }
         .pdf-logo-3-left { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .pdf-user-name-only { justify-self: end; font-size: 13px; font-weight: 800; color: #0F172A; white-space: nowrap; }
@@ -555,7 +273,7 @@
         .lang-toggle-btn { background: var(--bg-light); border: 1px solid var(--brand-gray); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 12px; color: var(--text-main); transition: 0.2s; }
         .lang-toggle-btn:hover { background: var(--brand-blue); color: white; border-color: var(--brand-blue); }
 
-        .desktop-lang-btn { display: inline-block; }
+        .desktop-lang-btn { display: inline-flex; }
         .mobile-header-user { display: none; }
         .mobile-lang-setting { display: none; }
 
@@ -565,12 +283,12 @@
             .summary-items-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
             .analytics-grid { grid-template-columns: 1fr; }
             header { padding: 10px 15px; height: auto; }
+            .nav-dropdown-btn { padding: 12px 4px; }
             .auth-container { padding: 0; align-items: stretch; justify-content: stretch; }
             .auth-card { max-width: 100%; min-height: 100vh; border-radius: 0; display: flex; flex-direction: column; justify-content: center; box-shadow: none; }
             .desktop-lang-btn { display: none !important; }
             .mobile-header-user { display: flex !important; align-items: center; gap: 8px; }
             .mobile-lang-setting { display: block !important; }
-            .nav-links .lang-toggle-btn { display: none; }
         }
     </style>
 </head>
@@ -615,7 +333,7 @@
             <div style="margin-top: 22px;"><button onclick="switchLanguage()" class="lang-toggle-btn" id="auth-lang-btn">عربي / English</button></div>
         </div>
 
-        <!-- Onboarding Card -->
+        <!-- Onboarding Card (بدون رقم جوال) -->
         <div id="onboarding-form" class="auth-card hidden">
             <div class="auth-logo-box" style="margin-bottom: 14px;">
                 <div class="oikonomia-logo-1" style="color: #000000;">
@@ -654,7 +372,6 @@
                     </select>
                 </div>
             </div>
-            <div class="input-group"><input type="tel" id="onb-phone" inputmode="numeric" data-i18n-placeholder="phoneIntlPlaceholder" dir="ltr"></div>
             <div id="onb-error-msg" style="color: var(--danger); font-size: 12px; margin-bottom: 8px; display: none;" data-i18n="onboardingError">Please select your age and gender</div>
             <button onclick="completeGoogleOnboarding()" class="btn btn-primary" data-i18n="startUsingBtn">Save & Continue</button>
         </div>
@@ -699,26 +416,49 @@
         <header>
             <div style="display: flex; align-items: center; gap: 12px;">
                 <div class="oikonomia-logo-2">Oikonomia</div>
-                <div class="mobile-header-user">
+                <div class="mobile-header-user profile-trigger" onclick="navigate('profile')" title="My Profile">
                     <div id="mobile-profile-pic-container"><div class="profile-pic" id="mobile-profile-initial" style="width: 30px; height: 30px; font-size: 12px;">U</div></div>
                     <span id="mobile-user-display" style="font-weight: 600; font-size: 13px;">User</span>
                 </div>
             </div>
+
             <div class="nav-links">
-                <a onclick="navigate('dashboard')" id="nav-dashboard" class="nav-link active" data-i18n="navDash">Dashboard</a>
-                <a onclick="navigate('history')" id="nav-history" class="nav-link" data-i18n="navHistory">History</a>
-                <a onclick="navigate('profile')" id="nav-profile" class="nav-link" data-i18n="navProfile">My Profile</a>
-                <a onclick="navigate('about')" id="nav-about" class="nav-link" data-i18n="navAbout">About us</a>
+                <!-- القسم الأول: المالية (Dashboard / Edit Budget / History) -->
+                <div class="nav-dropdown active-parent" id="dropdown-finance">
+                    <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown('dropdown-finance', event)">
+                        <span data-i18n="menuFinance">Finance</span> ▾
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a onclick="navigateFromMenu('dashboard')" id="nav-dashboard" class="nav-dropdown-item active">📊 <span data-i18n="navDash">Dashboard</span></a>
+                        <a onclick="navigateFromMenu('edit-month')" id="nav-edit-month" class="nav-dropdown-item">✏️ <span data-i18n="navEditBudget">Manage Budget</span></a>
+                        <a onclick="navigateFromMenu('history')" id="nav-history" class="nav-dropdown-item">🗂️ <span data-i18n="navHistory">History</span></a>
+                    </div>
+                </div>
+
+                <!-- القسم الثاني: المعلومات والمساعدة (About / Contact & Help / Dashboard Guide) -->
+                <div class="nav-dropdown" id="dropdown-info">
+                    <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown('dropdown-info', event)">
+                        <span data-i18n="menuInfo">Info & Help</span> ▾
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a onclick="navigateFromMenu('about')" id="nav-about" class="nav-dropdown-item">ℹ️ <span data-i18n="navAbout">About us</span></a>
+                        <a onclick="navigateFromMenu('contact')" id="nav-contact" class="nav-dropdown-item">✉️ <span data-i18n="navContact">Contact & Help</span></a>
+                        <a onclick="navigateFromMenu('guide')" id="nav-guide" class="nav-dropdown-item">📖 <span data-i18n="navGuide">Dashboard Guide</span></a>
+                    </div>
+                </div>
+
                 <button onclick="switchLanguage()" class="lang-toggle-btn desktop-lang-btn" id="nav-lang-btn">AR / EN</button>
             </div>
-            <div style="display: flex; align-items: center; gap: 12px;" class="desktop-lang-btn">
+
+            <!-- الضغط على الصورة أو الاسم يفتح الملف الشخصي -->
+            <div class="profile-trigger desktop-lang-btn" onclick="navigate('profile')" title="My Profile">
                 <span id="user-display" style="font-weight: 600; font-size: 14px;">User</span>
                 <div id="profile-pic-container"><div class="profile-pic" id="profile-initial">U</div></div>
             </div>
         </header>
 
         <div class="main-content">
-            <!-- Dashboard -->
+            <!-- Dashboard (للقراءة فقط) -->
             <div id="page-dashboard" class="page active">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
                     <h2 id="dash-month-title" style="font-size: 22px; margin: 0;">Overview: Current Month</h2>
@@ -726,7 +466,7 @@
                 </div>
 
                 <div id="upcoming-preview-banner" class="preview-soon-banner hidden">
-                    <span id="upcoming-preview-text">⏳ You are editing an upcoming month.</span>
+                    <span id="upcoming-preview-text">⏳ You are viewing an upcoming month.</span>
                     <button type="button" onclick="returnToOfficialActiveMonth()" class="btn btn-secondary" style="width: auto; margin: 0; padding: 6px 14px; font-size: 12.5px;" data-i18n="backToCurrentMonthBtn">Back to Official Month</button>
                 </div>
 
@@ -739,15 +479,8 @@
                     <div class="summary-group-box">
                         <div class="summary-items-grid">
                             <div class="summary-metric-tile">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
-                                    <p style="margin:0;" data-i18n="kpiIncome">Total Income</p>
-                                    <span id="edit-income-icon" onclick="toggleIncomeEdit()" style="cursor: pointer;">✏️</span>
-                                </div>
+                                <p style="margin:0;" data-i18n="kpiIncome">Total Income</p>
                                 <h3 id="kpi-income" style="color: var(--success);">0 SAR</h3>
-                                <div id="income-edit-box" class="hidden" style="margin-top: 6px;">
-                                    <input type="number" id="income-input-field" inputmode="decimal" min="0" step="any" data-i18n-placeholder="incomePlaceholder" style="padding: 8px; font-size: 13px;">
-                                    <button onclick="saveIncomeDirect()" class="btn btn-primary" style="padding:5px; margin-top:4px; font-size:12px;" data-i18n="saveBtn">Save</button>
-                                </div>
                             </div>
                             <div class="summary-metric-tile">
                                 <p data-i18n="kpiExpenses">Total Expenses</p>
@@ -802,15 +535,8 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 25px;">
                     <div class="card" style="margin:0;"><h3 data-i18n="smartAlerts">Smart Alerts</h3><ul id="alerts-list" style="padding-left: 20px; margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.8;"><li data-i18n="defaultAlert">All spending is within normal limits.</li></ul></div>
                     <div class="card" style="margin:0;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                            <h3 style="margin:0;" data-i18n="finGoals">Financial Goals</h3>
-                            <span id="edit-goal-icon" onclick="toggleGoalEdit()" style="cursor: pointer;" title="Edit Target">✏️</span>
-                        </div>
+                        <h3 style="margin:0 0 12px;" data-i18n="finGoals">Financial Goals</h3>
                         <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;"><span data-i18n="monthlyTarget">Monthly Savings Target</span><span id="goal-target-text">1,000 SAR</span></div>
-                        <div id="goal-edit-box" class="hidden" style="margin-bottom: 10px;">
-                            <input type="number" id="goal-input-field" inputmode="decimal" min="0" step="any" placeholder="Enter target">
-                            <button onclick="saveGoalDirect()" class="btn btn-primary" style="padding:4px; font-size:12px; margin-top:4px;" data-i18n="saveBtn">Save</button>
-                        </div>
                         <div style="background:var(--bg-light); height:10px; border-radius:5px; overflow:hidden; margin-bottom: 8px;"><div id="goal-progress-bar" style="background:var(--success); width:0%; height:100%; transition: width 0.3s ease;"></div></div>
                         <div id="goal-status-text" style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px;"></div>
                         <p style="font-size: 13px; color: var(--text-muted); margin:0;"><span data-i18n="remDebts">Remaining Debts</span>: <strong style="color:var(--danger)">0 SAR</strong></p>
@@ -826,24 +552,7 @@
                 </div>
 
                 <div class="card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
-                        <h3 style="margin:0;" data-i18n="transactionsTitle">Transactions</h3>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button onclick="toggleAddCardBox()" id="toggle-add-card-btn" class="btn" style="width: auto; padding: 10px 16px; margin:0; border-radius:6px; background: var(--bg-light); border: 1px solid var(--brand-blue); color: var(--brand-blue);" data-i18n="addCardBtn">+ Add Card</button>
-                            <button onclick="unlockCardsAndEditData()" id="dash-edit-data-btn" class="btn btn-primary" style="width: auto; padding: 10px 20px; margin:0; border-radius:6px;" data-i18n="editDataBtn">Edit Data</button>
-                        </div>
-                    </div>
-
-                    <div id="add-card-box" style="background: var(--bg-light); padding: 15px; border-radius: 12px; border: 1px solid var(--brand-gray); margin-bottom: 15px;">
-                        <div id="add-card-form-row" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-                            <input type="text" id="new-card-name" data-i18n-placeholder="cardNamePlaceholder" style="flex: 2; min-width: 160px; padding: 10px;">
-                            <input type="number" id="new-card-limit" inputmode="decimal" min="0" step="any" data-i18n-placeholder="cardLimitPlaceholder" style="flex: 1; min-width: 140px; padding: 10px;">
-                            <button onclick="addNewCard()" id="save-new-card-btn" class="btn btn-primary" style="width: auto; padding: 10px 20px; margin: 0;" data-i18n="saveCardBtn">Add</button>
-                        </div>
-                        <div id="cards-locked-note" class="hidden" style="margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted);" data-i18n="cardsLockedNote">Cards are locked. Click Edit Data to add or edit cards.</div>
-                        <div id="cards-manage-list" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;"></div>
-                    </div>
-
+                    <h3 style="margin:0 0 15px;" data-i18n="transactionsTitle">Transactions</h3>
                     <table>
                         <thead>
                             <tr>
@@ -859,11 +568,35 @@
                 </div>
             </div>
 
-            <!-- Edit Month -->
+            <!-- Manage Budget / Edit Month (مكان كل التعديلات) -->
             <div id="page-edit-month" class="page">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 10px;">
-                    <div><h2 style="margin: 0; font-size: 22px;" data-i18n="editMonthTitle">Edit Monthly Purchases</h2></div>
-                    <div style="display: flex; gap: 10px;"><button onclick="cancelEditMonth()" class="btn" style="background:transparent; border:1px solid var(--brand-gray); width:auto;" data-i18n="cancelBtn">Cancel</button><button onclick="saveMonthData()" class="btn btn-primary" style="width: auto; margin:0;" data-i18n="saveBtn">Save</button></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h2 id="edit-month-title" style="margin: 0; font-size: 22px;" data-i18n="editMonthTitle">Manage Monthly Budget</h2>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="cancelEditMonth()" class="btn" style="background:transparent; border:1px solid var(--brand-gray); width:auto;" data-i18n="cancelBtn">Cancel</button>
+                        <button id="save-month-btn" onclick="saveMonthData()" class="btn btn-primary" style="width: auto; margin:0;" data-i18n="saveBtn">Save</button>
+                    </div>
+                </div>
+
+                <div id="edit-locked-banner" class="locked-month-banner hidden">
+                    <span data-i18n="lockedMonthBannerText">🔒 This month is closed and locked because its salary cycle ended. View & PDF only.</span>
+                </div>
+
+                <!-- تعديل الدخل وهدف الادخار -->
+                <div class="card">
+                    <h3 style="margin-top:0; margin-bottom:14px;" data-i18n="incomeAndGoalTitle">Monthly Income & Savings Goal</h3>
+                    <div class="grid-2">
+                        <div>
+                            <strong style="font-size:13px;" data-i18n="kpiIncome">Total Income</strong>
+                            <input type="number" id="edit-month-income" inputmode="decimal" min="0" step="any" data-i18n-placeholder="incomePlaceholder" style="margin-top:6px;">
+                        </div>
+                        <div>
+                            <strong style="font-size:13px;" data-i18n="monthlyTarget">Monthly Savings Target</strong>
+                            <input type="number" id="edit-month-goal" inputmode="decimal" min="0" step="any" style="margin-top:6px;">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="card">
@@ -871,12 +604,13 @@
                     <div id="edit-page-card-form-row" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                         <input type="text" id="edit-new-card-name" data-i18n-placeholder="cardNamePlaceholder" style="flex: 2; min-width: 160px; padding: 10px;">
                         <input type="number" id="edit-new-card-limit" inputmode="decimal" min="0" step="any" data-i18n-placeholder="cardLimitPlaceholder" style="flex: 1; min-width: 140px; padding: 10px;">
-                        <button onclick="addNewCardFromEditPage()" class="btn btn-primary" style="width: auto; padding: 10px 20px; margin: 0;" data-i18n="saveCardBtn">Add</button>
+                        <button id="edit-add-card-btn" onclick="addNewCardFromEditPage()" class="btn btn-primary" style="width: auto; padding: 10px 20px; margin: 0;" data-i18n="saveCardBtn">Add</button>
                     </div>
                     <div id="edit-cards-manage-list" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;"></div>
                 </div>
 
                 <div class="card">
+                    <h3 style="margin-top:0; margin-bottom:12px;" data-i18n="categoriesAndItemsTitle">Categories & Expenses</h3>
                     <table>
                         <thead>
                             <tr>
@@ -901,7 +635,7 @@
                             </tr>
                         </tfoot>
                     </table>
-                    <button onclick="addNewRow()" class="btn" style="background: transparent; border: 2px dashed var(--brand-blue); color: var(--brand-blue); margin-top: 20px;" data-i18n="addItemBtn">+ Add New Item</button>
+                    <button id="edit-add-row-btn" onclick="addNewRow()" class="btn" style="background: transparent; border: 2px dashed var(--brand-blue); color: var(--brand-blue); margin-top: 20px;" data-i18n="addItemBtn">+ Add New Item</button>
                 </div>
             </div>
 
@@ -939,47 +673,30 @@
                             <div style="font-size:12px; color:var(--text-muted); margin-top:4px;" data-i18n="salaryDayHint">New months open automatically on this day, and previous months become locked (view-only).</div>
                         </div>
 
-                        <div class="whatsapp-setting-box">
-                            <div>
-                                <strong data-i18n="phoneLabel">Phone Number (WhatsApp)</strong>
-                                <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
-                                    <input type="tel" id="edit-prof-phone" inputmode="numeric" placeholder="9665XXXXXXXX" dir="ltr" disabled style="flex:1; min-width:180px;" oninput="onWhatsAppPhoneInputChange()">
-                                    <button id="send-wa-otp-btn" type="button" onclick="sendWhatsAppVerificationCode()" class="btn btn-whatsapp" style="padding:10px 14px;" disabled data-i18n="sendOtpBtn">Send Code</button>
-                                </div>
-                            </div>
-
-                            <div id="wa-otp-status-badge" class="otp-status-badge otp-unverified" data-i18n="waNotVerified">⚠️ WhatsApp Number Not Verified</div>
-
-                            <div id="wa-otp-input-box" class="otp-verify-box hidden">
-                                <label style="font-size:12px; font-weight:700; color:#166534;" data-i18n="enterOtpLabel">Enter 6-digit WhatsApp verification code:</label>
-                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                    <input type="text" id="wa-otp-code-input" inputmode="numeric" maxlength="6" placeholder="123456" dir="ltr" style="flex:1; min-width:140px; letter-spacing:4px; font-weight:800; text-align:center;">
-                                    <button id="verify-wa-otp-btn" type="button" onclick="verifyWhatsAppCode()" class="btn btn-primary" style="width:auto; margin:0; padding:10px 16px;" data-i18n="verifyOtpBtn">Verify</button>
-                                </div>
-                            </div>
-
-                            <label class="whatsapp-toggle-row" for="edit-prof-wa-auto">
+                        <!-- إعدادات التقارير عبر البريد الإلكتروني بدلاً من الواتساب -->
+                        <div class="email-setting-box">
+                            <label class="email-toggle-row" for="edit-prof-email-auto">
                                 <div>
-                                    <strong style="color:#15803D; font-size:14px;" data-i18n="waAutoTitle">Automatic Monthly WhatsApp PDF Report</strong>
-                                    <div style="font-size:12px; color:#166534; margin-top:2px;" data-i18n="waAutoDesc">Choose the monthly day and time to automatically receive your PDF report on WhatsApp.</div>
+                                    <strong style="color:#1E40AF; font-size:14px;" data-i18n="emailAutoTitle">Automatic Monthly Email PDF Report</strong>
+                                    <div style="font-size:12px; color:#1E3A8A; margin-top:2px;" data-i18n="emailAutoDesc">Choose the monthly day and time to automatically receive your PDF report at your Google email address.</div>
                                 </div>
-                                <input type="checkbox" id="edit-prof-wa-auto" disabled onchange="toggleWaScheduleFields()">
+                                <input type="checkbox" id="edit-prof-email-auto" disabled onchange="toggleEmailScheduleFields()">
                             </label>
 
-                            <div id="wa-schedule-box" class="wa-schedule-box">
+                            <div id="email-schedule-box" class="email-schedule-box">
                                 <div class="grid-2">
                                     <div>
-                                        <label for="edit-prof-wa-day" data-i18n="waScheduleDayLabel">Monthly Send Day</label>
-                                        <select id="edit-prof-wa-day" disabled></select>
+                                        <label for="edit-prof-email-day" data-i18n="emailScheduleDayLabel">Monthly Send Day</label>
+                                        <select id="edit-prof-email-day" disabled></select>
                                     </div>
                                     <div>
-                                        <label for="edit-prof-wa-time" data-i18n="waScheduleTimeLabel">Send Time</label>
-                                        <input type="time" id="edit-prof-wa-time" value="20:00" dir="ltr" disabled>
+                                        <label for="edit-prof-email-time" data-i18n="emailScheduleTimeLabel">Send Time</label>
+                                        <input type="time" id="edit-prof-email-time" value="20:00" dir="ltr" disabled>
                                     </div>
                                 </div>
                             </div>
 
-                            <div id="wa-save-status" style="font-size:12px; font-weight:700; color:#15803D; display:none;"></div>
+                            <div id="email-save-status" style="font-size:12px; font-weight:700; color:#1E40AF; display:none;"></div>
                         </div>
                     </div>
 
@@ -1054,11 +771,28 @@
                         <h3 style="font-size: 18px; color: var(--brand-dark); margin-bottom: 15px;" data-i18n="devTitle">Created & Developed By</h3>
                         <p style="font-size: 18px; font-weight: 700; color: var(--brand-dark); margin-bottom: 5px;" data-i18n="devName">Bader Khalid Almalki</p>
                         <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 25px;">Bader is an Industrial Engineering student at Taif University, Saudi Arabia</p>
-                        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                            <a href="mailto:bader.ie@gmail.com" class="btn btn-primary" style="width: 220px; padding: 12px 20px; text-decoration: none; display: inline-block;">📧 bader.ie@gmail.com</a>
-                            <a href="https://www.linkedin.com/in/bader-khalid-almalki" target="_blank" class="btn" style="background: #0A66C2; color: white; width: 220px; padding: 12px 20px; text-decoration: none; display: inline-block;" data-i18n="linkedinBtn">🔗 LinkedIn Profile</a>
-                        </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Contact & Help -->
+            <div id="page-contact" class="page">
+                <div class="card" style="padding: 30px 24px; max-width: 800px; margin: 0 auto; text-align: center;">
+                    <h2 style="margin-top:0;" data-i18n="contactTitle">Contact & Help</h2>
+                    <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.8; margin-bottom: 24px;" data-i18n="contactDesc">Need help with your budget, email reports, or have a suggestion? Reach out to us directly via email or LinkedIn.</p>
+                    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                        <a href="mailto:bader.ie@gmail.com" class="btn btn-primary" style="width: 240px; padding: 12px 20px; text-decoration: none; display: inline-block;">📧 bader.ie@gmail.com</a>
+                        <a href="https://www.linkedin.com/in/bader-khalid-almalki" target="_blank" class="btn" style="background: #0A66C2; color: white; width: 240px; padding: 12px 20px; text-decoration: none; display: inline-block;" data-i18n="linkedinBtn">🔗 LinkedIn Profile</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Guide (معاني كل شي في الداش بورد) -->
+            <div id="page-guide" class="page">
+                <div class="card" style="padding: 28px 24px; max-width: 1100px; margin: 0 auto;">
+                    <h2 style="margin-top:0; margin-bottom: 8px;" data-i18n="guideTitle">Dashboard Guide</h2>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;" data-i18n="guideSubtitle">A complete explanation of every metric, card, and chart shown in your Dashboard.</p>
+                    <div class="guide-grid" id="guide-content-grid"></div>
                 </div>
             </div>
         </div>
@@ -1086,7 +820,14 @@
                     </div>
                     <p style="color: #9ca3af; font-size: 13px; margin-top: 6px;" data-i18n="footerSub">Monthly Financial Control</p>
                 </div>
-                <div class="footer-links"><a onclick="navigate('dashboard')" data-i18n="navDash">Dashboard</a><a onclick="navigate('history')" data-i18n="navHistory">History</a><a onclick="navigate('profile')" data-i18n="navProfile">Profile</a><a onclick="navigate('about')" data-i18n="navAbout">About us</a></div>
+                <div class="footer-links">
+                    <a onclick="navigate('dashboard')" data-i18n="navDash">Dashboard</a>
+                    <a onclick="navigate('edit-month')" data-i18n="navEditBudget">Manage Budget</a>
+                    <a onclick="navigate('history')" data-i18n="navHistory">History</a>
+                    <a onclick="navigate('about')" data-i18n="navAbout">About us</a>
+                    <a onclick="navigate('contact')" data-i18n="navContact">Contact & Help</a>
+                    <a onclick="navigate('guide')" data-i18n="navGuide">Dashboard Guide</a>
+                </div>
             </div>
             <div style="text-align: center; color: #6b7280; font-size: 12px;">&copy; 2026 Oikonomia. All Rights Reserved.</div>
         </footer>
@@ -1098,9 +839,7 @@
 
 <script>
     const RENDER_BASE_URL = "https://rw-k301.onrender.com";
-    const WHATSAPP_API_ENDPOINT = `${RENDER_BASE_URL}/api/send-whatsapp-report`;
-    const WHATSAPP_OTP_ENDPOINT = `${RENDER_BASE_URL}/api/send-otp`;
-    const WHATSAPP_VERIFY_OTP_ENDPOINT = `${RENDER_BASE_URL}/api/verify-otp`;
+    const EMAIL_REPORT_API_ENDPOINT = `${RENDER_BASE_URL}/api/send-email-report`;
 
     const translations = {
         en: {
@@ -1116,11 +855,14 @@
             selectGender: "Gender",
             male: "Male",
             female: "Female",
-            phoneIntlPlaceholder: "WhatsApp Number (Optional: 9665XXXXXXXX)",
+            menuFinance: "Finance",
+            menuInfo: "Info & Help",
             navDash: "Dashboard",
+            navEditBudget: "Manage Budget",
             navHistory: "History",
-            navProfile: "My Profile",
             navAbout: "About us",
+            navContact: "Contact & Help",
+            navGuide: "Dashboard Guide",
             kpiIncome: "Total Income",
             incomePlaceholder: "Enter income",
             saveBtn: "Save",
@@ -1137,9 +879,9 @@
             cardPlannedLabel: "Planned",
             cardSpentLabel: "Spent",
             cardLeftLabel: "Remaining",
+            incomeAndGoalTitle: "Monthly Income & Savings Goal",
+            categoriesAndItemsTitle: "Categories & Expenses",
             manageCardsTitle: "Manage Cards",
-            cardsLockedNote: "Cards are locked. Click Edit Data to add or edit cards.",
-            addCardBtn: "+ Add Card",
             cardNamePlaceholder: "Card Name (e.g. Card 1, Card 2)",
             cardLimitPlaceholder: "Card Balance / Limit",
             saveCardBtn: "Add",
@@ -1168,15 +910,14 @@
             finGoals: "Financial Goals",
             monthlyTarget: "Monthly Savings Target",
             remDebts: "Remaining Debts",
-            transactionsTitle: "Transactions",
-            editDataBtn: "Edit Data",
+            transactionsTitle: "Transactions (Read-Only)",
             thCat: "Category",
             thPlanned: "Planned",
             thActual: "Actual",
             thDiff: "Difference",
             thAction: "Action",
             dragToReorder: "Drag to reorder",
-            editMonthTitle: "Edit Monthly Purchases",
+            editMonthTitle: "Manage Monthly Budget",
             cancelBtn: "Cancel",
             totalLabel: "Total",
             addItemBtn: "+ Add New Item",
@@ -1191,27 +932,16 @@
             emailLabel: "Google Email Address",
             salaryDayLabel: "Salary / Reward Day (Cycle Start)",
             salaryDayHint: "New months open automatically on this day, and previous months become locked (view-only).",
-            phoneLabel: "Phone Number (WhatsApp)",
-            sendOtpBtn: "Send Code",
-            verifyOtpBtn: "Verify",
-            enterOtpLabel: "Enter 6-digit WhatsApp verification code:",
-            waVerified: "✅ WhatsApp Number Verified & Linked",
-            waNotVerified: "⚠️ WhatsApp Number Not Verified",
-            waOtpSentMsg: "Verification code sent to WhatsApp. Enter it to link your number.",
-            waOtpSendFailedMsg: "Failed to send verification code. Please check your number and server connection.",
-            waOtpInvalidMsg: "Invalid or expired verification code. Please check and try again.",
-            waVerifyBeforeSaveMsg: "Please send and verify the WhatsApp code first before linking this number.",
-            waAutoTitle: "Automatic Monthly WhatsApp PDF Report",
-            waAutoDesc: "Choose the monthly day and time to automatically receive your PDF report on WhatsApp.",
-            waScheduleDayLabel: "Monthly Send Day",
-            waScheduleTimeLabel: "Send Time",
-            waLastDayOption: "Last day of the month",
-            waDayPrefix: "Day",
-            waSavedMsg: "Saved & locked! Settings synced to your Google account.",
-            waPhoneRequired: "Please enter a valid WhatsApp number with country code (e.g. 9665XXXXXXXX).",
-            waReportSentSuccess: "✅ PDF report sent to your WhatsApp successfully!",
-            waReportSentFailed: "❌ Failed to send PDF report via WhatsApp. Please verify your number or server connection.",
-            waReportNeedVerify: "⚠️ Please verify your WhatsApp number in My Profile first before sending reports.",
+            emailAutoTitle: "Automatic Monthly Email PDF Report",
+            emailAutoDesc: "Choose the monthly day and time to automatically receive your PDF report at your Google email address.",
+            emailScheduleDayLabel: "Monthly Send Day",
+            emailScheduleTimeLabel: "Send Time",
+            emailLastDayOption: "Last day of the month",
+            emailDayPrefix: "Day",
+            emailSavedMsg: "Saved & locked! Settings synced to your Google account.",
+            emailRequiredMsg: "No valid email address found for your account.",
+            emailReportSentSuccess: "✅ PDF report sent to your email successfully!",
+            emailReportSentFailed: "❌ Failed to send PDF report via email. Please check server connection.",
             saveChangesBtn: "Save Changes",
             logoutBtn: "Logout",
             historyTitle: "Monthly History",
@@ -1224,25 +954,28 @@
             activeMonthBadge: "✅ Active Month",
             lockedMonthBadge: "🔒 Locked (View Only)",
             lockedMonthBannerText: "🔒 This month is closed and locked because its salary cycle ended. View & PDF only.",
-            officialOn26Sub: "Independent upcoming month • Editable now",
             backToCurrentMonthBtn: "Back to Official Month",
             popupDoneBtn: "Done",
             nextMonthAlreadyExistsMsg: "This upcoming month is already in History.",
             nextMonthAddedSuccessMsg: "✅ Upcoming month added independently!",
             pdfBtn: "PDF Report",
-            waSendBtn: "Send WhatsApp",
-            waSending: "Sending...",
+            emailSendBtn: "Send Email",
+            emailSending: "Sending...",
             downloadingPdf: "Downloading...",
             deleteBtn: "Delete",
             confirmDeleteMonth: "Are you sure you want to delete this month?",
-            openBtn: "Open / Edit",
+            openBtn: "Open",
             viewOnlyBtn: "View Only",
             aboutSub: "Your ultimate intelligent partner for personal budgeting and analytics.",
             overviewTitle: "Platform Overview",
             overviewDesc: "Oikonomia is a comprehensive personal finance platform built to give you clear monthly visibility and disciplined control over your money.",
             devTitle: "Created & Developed By",
             devName: "Bader Khalid Almalki",
+            contactTitle: "Contact & Help",
+            contactDesc: "Need help with your budget, email reports, or have a suggestion? Reach out to us directly via email or LinkedIn.",
             linkedinBtn: "🔗 LinkedIn Profile",
+            guideTitle: "Dashboard Guide",
+            guideSubtitle: "A complete explanation of every metric, card, and chart shown in your Dashboard.",
             footerSub: "Monthly Financial Control"
         },
         ar: {
@@ -1258,11 +991,14 @@
             selectGender: "الجنس",
             male: "ذكر",
             female: "أنثى",
-            phoneIntlPlaceholder: "رقم الواتساب (اختياري: 9665XXXXXXXX)",
-            navDash: "الرئيسية",
+            menuFinance: "المالية",
+            menuInfo: "المعلومات والمساعدة",
+            navDash: "لوحة التحكم",
+            navEditBudget: "تعديل الميزانية",
             navHistory: "السجل",
-            navProfile: "الملف الشخصي",
             navAbout: "عن المنصة",
+            navContact: "التواصل والمساعدة",
+            navGuide: "دليل الداش بورد",
             kpiIncome: "إجمالي الدخل",
             incomePlaceholder: "أدخل الدخل",
             saveBtn: "حفظ",
@@ -1279,9 +1015,9 @@
             cardPlannedLabel: "المخطط له",
             cardSpentLabel: "المنصرف",
             cardLeftLabel: "المتبقي",
+            incomeAndGoalTitle: "الدخل الشهري وهدف الادخار",
+            categoriesAndItemsTitle: "الفئات والمصروفات",
             manageCardsTitle: "إدارة البطاقات",
-            cardsLockedNote: "البطاقات مقفلة. اضغط تعديل البيانات لإضافة أو تعديل البطاقات.",
-            addCardBtn: "+ إضافة بطاقة",
             cardNamePlaceholder: "اسم البطاقة (مثال: بطاقة 1، بطاقة 2)",
             cardLimitPlaceholder: "رصيد / حد البطاقة",
             saveCardBtn: "إضافة",
@@ -1310,15 +1046,14 @@
             finGoals: "أهداف الادخار",
             monthlyTarget: "هدف الادخار الشهري",
             remDebts: "الديون المتبقية",
-            transactionsTitle: "معاملات الشهر",
-            editDataBtn: "تعديل البيانات",
+            transactionsTitle: "معاملات الشهر (للقراءة فقط)",
             thCat: "الفئة",
             thPlanned: "المخطط له",
             thActual: "الفعلي",
             thDiff: "الفرق",
             thAction: "حذف",
             dragToReorder: "اسحب لتغيير الترتيب",
-            editMonthTitle: "تعديل مصروفات الشهر",
+            editMonthTitle: "تعديل ميزانية الشهر",
             cancelBtn: "إلغاء",
             totalLabel: "الإجمالي",
             addItemBtn: "+ إضافة بند جديد",
@@ -1333,32 +1068,21 @@
             emailLabel: "البريد الإلكتروني (Google)",
             salaryDayLabel: "يوم نزول الراتب أو المكافأة (بداية الدورة)",
             salaryDayHint: "يُفتح الشهر الجديد تلقائياً في هذا اليوم، وتُقفل الأشهر السابقة للعرض فقط.",
-            phoneLabel: "رقم الجوال (واتساب)",
-            sendOtpBtn: "إرسال رمز التحقق",
-            verifyOtpBtn: "تأكيد الرمز",
-            enterOtpLabel: "أدخل رمز التحقق المكوّن من 6 أرقام المرسل على واتساب:",
-            waVerified: "✅ تم التحقق من رقم الواتساب وربطه",
-            waNotVerified: "⚠️ رقم الواتساب غير مؤكد بعد",
-            waOtpSentMsg: "تم إرسال رمز التحقق إلى واتساب. أدخل الرمز لتأكيد وربط الرقم.",
-            waOtpSendFailedMsg: "تعذر إرسال رمز التحقق، يرجى التأكد من الرقم واتصال السيرفر.",
-            waOtpInvalidMsg: "رمز التحقق غير صحيح أو منتهي الصلاحية، يرجى المحاولة مرة أخرى.",
-            waVerifyBeforeSaveMsg: "يرجى إرسال رمز التحقق على الواتساب وتأكيده أولاً قبل حفظ وربط الرقم.",
-            waAutoTitle: "إرسال تقرير PDF الشهري تلقائياً على الواتساب",
-            waAutoDesc: "حدد اليوم والوقت من كل شهر لاستلام تقريرك المالي PDF تلقائياً على الواتساب.",
-            waScheduleDayLabel: "يوم الإرسال الشهري",
-            waScheduleTimeLabel: "وقت الإرسال",
-            waLastDayOption: "آخر يوم في الشهر",
-            waDayPrefix: "يوم",
-            waSavedMsg: "تم الحفظ وقفل التعديل ومزامنة البيانات مع حسابك في Google!",
-            waPhoneRequired: "يرجى إدخال رقم واتساب صحيح مع رمز الدولة (مثال: 9665XXXXXXXX).",
-            waReportSentSuccess: "✅ تم إرسال ملف تقرير PDF إلى الواتساب بنجاح!",
-            waReportSentFailed: "❌ تعذّر إرسال تقرير PDF على الواتساب، تأكد من الرقم واتصال السيرفر.",
-            waReportNeedVerify: "⚠️ يرجى تأكيد رقم الواتساب في الملف الشخصي أولاً قبل إرسال التقرير.",
+            emailAutoTitle: "إرسال تقرير PDF الشهري تلقائياً عبر البريد الإلكتروني",
+            emailAutoDesc: "حدد اليوم والوقت من كل شهر لاستلام تقريرك المالي PDF تلقائياً على بريدك الإلكتروني في Google.",
+            emailScheduleDayLabel: "يوم الإرسال الشهري",
+            emailScheduleTimeLabel: "وقت الإرسال",
+            emailLastDayOption: "آخر يوم في الشهر",
+            emailDayPrefix: "يوم",
+            emailSavedMsg: "تم الحفظ وقفل التعديل ومزامنة البيانات مع حسابك في Google!",
+            emailRequiredMsg: "لا يوجد بريد إلكتروني صالح مرتبط بحسابك.",
+            emailReportSentSuccess: "✅ تم إرسال ملف تقرير PDF إلى بريدك الإلكتروني بنجاح!",
+            emailReportSentFailed: "❌ تعذّر إرسال تقرير PDF عبر البريد الإلكتروني، تأكد من اتصال السيرفر.",
             saveChangesBtn: "حفظ التعديلات",
             logoutBtn: "تسجيل الخروج",
             historyTitle: "سجل الأشهر",
             autoHistoryHint: "كل شهر مستقل تماماً عن الآخر. تُقفل الأشهر السابقة تلقائياً في يوم نزول الراتب المحدد.",
-            noMonthsInHistory: "لا توجد أشهر محفوظة حالياً. افتح الداش بورد ليتم إنشاء الشهر تلقائياً.",
+            noMonthsInHistory: "لا توجد أشهر محفوظة حالياً. افتح لوحة التحكم ليتم إنشاء الشهر تلقائياً.",
             addNextMonthBtn: "+ إضافة شهر قادم",
             copyPlannedOnlyBtn: "نسخ الفئات والمخطط له (تصفير الفعلي)",
             startEmptyMonthBtn: "بدء شهر فارغ",
@@ -1366,49 +1090,77 @@
             activeMonthBadge: "✅ الشهر الحالي",
             lockedMonthBadge: "🔒 مقفل (عرض فقط)",
             lockedMonthBannerText: "🔒 هذا الشهر مغلق ومقفل لانتهاء دورة الراتب الخاصة به. المشاهدة وتصدير PDF فقط.",
-            officialOn26Sub: "شهر مستقل • قابل للتعديل الآن",
             backToCurrentMonthBtn: "العودة للشهر الرسمي الحالي",
             popupDoneBtn: "تم",
             nextMonthAlreadyExistsMsg: "هذا الشهر القادم مضاف مسبقاً في السجل.",
             nextMonthAddedSuccessMsg: "✅ تم إضافة الشهر القادم بشكل مستقل!",
             pdfBtn: "تقرير PDF",
-            waSendBtn: "إرسال واتساب",
-            waSending: "جاري الإرسال...",
+            emailSendBtn: "إرسال بالبريد",
+            emailSending: "جاري الإرسال...",
             downloadingPdf: "جاري التحميل...",
             deleteBtn: "حذف",
             confirmDeleteMonth: "هل أنت متأكد من حذف هذا الشهر؟",
-            openBtn: "فتح / تعديل",
+            openBtn: "عرض",
             viewOnlyBtn: "عرض فقط",
             aboutSub: "شريكك الذكي لإدارة ومراقبة ميزانيتك الشخصية بكل سهولة واحترافية.",
             overviewTitle: "فكرة المنصة والهدف",
             overviewDesc: "صُممت منصة Oikonomia لتمنحك رؤية مالية شهرية واضحة وتحكماً دقيقاً في ميزانيتك الشخصية.",
             devTitle: "تم التطوير بواسطة",
             devName: "Bader Khalid Almalki",
+            contactTitle: "التواصل والمساعدة",
+            contactDesc: "هل تحتاج إلى مساعدة في الميزانية أو تقارير البريد الإلكتروني أو لديك اقتراح؟ تواصل معنا مباشرة عبر البريد الإلكتروني أو لينكد إن.",
             linkedinBtn: "🔗 حساب لينكد إن",
+            guideTitle: "دليل الداش بورد",
+            guideSubtitle: "شرح كامل ومبسط لمعاني كل مؤشر وبطاقة ورسم بياني في لوحة التحكم.",
             footerSub: "Monthly Financial Control"
         }
     };
 
-    const DASHBOARD_DISTINCT_COLORS = [
-        '#008CFF', '#EC4899', '#10B981', '#8B5CF6',
-        '#F59E0B', '#06B6D4', '#EF4444', '#6366F1',
-        '#14B8A6', '#D946EF', '#F97316', '#84CC16',
-        '#0EA5E9', '#E11D48', '#22C55E', '#A855F7',
-        '#EAB308', '#14B8A6', '#F43F5E', '#3B82F6'
-    ];
+    const guideItems = {
+        en: [
+            { title: "Total Income", desc: "Your total monthly salary or income set for this specific month." },
+            { title: "Total Expenses", desc: "The sum of all actual spending recorded across your categories for the month." },
+            { title: "Net Balance", desc: "Total Income minus Total Expenses — shows how much money you actually have left." },
+            { title: "Savings Rate", desc: "Percentage of your income saved so far: (Net Balance ÷ Total Income) × 100." },
+            { title: "Planned Budget", desc: "The total amount you planned to spend across all categories in this month." },
+            { title: "Cumulative", desc: "Total difference between Planned and Actual across all completed and active months." },
+            { title: "Remaining from Planned", desc: "Total Income minus Planned Budget — shows how much is unallocated before spending." },
+            { title: "Budget Utilization", desc: "Percentage of your planned budget that has been spent so far (Actual ÷ Planned)." },
+            { title: "Category Distribution (Donut)", desc: "Visual breakdown showing the share of each expense category out of total spending." },
+            { title: "Planned vs Actual (Bar)", desc: "Side-by-side comparison for each category between what you budgeted and what you spent." },
+            { title: "Budget Consumption (Bars)", desc: "Progress bars per category turning blue (under), green (exact), or red (over budget)." },
+            { title: "Budget Gauge", desc: "Semi-circular meter showing overall actual spending compared to your total planned budget." },
+            { title: "Spending by Card", desc: "Total amount spent using each payment card you added in Manage Budget." },
+            { title: "Smart Alerts", desc: "Automatic warnings when a category reaches 85% or exceeds 100% of its planned limit." },
+            { title: "Financial Goals", desc: "Tracks progress toward your monthly savings target using your Net Balance and Remaining Planned." },
+            { title: "Spending Efficiency Index (Radar)", desc: "Shows the consumption rate (%) for every category at a glance to spot imbalances." }
+        ],
+        ar: [
+            { title: "إجمالي الدخل (Total Income)", desc: "إجمالي الراتب أو الدخل الشهري الذي حددته لهذا الشهر." },
+            { title: "إجمالي المصروفات (Total Expenses)", desc: "مجموع كل ما صرفته فعلياً في جميع الفئات والبنود خلال الشهر." },
+            { title: "الصافي / المتبقي (Net Balance)", desc: "إجمالي الدخل ناقص إجمالي المصروفات الفعلية — يوضح المبلغ المتبقي لديك حالياً." },
+            { title: "نسبة الادخار (Savings Rate)", desc: "النسبة المئوية التي ادخرتها من دخلك: (الصافي ÷ إجمالي الدخل) × 100." },
+            { title: "المخطط له (Planned Budget)", desc: "مجموع المبالغ التي خططت لصرفها في جميع الفئات لهذا الشهر." },
+            { title: "التراكمي (Cumulative)", desc: "مجموع الفرق بين المخطط له والفعلي عبر جميع الأشهر الحالية والسابقة." },
+            { title: "المتبقي من المخطط له (Remaining from Planned)", desc: "إجمالي الدخل ناقص الميزانية المخططة — يوضح المبلغ الفائض قبل الصرف." },
+            { title: "نسبة استهلاك الميزانية (Budget Utilization)", desc: "نسبة ما تم صرفه فعلياً من إجمالي الميزانية المخططة (الفعلي ÷ المخطط له)." },
+            { title: "توزيع الفئات (الرسم الدائري)", desc: "يوضح نسبة كل فئة مصروفات من إجمالي الصرف الفعلي." },
+            { title: "المخطط مقابل الفعلي (الأعمدة)", desc: "مقارنة بصرية مباشرة لكل فئة بين ما خططت له وما صرفته فعلياً." },
+            { title: "استهلاك الميزانية (الأشرطة)", desc: "مؤشر تقدم لكل فئة: أزرق (أقل من المخطط)، أخضر (مطابق 100%)، أحمر (متجاوز)." },
+            { title: "مؤشر الميزانية (Gauge)", desc: "عداد نصف دائري يعرض إجمالي المصروف الفعلي مقارنة بإجمالي الميزانية المخططة." },
+            { title: "الصرف حسب البطاقات", desc: "يعرض إجمالي المبالغ المنصرفة على كل بطاقة أضفتها في صفحة تعديل الميزانية." },
+            { title: "التنبيهات الذكية", desc: "تنبيهات تلقائية عند وصول أي فئة إلى 85% أو تجاوزها 100% من حدها المخطط." },
+            { title: "أهداف الادخار", desc: "يقيس مدى تقدمك نحو هدف الادخار الشهري بناءً على الصافي والمتبقي من المخطط له." },
+            { title: "مؤشر كفاءة الإنفاق العام (الرادار)", desc: "يوضح نسبة استهلاك كل فئة (%) في نظرة واحدة لاكتشاف الفئات المتجاوزة بسرعة." }
+        ]
+    };
 
-    const CARD_COLOR_PALETTE = [
-        '#008CFF', '#EC4899', '#10B981', '#8B5CF6',
-        '#F59E0B', '#06B6D4', '#EF4444', '#6366F1',
-        '#14B8A6', '#D946EF', '#F97316', '#3B82F6'
-    ];
+    const DASHBOARD_DISTINCT_COLORS = ['#008CFF', '#EC4899', '#10B981', '#8B5CF6', '#F59E0B', '#06B6D4', '#EF4444', '#6366F1', '#14B8A6', '#D946EF', '#F97316', '#84CC16', '#0EA5E9', '#E11D48', '#22C55E', '#A855F7', '#EAB308', '#14B8A6', '#F43F5E', '#3B82F6'];
+    const CARD_COLOR_PALETTE = ['#008CFF', '#EC4899', '#10B981', '#8B5CF6', '#F59E0B', '#06B6D4', '#EF4444', '#6366F1', '#14B8A6', '#D946EF', '#F97316', '#3B82F6'];
 
     function getDistinctPalette(count, offset = 0) {
         const list = [];
-        for (let i = 0; i < count; i++) {
-            const idx = (i * 3 + offset) % DASHBOARD_DISTINCT_COLORS.length;
-            list.push(DASHBOARD_DISTINCT_COLORS[idx]);
-        }
+        for (let i = 0; i < count; i++) list.push(DASHBOARD_DISTINCT_COLORS[(i * 3 + offset) % DASHBOARD_DISTINCT_COLORS.length]);
         return list;
     }
 
@@ -1422,25 +1174,46 @@
     let firebaseUid = null;
     let pendingGoogleUser = null;
     let currentMonthId = null;
-    let cardsLocked = true;
     let profileLocked = true;
-    let pendingWaPhone = "";
     let isSigningInWithPopup = false;
     let autoLoggedOutOnIdle = false;
     let idleLogoutTimer = null;
     let lastActivityWriteTs = 0;
     let autoReportCheckInterval = null;
-    let isSendingAutoWaReport = false;
+    let isSendingAutoEmailReport = false;
     let pendingSummaryPopupAckKey = null;
     let draggedRowIndex = null;
     let donutChart = null, barChart = null, lineDaily = null, lineHistory = null, gaugeChart = null, cardSpendingChart = null, efficiencyChart = null;
     let pdfChartsInstances = [];
 
+    function toggleNavDropdown(id, e) {
+        if (e) e.stopPropagation();
+        document.querySelectorAll('.nav-dropdown').forEach(dd => {
+            if (dd.id !== id) dd.classList.remove('open');
+        });
+        document.getElementById(id)?.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.nav-dropdown').forEach(dd => dd.classList.remove('open'));
+    });
+
+    function navigateFromMenu(pageId) {
+        document.querySelectorAll('.nav-dropdown').forEach(dd => dd.classList.remove('open'));
+        navigate(pageId);
+    }
+
+    function renderGuideContent() {
+        const container = document.getElementById('guide-content-grid');
+        if (!container) return;
+        const items = guideItems[currentLang] || guideItems.en;
+        container.innerHTML = items.map(it => `<div class="guide-card"><h4>${it.title}</h4><p>${it.desc}</p></div>`).join('');
+    }
+
     function getUserSalaryDay() {
         const uData = users[currentUser] || {};
         const d = parseInt(uData.salaryDay, 10);
-        if (!isNaN(d) && d >= 1 && d <= 28) return d;
-        return 26;
+        return (!isNaN(d) && d >= 1 && d <= 28) ? d : 26;
     }
 
     function populateSalaryDayDropdown() {
@@ -1449,61 +1222,31 @@
         const currentVal = String(getUserSalaryDay());
         sel.innerHTML = '';
         for (let d = 1; d <= 28; d++) {
-            const label = currentLang === 'ar' ? `يوم ${d} من كل شهر` : `Day ${d} of every month`;
-            sel.innerHTML += `<option value="${d}">${label}</option>`;
+            sel.innerHTML += `<option value="${d}">${currentLang === 'ar' ? `يوم ${d} من كل شهر` : `Day ${d} of every month`}</option>`;
         }
         sel.value = currentVal;
     }
 
-    // عزل كامل: قراءة الدخل والهدف من الشهر نفسه فقط بدون التأثير على الأشهر الأخرى
     function getMonthIncomeValue(monthObj, tp) {
-        if (monthObj && monthObj.customIncome !== undefined && monthObj.customIncome !== null && Number(monthObj.customIncome) > 0) {
-            return Number(monthObj.customIncome);
-        }
+        if (monthObj && monthObj.customIncome !== undefined && monthObj.customIncome !== null && Number(monthObj.customIncome) > 0) return Number(monthObj.customIncome);
         return tp > 0 ? tp * 1.2 : 5000;
     }
 
     function getMonthGoalValue(monthObj) {
-        if (monthObj && monthObj.customGoal !== undefined && monthObj.customGoal !== null && !isNaN(Number(monthObj.customGoal))) {
-            return Number(monthObj.customGoal);
-        }
+        if (monthObj && monthObj.customGoal !== undefined && monthObj.customGoal !== null && !isNaN(Number(monthObj.customGoal))) return Number(monthObj.customGoal);
         return 1000;
     }
 
     function enforceNumericOnlyInputs() {
         document.addEventListener('keydown', function(e) {
             const el = e.target;
-            if (!el || el.tagName !== 'INPUT') return;
-            const isNumberInput = el.type === 'number' || el.id === 'wa-otp-code-input' || el.id === 'edit-prof-phone' || el.id === 'onb-phone';
-            if (!isNumberInput) return;
-
+            if (!el || el.tagName !== 'INPUT' || el.type !== 'number') return;
             if (e.ctrlKey || e.metaKey || e.altKey) return;
             const allowedControlKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
             if (allowedControlKeys.includes(e.key)) return;
-
-            const allowDecimal = el.type === 'number' && el.step === 'any';
+            const allowDecimal = el.step === 'any';
             if (allowDecimal && e.key === '.' && !String(el.value).includes('.')) return;
-
             if (!/^[0-9]$/.test(e.key)) e.preventDefault();
-        });
-
-        document.addEventListener('input', function(e) {
-            const el = e.target;
-            if (!el || el.tagName !== 'INPUT') return;
-            if (el.id === 'wa-otp-code-input' || el.id === 'edit-prof-phone' || el.id === 'onb-phone') {
-                el.value = el.value.replace(/\D/g, '');
-            } else if (el.type === 'number') {
-                const allowDecimal = el.step === 'any';
-                if (allowDecimal) {
-                    let cleaned = el.value.replace(/[^0-9.]/g, '');
-                    const parts = cleaned.split('.');
-                    if (parts.length > 2) cleaned = parts[0] + '.' + parts.slice(1).join('');
-                    if (el.value !== cleaned) el.value = cleaned;
-                } else {
-                    const cleaned = el.value.replace(/\D/g, '');
-                    if (el.value !== cleaned) el.value = cleaned;
-                }
-            }
         });
     }
 
@@ -1511,17 +1254,12 @@
         const banner = document.getElementById('history-status-banner');
         const textEl = document.getElementById('history-status-text');
         if (!banner || !textEl) return;
-        banner.className = 'site-toast-banner ' + (
-            type === 'success' ? 'site-toast-success' :
-            type === 'error' ? 'site-toast-error' :
-            'site-toast-info'
-        );
+        banner.className = 'site-toast-banner ' + (type === 'success' ? 'site-toast-success' : type === 'error' ? 'site-toast-error' : 'site-toast-info');
         textEl.innerText = message;
     }
 
     function hideHistoryStatusBanner() {
-        const banner = document.getElementById('history-status-banner');
-        if (banner) banner.classList.add('hidden');
+        document.getElementById('history-status-banner')?.classList.add('hidden');
     }
 
     function clearUserLocalCache() {
@@ -1531,17 +1269,14 @@
             localStorage.removeItem('RiyalBA_currentUser');
             localStorage.removeItem(LAST_ACTIVE_STORAGE_KEY);
         } catch (e) {}
-        users = {};
-        monthsDB = {};
+        users = {}; monthsDB = {};
     }
 
     function pushStateToCloud() {
         if (!firebaseUid || !window.riyalbaAuth || !currentUser || !users[currentUser]) return;
         let userMonths = {};
         for (let id in monthsDB) {
-            if (monthsDB[id] && monthsDB[id].userId === currentUser) {
-                userMonths[id] = JSON.parse(JSON.stringify(monthsDB[id]));
-            }
+            if (monthsDB[id] && monthsDB[id].userId === currentUser) userMonths[id] = JSON.parse(JSON.stringify(monthsDB[id]));
         }
         window.riyalbaAuth.saveRiyalBAData(firebaseUid, {
             profile: users[currentUser],
@@ -1555,18 +1290,14 @@
         let btn = document.getElementById('google-signin-btn');
         if (errEl) errEl.style.display = 'none';
         if (!window.riyalbaAuth) return;
-        isSigningInWithPopup = true;
-        autoLoggedOutOnIdle = false;
+        isSigningInWithPopup = true; autoLoggedOutOnIdle = false;
         localStorage.setItem(LAST_ACTIVE_STORAGE_KEY, String(Date.now()));
         try {
             if (btn) btn.disabled = true;
             await window.riyalbaAuth.loginWithGmail();
         } catch (err) {
-            console.error('Google Sign-In Error:', err);
             if (errEl) {
-                errEl.innerText = currentLang === 'ar'
-                    ? 'تعذّر تسجيل الدخول عبر Google: ' + (err.message || '')
-                    : 'Google Sign-In failed: ' + (err.message || '');
+                errEl.innerText = currentLang === 'ar' ? 'تعذّر تسجيل الدخول عبر Google: ' + (err.message || '') : 'Google Sign-In failed: ' + (err.message || '');
                 errEl.style.display = 'block';
             }
         } finally {
@@ -1583,19 +1314,13 @@
     async function executeIdleSecurityLogout() {
         if (isSigningInWithPopup || autoLoggedOutOnIdle) return;
         if (!currentUser && !firebaseUid) return;
-        autoLoggedOutOnIdle = true;
-        stopIdleSecurityMonitor();
-        clearUserLocalCache();
+        autoLoggedOutOnIdle = true; stopIdleSecurityMonitor(); clearUserLocalCache();
         currentUser = null; firebaseUid = null; pendingGoogleUser = null;
-
         document.getElementById('app-wrapper').classList.add('hidden');
         document.getElementById('auth-wrapper').classList.remove('hidden');
         document.getElementById('login-form').classList.remove('hidden');
         document.getElementById('onboarding-form').classList.add('hidden');
-
-        if (window.riyalbaAuth && typeof window.riyalbaAuth.logoutGmail === 'function') {
-            try { await window.riyalbaAuth.logoutGmail(); } catch (_) {}
-        }
+        if (window.riyalbaAuth?.logoutGmail) try { await window.riyalbaAuth.logoutGmail(); } catch (_) {}
     }
 
     function resetIdleLogoutTimer(forceWrite = false) {
@@ -1603,61 +1328,32 @@
         if (isSigningInWithPopup || autoLoggedOutOnIdle) return;
         const now = Date.now();
         const savedLast = Number(localStorage.getItem(LAST_ACTIVE_STORAGE_KEY) || 0);
-        if (savedLast > 0 && (now - savedLast) >= AUTO_LOGOUT_IDLE_MS) {
-            executeIdleSecurityLogout();
-            return;
-        }
-        if (forceWrite || (now - lastActivityWriteTs) >= 5000) {
-            localStorage.setItem(LAST_ACTIVE_STORAGE_KEY, String(now));
-            lastActivityWriteTs = now;
-        }
+        if (savedLast > 0 && (now - savedLast) >= AUTO_LOGOUT_IDLE_MS) { executeIdleSecurityLogout(); return; }
+        if (forceWrite || (now - lastActivityWriteTs) >= 5000) { localStorage.setItem(LAST_ACTIVE_STORAGE_KEY, String(now)); lastActivityWriteTs = now; }
         if (idleLogoutTimer) clearTimeout(idleLogoutTimer);
         idleLogoutTimer = setTimeout(() => executeIdleSecurityLogout(), AUTO_LOGOUT_IDLE_MS);
     }
 
     ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(evtName => {
-        window.addEventListener(evtName, () => {
-            if (currentUser || firebaseUid) resetIdleLogoutTimer(false);
-        }, { passive: true });
-    });
-
-    document.addEventListener('visibilitychange', function() {
-        if (!currentUser && !firebaseUid) return;
-        if (document.visibilityState === 'visible') {
-            const savedLast = Number(localStorage.getItem(LAST_ACTIVE_STORAGE_KEY) || 0);
-            if (savedLast > 0 && (Date.now() - savedLast) >= AUTO_LOGOUT_IDLE_MS) {
-                executeIdleSecurityLogout();
-            } else {
-                resetIdleLogoutTimer(true);
-                ensureCurrentDashboardMonthAutoSaved(true);
-                checkAndRunScheduledWhatsAppReport();
-            }
-        }
+        window.addEventListener(evtName, () => { if (currentUser || firebaseUid) resetIdleLogoutTimer(false); }, { passive: true });
     });
 
     function hasValidDemographics(prof) {
         if (!prof) return false;
         const ageNum = parseInt(String(prof.age || '').trim(), 10);
-        const validAge = !isNaN(ageNum) && ageNum >= 12 && ageNum <= 80;
-        const validGender = prof.gender === 'male' || prof.gender === 'female';
-        return validAge && validGender;
+        return (!isNaN(ageNum) && ageNum >= 12 && ageNum <= 80) && (prof.gender === 'male' || prof.gender === 'female');
     }
 
     window.addEventListener('riyalba:ready', async function(e) {
         if (autoLoggedOutOnIdle) return;
         const { user, cloudData } = e.detail || {};
         if (!user) return;
-
         const savedLast = Number(localStorage.getItem(LAST_ACTIVE_STORAGE_KEY) || 0);
         if (savedLast > 0 && (Date.now() - savedLast) >= AUTO_LOGOUT_IDLE_MS) {
-            autoLoggedOutOnIdle = true;
-            clearUserLocalCache();
-            if (window.riyalbaAuth && typeof window.riyalbaAuth.logoutGmail === 'function') {
-                try { await window.riyalbaAuth.logoutGmail(); } catch (_) {}
-            }
+            autoLoggedOutOnIdle = true; clearUserLocalCache();
+            if (window.riyalbaAuth?.logoutGmail) try { await window.riyalbaAuth.logoutGmail(); } catch (_) {}
             return;
         }
-
         clearUserLocalCache();
         firebaseUid = user.uid;
         currentUser = user.email || user.uid;
@@ -1666,16 +1362,10 @@
         let nameParts = (user.displayName || '').trim().split(/\s+/);
         let defaultFname = nameParts[0] || (user.email ? user.email.split('@')[0] : 'User');
         let defaultLname = nameParts.slice(1).join(' ');
-        const cloudProf = (cloudData && cloudData.profile) ? cloudData.profile : null;
+        const cloudProf = cloudData?.profile || null;
 
         if (!cloudData || !hasValidDemographics(cloudProf)) {
-            pendingGoogleUser = {
-                uid: user.uid,
-                email: user.email || '',
-                fname: (cloudProf && cloudProf.fname) || defaultFname,
-                lname: (cloudProf && cloudProf.lname) || defaultLname,
-                photo: (cloudProf && cloudProf.photo) || user.photoURL || null
-            };
+            pendingGoogleUser = { uid: user.uid, email: user.email || '', fname: cloudProf?.fname || defaultFname, lname: cloudProf?.lname || defaultLname, photo: cloudProf?.photo || user.photoURL || null };
             populateAgeDropdowns();
             document.getElementById('app-wrapper').classList.add('hidden');
             document.getElementById('auth-wrapper').classList.remove('hidden');
@@ -1690,35 +1380,28 @@
 
         monthsDB = {};
         if (cloudData.months) {
-            for (let id in cloudData.months) {
-                monthsDB[id] = JSON.parse(JSON.stringify({ ...cloudData.months[id], userId: currentUser }));
-            }
+            for (let id in cloudData.months) monthsDB[id] = JSON.parse(JSON.stringify({ ...cloudData.months[id], userId: currentUser }));
         }
-
-        const normalizedPhone = normalizeWhatsAppPhone(cloudProf.phone || '');
-        const mergedProf = {
-            ...cloudProf,
-            salaryDay: parseInt(cloudProf.salaryDay, 10) || 26,
-            phone: normalizedPhone,
-            waPhoneVerified: Boolean(normalizedPhone && cloudProf.waPhoneVerified && cloudProf.verifiedPhone === normalizedPhone),
-            verifiedPhone: normalizedPhone && cloudProf.waPhoneVerified ? normalizedPhone : '',
-            waAutoReport: Boolean(cloudProf.waAutoReport),
-            waAutoDay: cloudProf.waAutoDay || 'last_day',
-            waAutoTime: cloudProf.waAutoTime || '20:00',
-            waLastAutoSentMonth: cloudProf.waLastAutoSentMonth || '',
-            acknowledgedRolloverKey: cloudProf.acknowledgedRolloverKey || '',
-            email: user.email || cloudProf.email || '',
-            photo: cloudProf.photo || user.photoURL || null,
-            profileCompleted: true
+        users = {
+            [currentUser]: {
+                ...cloudProf,
+                salaryDay: parseInt(cloudProf.salaryDay, 10) || 26,
+                emailAutoReport: Boolean(cloudProf.emailAutoReport),
+                emailAutoDay: cloudProf.emailAutoDay || 'last_day',
+                emailAutoTime: cloudProf.emailAutoTime || '20:00',
+                emailLastAutoSentMonth: cloudProf.emailLastAutoSentMonth || '',
+                acknowledgedRolloverKey: cloudProf.acknowledgedRolloverKey || '',
+                email: user.email || cloudProf.email || '',
+                photo: cloudProf.photo || user.photoURL || null,
+                profileCompleted: true
+            }
         };
-        users = { [currentUser]: mergedProf };
         profileLocked = true;
         initApp();
     });
 
     window.addEventListener('riyalba:signed-out', function() {
-        stopIdleSecurityMonitor();
-        clearUserLocalCache();
+        stopIdleSecurityMonitor(); clearUserLocalCache();
         firebaseUid = null; pendingGoogleUser = null; currentUser = null;
         document.getElementById('app-wrapper').classList.add('hidden');
         document.getElementById('auth-wrapper').classList.remove('hidden');
@@ -1731,146 +1414,45 @@
         let lname = document.getElementById('onb-lname').value.trim();
         let age = document.getElementById('onb-age').value;
         let gender = document.getElementById('onb-gender').value;
-        let phone = normalizeWhatsAppPhone(document.getElementById('onb-phone').value.trim());
         let errEl = document.getElementById('onb-error-msg');
-
-        if (!fname || !age || (gender !== 'male' && gender !== 'female')) {
-            errEl.style.display = 'block';
-            return;
-        }
+        if (!fname || !age || (gender !== 'male' && gender !== 'female')) { errEl.style.display = 'block'; return; }
         errEl.style.display = 'none';
-
         let email = pendingGoogleUser ? pendingGoogleUser.email : currentUser;
         let photo = pendingGoogleUser ? pendingGoogleUser.photo : null;
         currentUser = email || currentUser;
         resetIdleLogoutTimer(true);
-
         users = {
             [currentUser]: {
                 fname, lname, age, gender, email,
                 salaryDay: 26,
-                phone,
-                verifiedPhone: '',
-                waPhoneVerified: false,
-                waAutoReport: false,
-                waAutoDay: 'last_day',
-                waAutoTime: '20:00',
-                waLastAutoSentMonth: '',
+                emailAutoReport: false,
+                emailAutoDay: 'last_day',
+                emailAutoTime: '20:00',
+                emailLastAutoSentMonth: '',
                 acknowledgedRolloverKey: '',
                 photo,
                 profileCompleted: true
             }
         };
-        monthsDB = {};
-        profileLocked = true;
-        pushStateToCloud();
-        initApp();
+        monthsDB = {}; profileLocked = true; pushStateToCloud(); initApp();
     }
 
-    function normalizeWhatsAppPhone(raw) {
-        let digits = (raw || '').replace(/\D/g, '');
-        if (digits.startsWith('00')) digits = digits.slice(2);
-        if (digits.startsWith('05') && digits.length === 10) digits = '966' + digits.slice(1);
-        return digits;
-    }
-
-    function populateWaScheduleDayDropdown() {
-        const daySel = document.getElementById('edit-prof-wa-day');
+    function populateEmailScheduleDayDropdown() {
+        const daySel = document.getElementById('edit-prof-email-day');
         if (!daySel) return;
-        const prevVal = daySel.value || (users[currentUser]?.waAutoDay) || 'last_day';
-        daySel.innerHTML = `<option value="last_day">${translations[currentLang].waLastDayOption}</option>`;
-        for (let d = 1; d <= 28; d++) {
-            daySel.innerHTML += `<option value="${d}">${translations[currentLang].waDayPrefix} ${d}</option>`;
-        }
+        const prevVal = daySel.value || (users[currentUser]?.emailAutoDay) || 'last_day';
+        daySel.innerHTML = `<option value="last_day">${translations[currentLang].emailLastDayOption}</option>`;
+        for (let d = 1; d <= 28; d++) daySel.innerHTML += `<option value="${d}">${translations[currentLang].emailDayPrefix} ${d}</option>`;
         daySel.value = prevVal;
     }
 
-    function toggleWaScheduleFields() {
-        const autoChecked = Boolean(document.getElementById('edit-prof-wa-auto')?.checked);
-        const daySel = document.getElementById('edit-prof-wa-day');
-        const timeInp = document.getElementById('edit-prof-wa-time');
+    function toggleEmailScheduleFields() {
+        const autoChecked = Boolean(document.getElementById('edit-prof-email-auto')?.checked);
+        const daySel = document.getElementById('edit-prof-email-day');
+        const timeInp = document.getElementById('edit-prof-email-time');
         const disableInputs = profileLocked || !autoChecked;
         if (daySel) daySel.disabled = disableInputs;
         if (timeInp) timeInp.disabled = disableInputs;
-    }
-
-    function updateWhatsAppVerificationBadge(isVerified) {
-        const badge = document.getElementById('wa-otp-status-badge');
-        if (!badge) return;
-        badge.className = 'otp-status-badge ' + (isVerified ? 'otp-verified' : 'otp-unverified');
-        badge.innerText = isVerified ? translations[currentLang].waVerified : translations[currentLang].waNotVerified;
-    }
-
-    function syncSendOtpButtonVisibility() {
-        const sendOtpBtn = document.getElementById('send-wa-otp-btn');
-        if (!sendOtpBtn) return;
-        const uData = users[currentUser] || {};
-        const currentInputPhone = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone')?.value.trim() || uData.phone || '');
-        const isCurrentVerified = Boolean(currentInputPhone && uData.waPhoneVerified && uData.verifiedPhone === currentInputPhone);
-
-        if (isCurrentVerified) sendOtpBtn.classList.add('hidden');
-        else {
-            sendOtpBtn.classList.remove('hidden');
-            sendOtpBtn.disabled = profileLocked;
-        }
-    }
-
-    function onWhatsAppPhoneInputChange() {
-        if (profileLocked) return;
-        const uData = users[currentUser] || {};
-        const currentInputPhone = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone').value.trim());
-        const isCurrentVerified = Boolean(currentInputPhone && uData.waPhoneVerified && uData.verifiedPhone === currentInputPhone);
-        pendingWaPhone = '';
-        updateWhatsAppVerificationBadge(isCurrentVerified);
-        syncSendOtpButtonVisibility();
-    }
-
-    async function verifyWhatsAppCode() {
-        if (profileLocked) return;
-        const statusEl = document.getElementById('wa-save-status');
-        const verifyBtn = document.getElementById('verify-wa-otp-btn');
-        const entered = (document.getElementById('wa-otp-code-input').value || '').trim();
-        const currentPhone = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone').value.trim());
-
-        if (!currentPhone || entered.length !== 6) {
-            statusEl.style.display = 'block';
-            statusEl.style.color = 'var(--danger)';
-            statusEl.innerText = translations[currentLang].waOtpInvalidMsg;
-            return;
-        }
-        if (verifyBtn) verifyBtn.disabled = true;
-
-        try {
-            const response = await fetch(WHATSAPP_VERIFY_OTP_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone: currentPhone, code: entered, uid: firebaseUid || currentUser || null })
-            });
-            const data = await response.json();
-            if (!response.ok || !data.ok || !data.verified) throw new Error(data.error || 'Verification failed');
-
-            const uData = users[currentUser];
-            uData.phone = currentPhone;
-            uData.verifiedPhone = currentPhone;
-            uData.waPhoneVerified = true;
-            pendingWaPhone = '';
-            pushStateToCloud();
-
-            const otpBox = document.getElementById('wa-otp-input-box');
-            if (otpBox) otpBox.classList.add('hidden');
-            updateWhatsAppVerificationBadge(true);
-            syncSendOtpButtonVisibility();
-
-            statusEl.style.display = 'block';
-            statusEl.style.color = '#15803D';
-            statusEl.innerText = translations[currentLang].waVerified;
-        } catch (err) {
-            statusEl.style.display = 'block';
-            statusEl.style.color = 'var(--danger)';
-            statusEl.innerText = translations[currentLang].waOtpInvalidMsg;
-        } finally {
-            if (verifyBtn) verifyBtn.disabled = false;
-        }
     }
 
     function getBudgetConsumptionColor(pct) {
@@ -1886,7 +1468,8 @@
         applyLanguage(currentLang);
         populateAgeDropdowns();
         populateSalaryDayDropdown();
-        populateWaScheduleDayDropdown();
+        populateEmailScheduleDayDropdown();
+        renderGuideContent();
         updateDashboardDate();
         document.getElementById('auth-wrapper').classList.remove('hidden');
         document.getElementById('app-wrapper').classList.add('hidden');
@@ -1898,13 +1481,9 @@
         applyLanguage(currentLang);
         populateAgeDropdowns();
         populateSalaryDayDropdown();
-        populateWaScheduleDayDropdown();
+        populateEmailScheduleDayDropdown();
+        renderGuideContent();
         applyProfileLockUI();
-        if (currentUser && users[currentUser]) {
-            const p = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone')?.value || users[currentUser].phone || '');
-            updateWhatsAppVerificationBadge(Boolean(p && users[currentUser].waPhoneVerified && users[currentUser].verifiedPhone === p));
-            syncSendOtpButtonVisibility();
-        }
         updateDashboardDate();
         loadHistory();
         if (currentMonthId) openMonth(currentMonthId);
@@ -1912,11 +1491,9 @@
 
     function applyLanguage(lang) {
         document.title = 'Oikonomia';
-        let body = document.getElementById('body');
-        body.className = lang === 'ar' ? 'lang-ar' : 'lang-en';
+        document.getElementById('body').className = lang === 'ar' ? 'lang-ar' : 'lang-en';
         document.getElementById('html-root').setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
         document.getElementById('html-root').setAttribute('lang', lang);
-
         document.querySelectorAll('[data-i18n]').forEach(el => {
             let key = el.getAttribute('data-i18n');
             if (translations[lang][key]) el.innerText = translations[lang][key];
@@ -1937,14 +1514,9 @@
         });
     }
 
-    function getLongFormattedDate() {
-        let now = new Date();
-        return now.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    }
-
     function updateDashboardDate() {
         let dateEl = document.getElementById('dashboard-date-badge');
-        if (dateEl) dateEl.innerText = getLongFormattedDate();
+        if (dateEl) dateEl.innerText = new Date().toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     }
 
     function syncMonthsDB() {
@@ -1952,39 +1524,20 @@
         if (document.getElementById('page-history')?.classList.contains('active')) loadHistory();
     }
 
-    // --- Salary / Reward Cycle Helpers ---
-    function getMonthKeyFromDate(d) {
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    }
-
+    function getMonthKeyFromDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
     function formatMonthDisplayName(year, monthIndex, lang = currentLang) {
-        const d = new Date(year, monthIndex, 1);
-        return d.toLocaleString(lang === 'ar' ? 'ar-SA' : 'en-US', { month: 'long', year: 'numeric' });
+        return new Date(year, monthIndex, 1).toLocaleString(lang === 'ar' ? 'ar-SA' : 'en-US', { month: 'long', year: 'numeric' });
     }
 
     function getActiveBudgetCycleInfo(now = new Date()) {
-        const y = now.getFullYear();
-        const m = now.getMonth();
-        const day = now.getDate();
-        const startDay = getUserSalaryDay();
+        const y = now.getFullYear(), m = now.getMonth(), day = now.getDate(), startDay = getUserSalaryDay();
         if (day >= startDay) {
             const targetDate = new Date(y, m + 1, 1);
-            return {
-                year: targetDate.getFullYear(),
-                monthIndex: targetDate.getMonth(),
-                monthKey: getMonthKeyFromDate(targetDate),
-                isPreOpenedBySalaryDay: true
-            };
+            return { year: targetDate.getFullYear(), monthIndex: targetDate.getMonth(), monthKey: getMonthKeyFromDate(targetDate), isPreOpenedBySalaryDay: true };
         }
-        return {
-            year: y,
-            monthIndex: m,
-            monthKey: `${y}-${String(m + 1).padStart(2, '0')}`,
-            isPreOpenedBySalaryDay: false
-        };
+        return { year: y, monthIndex: m, monthKey: `${y}-${String(m + 1).padStart(2, '0')}`, isPreOpenedBySalaryDay: false };
     }
 
-    // يأخذ آخر شهر موجود في السجل ويضيف الشهر الذي يليه بلا حدود
     function getNextCycleInfo(now = new Date()) {
         const active = getActiveBudgetCycleInfo(now);
         let maxKey = active.monthKey;
@@ -1996,37 +1549,26 @@
         }
         const [yStr, mStr] = maxKey.split('-');
         const nextDate = new Date(parseInt(yStr, 10), parseInt(mStr, 10), 1);
-        return {
-            year: nextDate.getFullYear(),
-            monthIndex: nextDate.getMonth(),
-            monthKey: getMonthKeyFromDate(nextDate),
-            displayName: formatMonthDisplayName(nextDate.getFullYear(), nextDate.getMonth())
-        };
+        return { year: nextDate.getFullYear(), monthIndex: nextDate.getMonth(), monthKey: getMonthKeyFromDate(nextDate), displayName: formatMonthDisplayName(nextDate.getFullYear(), nextDate.getMonth()) };
     }
 
     function resolveMonthKeyForRecord(id, m) {
         if (m && m.monthKey) return m.monthKey;
         const ts = Number(id);
-        if (!isNaN(ts) && ts > 1000000000000) {
-            const d = new Date(ts);
-            if (!isNaN(d.getTime())) return getMonthKeyFromDate(d);
-        }
+        if (!isNaN(ts) && ts > 1000000000000) { const d = new Date(ts); if (!isNaN(d.getTime())) return getMonthKeyFromDate(d); }
         return null;
     }
 
     function isMonthUpcoming(id, m) {
         const active = getActiveBudgetCycleInfo(new Date());
         const mKey = resolveMonthKeyForRecord(id, m);
-        if (!mKey) return false;
-        return mKey > active.monthKey;
+        return mKey ? mKey > active.monthKey : false;
     }
 
-    // قفل الأشهر السابقة تلقائياً بمجرد دخول موعد الراتب الجديد
     function isMonthLocked(id, m) {
         const active = getActiveBudgetCycleInfo(new Date());
         const mKey = resolveMonthKeyForRecord(id, m);
-        if (!mKey) return false;
-        return mKey < active.monthKey;
+        return mKey ? mKey < active.monthKey : false;
     }
 
     function getDisplayMonthName(id, m) {
@@ -2039,50 +1581,19 @@
     }
 
     function clonePlannedOnlyFromMonth(sourceMonth) {
-        if (!sourceMonth) {
-            return {
-                cards: [],
-                expenses: [{ cat: "", p: '', a: '', cardId: '' }],
-                customIncome: 0,
-                customGoal: 1000
-            };
-        }
-        const clonedCards = (sourceMonth.cards || []).map(c => ({
-            id: String(c.id),
-            name: String(c.name),
-            limit: Number(c.limit) || 0,
-            color: String(c.color)
-        }));
-        const clonedExpenses = (sourceMonth.expenses || [])
-            .filter(ex => (ex.cat && ex.cat.trim() !== '') || (parseFloat(ex.p) || 0) > 0)
-            .map(ex => ({
-                cat: String(ex.cat || ''),
-                p: ex.p !== '' && ex.p !== undefined ? Number(ex.p) : '',
-                a: 0,
-                cardId: String(ex.cardId || '')
-            }));
+        if (!sourceMonth) return { cards: [], expenses: [{ cat: "", p: '', a: '', cardId: '' }], customIncome: 0, customGoal: 1000 };
+        const clonedCards = (sourceMonth.cards || []).map(c => ({ id: String(c.id), name: String(c.name), limit: Number(c.limit) || 0, color: String(c.color) }));
+        const clonedExpenses = (sourceMonth.expenses || []).filter(ex => (ex.cat && ex.cat.trim() !== '') || (parseFloat(ex.p) || 0) > 0).map(ex => ({ cat: String(ex.cat || ''), p: ex.p !== '' && ex.p !== undefined ? Number(ex.p) : '', a: 0, cardId: String(ex.cardId || '') }));
         if (clonedExpenses.length === 0) clonedExpenses.push({ cat: "", p: '', a: '', cardId: '' });
-        return {
-            cards: clonedCards,
-            expenses: clonedExpenses,
-            customIncome: getMonthIncomeValue(sourceMonth, 0),
-            customGoal: getMonthGoalValue(sourceMonth)
-        };
+        return { cards: clonedCards, expenses: clonedExpenses, customIncome: getMonthIncomeValue(sourceMonth, 0), customGoal: getMonthGoalValue(sourceMonth) };
     }
 
     function findPreviousMonthRecord(excludeMonthKey) {
-        let candidates = Object.entries(monthsDB)
-            .filter(([id, m]) => {
-                if (!m || m.userId !== currentUser || m.isDeleted) return false;
-                const k = resolveMonthKeyForRecord(id, m);
-                return k && k < excludeMonthKey;
-            })
-            .sort((a, b) => {
-                const ka = resolveMonthKeyForRecord(a[0], a[1]) || '';
-                const kb = resolveMonthKeyForRecord(b[0], b[1]) || '';
-                if (ka !== kb) return kb.localeCompare(ka);
-                return Number(b[0]) - Number(a[0]);
-            });
+        let candidates = Object.entries(monthsDB).filter(([id, m]) => {
+            if (!m || m.userId !== currentUser || m.isDeleted) return false;
+            const k = resolveMonthKeyForRecord(id, m);
+            return k && k < excludeMonthKey;
+        }).sort((a, b) => (resolveMonthKeyForRecord(b[0], b[1]) || '').localeCompare(resolveMonthKeyForRecord(a[0], a[1]) || ''));
         return candidates.length > 0 ? { id: candidates[0][0], month: candidates[0][1] } : null;
     }
 
@@ -2091,29 +1602,20 @@
         if (!modal || !prevEntry) return;
         const summary = getMonthSummaryData(prevEntry.id);
         const prevName = getDisplayMonthName(prevEntry.id, prevEntry.month);
-
         document.getElementById('popup-prev-month-title').innerText = currentLang === 'ar' ? `ملخص شهر ${prevName}` : `${prevName} Summary`;
-        document.getElementById('popup-prev-month-sub').innerText = currentLang === 'ar'
-            ? 'تم إغلاق دورة الراتب السابقة وقفلها للعرض فقط. اضغط "تم" للانتقال إلى الشهر الجديد.'
-            : 'Previous salary cycle is now closed & locked (view-only). Press "Done" to open the new month.';
         document.getElementById('popup-prev-income').innerText = `${summary.totalInc.toLocaleString()} SAR`;
         document.getElementById('popup-prev-expenses').innerText = `${summary.ta.toLocaleString()} SAR`;
         const netEl = document.getElementById('popup-prev-net');
         netEl.innerText = `${summary.net.toLocaleString()} SAR`;
         netEl.className = summary.net < 0 ? 'text-red' : 'text-green';
         document.getElementById('popup-prev-savings').innerText = `${summary.savingsRate}%`;
-
         pendingSummaryPopupAckKey = newCycleKey;
         modal.classList.remove('hidden');
     }
 
     function confirmPreviousMonthSummaryPopup() {
-        const modal = document.getElementById('prev-month-summary-modal');
-        if (modal) modal.classList.add('hidden');
-        if (currentUser && users[currentUser] && pendingSummaryPopupAckKey) {
-            users[currentUser].acknowledgedRolloverKey = pendingSummaryPopupAckKey;
-            pushStateToCloud();
-        }
+        document.getElementById('prev-month-summary-modal')?.classList.add('hidden');
+        if (currentUser && users[currentUser] && pendingSummaryPopupAckKey) { users[currentUser].acknowledgedRolloverKey = pendingSummaryPopupAckKey; pushStateToCloud(); }
         pendingSummaryPopupAckKey = null;
         ensureCurrentDashboardMonthAutoSaved(false);
         if (currentMonthId) openMonth(currentMonthId);
@@ -2124,73 +1626,41 @@
         const activeCycle = getActiveBudgetCycleInfo(new Date());
         const targetKey = activeCycle.monthKey;
         const targetName = formatMonthDisplayName(activeCycle.year, activeCycle.monthIndex, currentLang);
-
-        let existingOfficialId = null;
-        let legacyUnkeyedId = null;
+        let existingOfficialId = null, legacyUnkeyedId = null;
 
         for (let id in monthsDB) {
             let m = monthsDB[id];
             if (!m || m.userId !== currentUser || m.isDeleted) continue;
             let k = resolveMonthKeyForRecord(id, m);
-            if (k === targetKey) {
-                existingOfficialId = id;
-                m.monthKey = targetKey;
-                m.name = targetName;
-                break;
-            }
+            if (k === targetKey) { existingOfficialId = id; m.monthKey = targetKey; m.name = targetName; break; }
             if (!m.monthKey && !legacyUnkeyedId) legacyUnkeyedId = id;
         }
-
         if (!existingOfficialId && legacyUnkeyedId && !activeCycle.isPreOpenedBySalaryDay) {
             existingOfficialId = legacyUnkeyedId;
             monthsDB[existingOfficialId].monthKey = targetKey;
             monthsDB[existingOfficialId].name = targetName;
         }
-
         const prevEntry = findPreviousMonthRecord(targetKey);
-
         if (!existingOfficialId) {
             const carriedData = clonePlannedOnlyFromMonth(prevEntry ? prevEntry.month : null);
             let newId = Date.now().toString();
-            monthsDB[newId] = {
-                userId: currentUser,
-                monthKey: targetKey,
-                name: targetName,
-                isDeleted: false,
-                customIncome: carriedData.customIncome,
-                customGoal: carriedData.customGoal,
-                cards: carriedData.cards,
-                expenses: carriedData.expenses
-            };
+            monthsDB[newId] = { userId: currentUser, monthKey: targetKey, name: targetName, isDeleted: false, customIncome: carriedData.customIncome, customGoal: carriedData.customGoal, cards: carriedData.cards, expenses: carriedData.expenses };
             existingOfficialId = newId;
         }
-
-        const isViewingValidOtherMonth = keepPreviewOrLockedSelection &&
-            currentMonthId &&
-            monthsDB[currentMonthId] &&
-            !monthsDB[currentMonthId].isDeleted;
-
+        const isViewingValidOtherMonth = keepPreviewOrLockedSelection && currentMonthId && monthsDB[currentMonthId] && !monthsDB[currentMonthId].isDeleted;
         if (!isViewingValidOtherMonth) currentMonthId = existingOfficialId;
         syncMonthsDB();
 
         const uData = users[currentUser];
-        if (activeCycle.isPreOpenedBySalaryDay && prevEntry && uData && uData.acknowledgedRolloverKey !== targetKey) {
-            showPreviousMonthSummaryPopup(prevEntry, targetKey);
-        }
+        if (activeCycle.isPreOpenedBySalaryDay && prevEntry && uData && uData.acknowledgedRolloverKey !== targetKey) showPreviousMonthSummaryPopup(prevEntry, targetKey);
     }
 
-    function returnToOfficialActiveMonth() {
-        ensureCurrentDashboardMonthAutoSaved(false);
-        if (currentMonthId) openMonth(currentMonthId);
-    }
+    function returnToOfficialActiveMonth() { ensureCurrentDashboardMonthAutoSaved(false); if (currentMonthId) openMonth(currentMonthId); }
 
     function openAddNextMonthBox() {
         const nextInfo = getNextCycleInfo(new Date());
         const box = document.getElementById('add-next-month-box');
-        const titleEl = document.getElementById('next-month-box-title');
-        const descEl = document.getElementById('next-month-box-desc');
         if (!box) return;
-
         for (let id in monthsDB) {
             let m = monthsDB[id];
             if (m && m.userId === currentUser && !m.isDeleted && resolveMonthKeyForRecord(id, m) === nextInfo.monthKey) {
@@ -2198,80 +1668,38 @@
                 return;
             }
         }
-
-        titleEl.innerText = currentLang === 'ar' ? `إضافة شهر قادم: ${nextInfo.displayName}` : `Add Upcoming Month: ${nextInfo.displayName}`;
-        descEl.innerText = currentLang === 'ar'
-            ? 'سيُضاف الشهر بشكل مستقل تماماً عن الأشهر الأخرى ويمكنك تعديله الآن:'
-            : 'This month will be added completely independently and can be edited now:';
+        document.getElementById('next-month-box-title').innerText = currentLang === 'ar' ? `إضافة شهر قادم: ${nextInfo.displayName}` : `Add Upcoming Month: ${nextInfo.displayName}`;
         box.classList.remove('hidden');
     }
 
-    function closeAddNextMonthBox() {
-        const box = document.getElementById('add-next-month-box');
-        if (box) box.classList.add('hidden');
-    }
+    function closeAddNextMonthBox() { document.getElementById('add-next-month-box')?.classList.add('hidden'); }
 
     function confirmAddNextMonth(copyPlannedFromLatest) {
         if (!currentUser) return;
         const nextInfo = getNextCycleInfo(new Date());
-
-        for (let id in monthsDB) {
-            let m = monthsDB[id];
-            if (m && m.userId === currentUser && !m.isDeleted && resolveMonthKeyForRecord(id, m) === nextInfo.monthKey) {
-                closeAddNextMonthBox();
-                showHistoryStatusBanner(translations[currentLang].nextMonthAlreadyExistsMsg, 'info');
-                return;
-            }
-        }
-
-        // نسخ القالب فقط من أحدث شهر موجود (إن اختار المستخدم ذلك) دون ربطه بأي تعديل مستقبلي
         let sourceMonth = null;
-        const sorted = Object.entries(monthsDB)
-            .filter(([_, m]) => m && m.userId === currentUser && !m.isDeleted)
-            .sort((a, b) => (resolveMonthKeyForRecord(b[0], b[1]) || '').localeCompare(resolveMonthKeyForRecord(a[0], a[1]) || ''));
+        const sorted = Object.entries(monthsDB).filter(([_, m]) => m && m.userId === currentUser && !m.isDeleted).sort((a, b) => (resolveMonthKeyForRecord(b[0], b[1]) || '').localeCompare(resolveMonthKeyForRecord(a[0], a[1]) || ''));
         if (sorted.length > 0) sourceMonth = sorted[0][1];
-
-        let initialData = {
-            cards: [],
-            expenses: [{ cat: "", p: '', a: '', cardId: '' }],
-            customIncome: 0,
-            customGoal: 1000
-        };
-        if (copyPlannedFromLatest && sourceMonth) initialData = clonePlannedOnlyFromMonth(sourceMonth);
-
-        const newId = (Date.now() + 1).toString();
-        monthsDB[newId] = JSON.parse(JSON.stringify({
-            userId: currentUser,
-            monthKey: nextInfo.monthKey,
-            name: nextInfo.displayName,
-            isDeleted: false,
-            customIncome: initialData.customIncome,
-            customGoal: initialData.customGoal,
-            cards: initialData.cards,
-            expenses: initialData.expenses
-        }));
-
-        closeAddNextMonthBox();
-        syncMonthsDB();
-        loadHistory();
+        let initialData = copyPlannedFromLatest && sourceMonth ? clonePlannedOnlyFromMonth(sourceMonth) : { cards: [], expenses: [{ cat: "", p: '', a: '', cardId: '' }], customIncome: 0, customGoal: 1000 };
+        monthsDB[(Date.now() + 1).toString()] = JSON.parse(JSON.stringify({ userId: currentUser, monthKey: nextInfo.monthKey, name: nextInfo.displayName, isDeleted: false, customIncome: initialData.customIncome, customGoal: initialData.customGoal, cards: initialData.cards, expenses: initialData.expenses }));
+        closeAddNextMonthBox(); syncMonthsDB(); loadHistory();
         showHistoryStatusBanner(`${translations[currentLang].nextMonthAddedSuccessMsg} (${nextInfo.displayName})`, 'success');
     }
 
     function initApp() {
-        cardsLocked = true;
         profileLocked = true;
         if (currentUser && users[currentUser] && hasValidDemographics(users[currentUser])) {
             document.getElementById('auth-wrapper').classList.add('hidden');
             document.getElementById('app-wrapper').classList.remove('hidden');
             loadUserProfile();
+            renderGuideContent();
             ensureCurrentDashboardMonthAutoSaved(false);
             loadHistory();
             openMonth(currentMonthId);
-
             resetIdleLogoutTimer(true);
-            checkAndRunScheduledWhatsAppReport();
+            checkAndRunScheduledEmailReport();
             if (autoReportCheckInterval) clearInterval(autoReportCheckInterval);
-            autoReportCheckInterval = setInterval(checkAndRunScheduledWhatsAppReport, 60 * 1000);
+            autoReportCheckInterval = setInterval(checkAndRunScheduledEmailReport, 60 * 1000);
         } else {
             document.getElementById('auth-wrapper').classList.remove('hidden');
             document.getElementById('app-wrapper').classList.add('hidden');
@@ -2279,40 +1707,20 @@
     }
 
     async function logout() {
-        stopIdleSecurityMonitor();
-        autoLoggedOutOnIdle = true;
-        clearUserLocalCache();
+        stopIdleSecurityMonitor(); autoLoggedOutOnIdle = true; clearUserLocalCache();
         try { if (window.riyalbaAuth) await window.riyalbaAuth.logoutGmail(); } catch (_) {}
         location.reload();
     }
 
     function applyProfileLockUI() {
-        const editableIds = [
-            'edit-prof-fname',
-            'edit-prof-lname',
-            'edit-prof-age',
-            'edit-prof-gender',
-            'edit-prof-salary-day',
-            'edit-prof-phone',
-            'edit-prof-wa-auto'
-        ];
-        editableIds.forEach(id => {
+        ['edit-prof-fname', 'edit-prof-lname', 'edit-prof-age', 'edit-prof-gender', 'edit-prof-salary-day', 'edit-prof-email-auto'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.disabled = profileLocked;
         });
-
-        toggleWaScheduleFields();
-        syncSendOtpButtonVisibility();
-
-        const otpBox = document.getElementById('wa-otp-input-box');
-        if (otpBox && profileLocked) otpBox.classList.add('hidden');
-
-        const editBtn = document.getElementById('edit-profile-btn');
-        const saveBtn = document.getElementById('save-profile-btn');
+        toggleEmailScheduleFields();
+        document.getElementById('edit-profile-btn')?.classList.toggle('hidden', !profileLocked);
+        document.getElementById('save-profile-btn')?.classList.toggle('hidden', profileLocked);
         const banner = document.getElementById('profile-lock-banner');
-
-        if (editBtn) editBtn.classList.toggle('hidden', !profileLocked);
-        if (saveBtn) saveBtn.classList.toggle('hidden', profileLocked);
         if (banner) {
             banner.style.background = profileLocked ? '#EFF6FF' : '#FEF3C7';
             banner.style.borderColor = profileLocked ? '#BFDBFE' : '#FDE68A';
@@ -2323,33 +1731,22 @@
 
     function unlockProfileEditing() {
         profileLocked = false;
-        pendingWaPhone = '';
-        const statusEl = document.getElementById('wa-save-status');
+        const statusEl = document.getElementById('email-save-status');
         if (statusEl) statusEl.style.display = 'none';
         applyProfileLockUI();
     }
 
     function loadUserProfile() {
         populateSalaryDayDropdown();
-        populateWaScheduleDayDropdown();
-        let uData = users[currentUser] || {
-            fname: currentUser, lname: '', gender: 'male', age: '25', email: currentUser,
-            salaryDay: 26, phone: '', verifiedPhone: '', waPhoneVerified: false,
-            waAutoReport: false, waAutoDay: 'last_day', waAutoTime: '20:00', photo: null
-        };
+        populateEmailScheduleDayDropdown();
+        let uData = users[currentUser] || { fname: currentUser, lname: '', gender: 'male', age: '25', email: currentUser, salaryDay: 26, emailAutoReport: false, emailAutoDay: 'last_day', emailAutoTime: '20:00', photo: null };
         let fullName = (uData.fname + ' ' + uData.lname).trim() || currentUser;
         document.getElementById('user-display').innerText = fullName;
         document.getElementById('mobile-user-display').innerText = fullName;
-
-        let picContainers = [document.getElementById('profile-initial'), document.getElementById('mobile-profile-initial'), document.getElementById('profile-page-initial')];
-        picContainers.forEach((container, idx) => {
+        [document.getElementById('profile-initial'), document.getElementById('mobile-profile-initial'), document.getElementById('profile-page-initial')].forEach((container, idx) => {
             if (!container) return;
-            if (uData.photo) {
-                container.outerHTML = `<img src="${uData.photo}" class="profile-pic" id="${container.id}" style="${idx === 1 ? 'width: 30px; height: 30px;' : (idx === 2 ? 'width: 90px; height: 90px;' : '')}">`;
-            } else {
-                container.innerText = fullName.charAt(0).toUpperCase();
-                container.style.backgroundColor = uData.gender === 'female' ? 'var(--brand-pink)' : 'var(--brand-blue)';
-            }
+            if (uData.photo) container.outerHTML = `<img src="${uData.photo}" class="profile-pic" id="${container.id}" style="${idx === 1 ? 'width: 30px; height: 30px;' : (idx === 2 ? 'width: 90px; height: 90px;' : '')}">`;
+            else { container.innerText = fullName.charAt(0).toUpperCase(); container.style.backgroundColor = uData.gender === 'female' ? 'var(--brand-pink)' : 'var(--brand-blue)'; }
         });
         document.getElementById('prof-name').innerText = fullName;
         document.getElementById('prof-user').innerText = uData.email || currentUser;
@@ -2359,12 +1756,9 @@
         document.getElementById('edit-prof-gender').value = uData.gender;
         document.getElementById('edit-prof-email').value = uData.email || currentUser;
         document.getElementById('edit-prof-salary-day').value = String(getUserSalaryDay());
-        document.getElementById('edit-prof-phone').value = uData.phone || '';
-        document.getElementById('edit-prof-wa-auto').checked = Boolean(uData.waAutoReport);
-        document.getElementById('edit-prof-wa-day').value = uData.waAutoDay || 'last_day';
-        document.getElementById('edit-prof-wa-time').value = uData.waAutoTime || '20:00';
-        const normalized = normalizeWhatsAppPhone(uData.phone || '');
-        updateWhatsAppVerificationBadge(Boolean(normalized && uData.waPhoneVerified && uData.verifiedPhone === normalized));
+        document.getElementById('edit-prof-email-auto').checked = Boolean(uData.emailAutoReport);
+        document.getElementById('edit-prof-email-day').value = uData.emailAutoDay || 'last_day';
+        document.getElementById('edit-prof-email-time').value = uData.emailAutoTime || '20:00';
         applyProfileLockUI();
     }
 
@@ -2373,11 +1767,7 @@
         let file = event.target.files[0];
         if (file) {
             let reader = new FileReader();
-            reader.onload = function(e) {
-                users[currentUser].photo = e.target.result;
-                pushStateToCloud();
-                loadUserProfile();
-            };
+            reader.onload = function(e) { users[currentUser].photo = e.target.result; pushStateToCloud(); loadUserProfile(); };
             reader.readAsDataURL(file);
         }
     }
@@ -2385,126 +1775,27 @@
     function saveProfileEdits() {
         if (profileLocked) return;
         let uData = users[currentUser];
-        let salaryDay = parseInt(document.getElementById('edit-prof-salary-day').value, 10) || 26;
-        let phoneNormalized = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone').value.trim());
-        let waAuto = document.getElementById('edit-prof-wa-auto').checked;
-        let waDay = document.getElementById('edit-prof-wa-day').value || 'last_day';
-        let waTime = document.getElementById('edit-prof-wa-time').value || '20:00';
-        let statusEl = document.getElementById('wa-save-status');
-
-        if (phoneNormalized) {
-            if (phoneNormalized.length < 10) {
-                statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waPhoneRequired; return;
-            }
-            const isVerifiedForThisNumber = Boolean(uData.waPhoneVerified && uData.verifiedPhone === phoneNormalized);
-            if (!isVerifiedForThisNumber) {
-                statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waVerifyBeforeSaveMsg;
-                document.getElementById('wa-otp-input-box')?.classList.remove('hidden');
-                return;
-            }
-        } else {
-            uData.waPhoneVerified = false; uData.verifiedPhone = ''; waAuto = false;
-        }
-
-        if (waAuto && !phoneNormalized) {
-            statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waPhoneRequired; return;
-        }
-
         uData.fname = document.getElementById('edit-prof-fname').value.trim();
         uData.lname = document.getElementById('edit-prof-lname').value.trim();
         uData.age = document.getElementById('edit-prof-age').value;
         uData.gender = document.getElementById('edit-prof-gender').value;
-        uData.salaryDay = salaryDay;
-        uData.phone = phoneNormalized;
-        uData.waAutoReport = waAuto;
-        uData.waAutoDay = waDay;
-        uData.waAutoTime = waTime;
-        uData.waTimezoneOffset = new Date().getTimezoneOffset();
+        uData.salaryDay = parseInt(document.getElementById('edit-prof-salary-day').value, 10) || 26;
+        uData.emailAutoReport = document.getElementById('edit-prof-email-auto').checked;
+        uData.emailAutoDay = document.getElementById('edit-prof-email-day').value || 'last_day';
+        uData.emailAutoTime = document.getElementById('edit-prof-email-time').value || '20:00';
+        uData.emailTimezoneOffset = new Date().getTimezoneOffset();
         uData.profileCompleted = true;
         pushStateToCloud();
 
-        profileLocked = true;
-        loadUserProfile();
-        ensureCurrentDashboardMonthAutoSaved(false);
-        loadHistory();
-
-        statusEl.style.display = 'block';
-        statusEl.style.color = '#15803D';
-        statusEl.innerText = translations[currentLang].waSavedMsg;
-        checkAndRunScheduledWhatsAppReport();
-    }
-
-    function toggleIncomeEdit() {
-        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        let box = document.getElementById('income-edit-box');
-        box.classList.toggle('hidden');
-        if (!box.classList.contains('hidden')) {
-            const m = monthsDB[currentMonthId];
-            document.getElementById('income-input-field').value = (m && m.customIncome > 0) ? m.customIncome : '';
-        }
-    }
-
-    function saveIncomeDirect() {
-        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        let val = parseFloat(document.getElementById('income-input-field').value);
-        if (isNaN(val) || val <= 0) return;
-        monthsDB[currentMonthId].customIncome = val;
-        document.getElementById('income-edit-box').classList.add('hidden');
-        calc();
-        syncMonthsDB();
-    }
-
-    function toggleGoalEdit() {
-        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        let box = document.getElementById('goal-edit-box');
-        box.classList.toggle('hidden');
-        if (!box.classList.contains('hidden')) {
-            document.getElementById('goal-input-field').value = getMonthGoalValue(monthsDB[currentMonthId]);
-        }
-    }
-
-    function saveGoalDirect() {
-        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        let val = parseFloat(document.getElementById('goal-input-field').value);
-        if (isNaN(val) || val < 0) return;
-        monthsDB[currentMonthId].customGoal = val;
-        document.getElementById('goal-edit-box').classList.add('hidden');
-        calc();
-        syncMonthsDB();
-    }
-
-    function applyCardsLockUI() {
-        const isLockedMonth = currentMonthId && monthsDB[currentMonthId] && isMonthLocked(currentMonthId, monthsDB[currentMonthId]);
-        const effectiveLocked = cardsLocked || isLockedMonth;
-
-        let addBtn = document.getElementById('toggle-add-card-btn');
-        let formRow = document.getElementById('add-card-form-row');
-        let editPageFormRow = document.getElementById('edit-page-card-form-row');
-        let lockedNote = document.getElementById('cards-locked-note');
-        if (addBtn) {
-            addBtn.disabled = effectiveLocked;
-            addBtn.style.opacity = effectiveLocked ? '0.5' : '1';
-            addBtn.style.cursor = effectiveLocked ? 'not-allowed' : 'pointer';
-        }
-        if (formRow) formRow.classList.toggle('hidden', effectiveLocked);
-        if (editPageFormRow) editPageFormRow.classList.toggle('hidden', effectiveLocked);
-        if (lockedNote) lockedNote.classList.toggle('hidden', !effectiveLocked);
-        renderCardsManageList(effectiveLocked);
-        renderTableReadonly(effectiveLocked);
-    }
-
-    function unlockCardsAndEditData() {
-        if (!currentMonthId || !monthsDB[currentMonthId] || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        cardsLocked = false;
-        applyCardsLockUI();
-        renderTableEdit();
-        navigate('edit-month');
+        profileLocked = true; loadUserProfile(); ensureCurrentDashboardMonthAutoSaved(false); loadHistory();
+        let statusEl = document.getElementById('email-save-status');
+        statusEl.style.display = 'block'; statusEl.style.color = '#1E40AF'; statusEl.innerText = translations[currentLang].emailSavedMsg;
+        checkAndRunScheduledEmailReport();
     }
 
     function getRandomCardColor(usedColors = []) {
         let available = CARD_COLOR_PALETTE.filter(c => !usedColors.includes(c));
-        if (available.length > 0) return available[Math.floor(Math.random() * available.length)];
-        return `hsl(${Math.floor(Math.random() * 360)}, 75%, 48%)`;
+        return available.length > 0 ? available[Math.floor(Math.random() * available.length)] : `hsl(${Math.floor(Math.random() * 360)}, 75%, 48%)`;
     }
 
     function getMonthCards(monthId = currentMonthId) {
@@ -2512,132 +1803,76 @@
         if (!m) return [];
         if (!m.cards) m.cards = [];
         let used = m.cards.map(c => c.color).filter(Boolean);
-        m.cards.forEach(c => {
-            if (!c.color) { let col = getRandomCardColor(used); c.color = col; used.push(col); }
-        });
+        m.cards.forEach(c => { if (!c.color) { let col = getRandomCardColor(used); c.color = col; used.push(col); } });
         return m.cards;
     }
 
-    function toggleAddCardBox() {
-        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        document.getElementById('add-card-box').classList.toggle('hidden');
-        renderCardsManageList(false);
-    }
-
-    function createCardRecord(name, limit) {
-        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        let cards = getMonthCards(currentMonthId);
-        let usedColors = cards.map(c => c.color);
-        cards.push({ id: 'card_' + Date.now(), name, limit, color: getRandomCardColor(usedColors) });
-        syncMonthsDB();
-        renderCardsManageList(false);
-        renderTableReadonly(false);
-        renderTableEdit();
-        calc();
-    }
-
-    function addNewCard() {
-        let nameInput = document.getElementById('new-card-name');
-        let limitInput = document.getElementById('new-card-limit');
-        let name = nameInput.value.trim();
-        let limit = parseFloat(limitInput.value);
-        if (!name || isNaN(limit) || limit < 0) return;
-        createCardRecord(name, limit);
-        nameInput.value = ''; limitInput.value = '';
-    }
-
     function addNewCardFromEditPage() {
+        if (isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let nameInput = document.getElementById('edit-new-card-name');
         let limitInput = document.getElementById('edit-new-card-limit');
-        let name = nameInput.value.trim();
-        let limit = parseFloat(limitInput.value);
+        let name = nameInput.value.trim(), limit = parseFloat(limitInput.value);
         if (!name || isNaN(limit) || limit < 0) return;
-        createCardRecord(name, limit);
+        let cards = getMonthCards(currentMonthId);
+        cards.push({ id: 'card_' + Date.now(), name, limit, color: getRandomCardColor(cards.map(c => c.color)) });
         nameInput.value = ''; limitInput.value = '';
+        syncMonthsDB(); renderEditCardsList(); renderTableEdit(); calc();
     }
 
     function editCardInline(cardId, nameInputId, limitInputId, colorInputId) {
-        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
+        if (isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let m = monthsDB[currentMonthId];
         let nameVal = document.getElementById(nameInputId).value.trim();
         let limitVal = parseFloat(document.getElementById(limitInputId).value);
         let colorVal = document.getElementById(colorInputId).value;
         if (!nameVal || isNaN(limitVal) || limitVal < 0) return;
         let cardObj = (m.cards || []).find(c => c.id === cardId);
-        if (cardObj) {
-            cardObj.name = nameVal; cardObj.limit = limitVal; cardObj.color = colorVal;
-            syncMonthsDB(); renderCardsManageList(false); renderTableReadonly(false); renderTableEdit(); calc();
-        }
+        if (cardObj) { cardObj.name = nameVal; cardObj.limit = limitVal; cardObj.color = colorVal; syncMonthsDB(); renderEditCardsList(); renderTableEdit(); calc(); }
     }
 
     function deleteCard(cardId) {
-        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
+        if (isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
         let m = monthsDB[currentMonthId];
         m.cards = (m.cards || []).filter(c => c.id !== cardId);
         m.expenses.forEach(ex => { if (ex.cardId === cardId) ex.cardId = ''; });
-        syncMonthsDB(); renderCardsManageList(false); renderTableReadonly(false); renderTableEdit(); calc();
+        syncMonthsDB(); renderEditCardsList(); renderTableEdit(); calc();
     }
 
-    function buildCardManageItemsHTML(prefix, isLocked = cardsLocked) {
-        let cards = getMonthCards(currentMonthId);
-        let disabledAttr = isLocked ? 'disabled' : '';
-        return cards.map((c, idx) => {
-            let colorId = `${prefix}_card_edit_color_${idx}`;
-            let nameId = `${prefix}_card_edit_name_${idx}`;
-            let limitId = `${prefix}_card_edit_limit_${idx}`;
-            let actionButtons = isLocked ? '' : `
-                <button onclick="editCardInline('${c.id}', '${nameId}', '${limitId}', '${colorId}')" class="btn btn-primary" style="width:auto; padding:6px 12px; margin:0; font-size:12px;">${translations[currentLang].updateCardBtn}</button>
-                <button onclick="deleteCard('${c.id}')" class="action-btn" title="Delete">🗑️</button>
-            `;
-            return `
-                <div class="card-manage-row" style="border-inline-start: 4px solid ${c.color};">
-                    <input type="color" id="${colorId}" value="${c.color}" ${disabledAttr}>
-                    <input type="text" id="${nameId}" value="${c.name}" ${disabledAttr}>
-                    <input type="number" id="${limitId}" inputmode="decimal" step="any" value="${c.limit}" min="0" ${disabledAttr}>
-                    ${actionButtons}
-                </div>
-            `;
+    function renderEditCardsList() {
+        const container = document.getElementById('edit-cards-manage-list');
+        if (!container) return;
+        const locked = isMonthLocked(currentMonthId, monthsDB[currentMonthId]);
+        const disabledAttr = locked ? 'disabled' : '';
+        container.innerHTML = getMonthCards(currentMonthId).map((c, idx) => {
+            const colorId = `edit_card_color_${idx}`, nameId = `edit_card_name_${idx}`, limitId = `edit_card_limit_${idx}`;
+            const actions = locked ? '' : `<button onclick="editCardInline('${c.id}', '${nameId}', '${limitId}', '${colorId}')" class="btn btn-primary" style="width:auto; padding:6px 12px; margin:0; font-size:12px;">${translations[currentLang].updateCardBtn}</button><button onclick="deleteCard('${c.id}')" class="action-btn">🗑️</button>`;
+            return `<div class="card-manage-row" style="border-inline-start: 4px solid ${c.color};"><input type="color" id="${colorId}" value="${c.color}" ${disabledAttr}><input type="text" id="${nameId}" value="${c.name}" ${disabledAttr}><input type="number" id="${limitId}" inputmode="decimal" step="any" value="${c.limit}" min="0" ${disabledAttr}>${actions}</div>`;
         }).join('');
     }
 
-    function renderCardsManageList(isLocked = cardsLocked) {
-        let container = document.getElementById('cards-manage-list');
-        if (container) container.innerHTML = buildCardManageItemsHTML('dash', isLocked);
-        let editContainer = document.getElementById('edit-cards-manage-list');
-        if (editContainer) editContainer.innerHTML = buildCardManageItemsHTML('edit', isLocked);
+    function updateNavHighlights(pageId) {
+        document.querySelectorAll('.nav-dropdown-item').forEach(el => el.classList.remove('active'));
+        document.getElementById('nav-' + pageId)?.classList.add('active');
+        const financePages = ['dashboard', 'edit-month', 'history'];
+        const infoPages = ['about', 'contact', 'guide'];
+        document.getElementById('dropdown-finance')?.classList.toggle('active-parent', financePages.includes(pageId));
+        document.getElementById('dropdown-info')?.classList.toggle('active-parent', infoPages.includes(pageId));
     }
 
-    function updateExpenseCardInDashboard(expIndex, cardId) {
-        if (cardsLocked || isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        let m = monthsDB[currentMonthId];
-        if (m && m.expenses[expIndex]) { m.expenses[expIndex].cardId = cardId; syncMonthsDB(); calc(); }
-    }
-
-    function cancelEditMonth() {
-        cardsLocked = true;
-        if (currentMonthId && monthsDB[currentMonthId] && !monthsDB[currentMonthId].isDeleted) openMonth(currentMonthId);
-        else navigate('dashboard');
-    }
+    function cancelEditMonth() { navigate('dashboard'); }
 
     function navigate(pageId) {
-        if (pageId === 'edit-month' && currentMonthId && isMonthLocked(currentMonthId, monthsDB[currentMonthId])) {
-            pageId = 'dashboard';
-        }
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
-        document.getElementById('page-' + pageId).classList.add('active');
-        const navEl = document.getElementById('nav-' + pageId);
-        if (navEl) navEl.classList.add('active');
+        document.getElementById('page-' + pageId)?.classList.add('active');
+        updateNavHighlights(pageId);
 
         if (pageId === 'dashboard') {
-            cardsLocked = true;
             ensureCurrentDashboardMonthAutoSaved(true);
-            applyCardsLockUI();
+            renderTableReadonly();
             calc();
-        } else if (pageId === 'edit-month' && currentMonthId) {
-            cardsLocked = false;
-            applyCardsLockUI();
-            renderTableEdit();
+        } else if (pageId === 'edit-month') {
+            ensureCurrentDashboardMonthAutoSaved(true);
+            populateEditMonthPage();
         } else if (pageId === 'history') {
             hideHistoryStatusBanner();
             closeAddNextMonthBox();
@@ -2646,112 +1881,85 @@
         } else if (pageId === 'profile') {
             profileLocked = true;
             loadUserProfile();
+        } else if (pageId === 'guide') {
+            renderGuideContent();
         }
+    }
+
+    function populateEditMonthPage() {
+        let m = monthsDB[currentMonthId];
+        if (!m) return;
+        const locked = isMonthLocked(currentMonthId, m);
+        document.getElementById('edit-month-title').innerText = `${translations[currentLang].editMonthTitle} — ${getDisplayMonthName(currentMonthId, m)}`;
+        document.getElementById('edit-locked-banner')?.classList.toggle('hidden', !locked);
+        document.getElementById('save-month-btn').disabled = locked;
+        document.getElementById('edit-add-row-btn').disabled = locked;
+        document.getElementById('edit-add-card-btn').disabled = locked;
+        const incInp = document.getElementById('edit-month-income');
+        const goalInp = document.getElementById('edit-month-goal');
+        incInp.value = (m.customIncome && m.customIncome > 0) ? m.customIncome : '';
+        goalInp.value = getMonthGoalValue(m);
+        incInp.disabled = locked;
+        goalInp.disabled = locked;
+        renderEditCardsList();
+        renderTableEdit();
     }
 
     function loadHistory() {
         let container = document.getElementById('history-container');
         if (!container) return;
         container.innerHTML = '';
-
-        const userMonths = Object.entries(monthsDB)
-            .filter(([_, m]) => m && m.userId === currentUser && !m.isDeleted)
-            .sort((a, b) => {
-                const ka = resolveMonthKeyForRecord(a[0], a[1]) || '';
-                const kb = resolveMonthKeyForRecord(b[0], b[1]) || '';
-                if (ka !== kb) return kb.localeCompare(ka);
-                return Number(b[0]) - Number(a[0]);
-            });
-
+        const userMonths = Object.entries(monthsDB).filter(([_, m]) => m && m.userId === currentUser && !m.isDeleted).sort((a, b) => (resolveMonthKeyForRecord(b[0], b[1]) || '').localeCompare(resolveMonthKeyForRecord(a[0], a[1]) || ''));
         if (userMonths.length === 0) {
             container.innerHTML = `<div class="history-month-card"><span style="color:var(--text-muted); font-size:14px;">${translations[currentLang].noMonthsInHistory}</span></div>`;
             calcCumulative();
             return;
         }
-
         const activeCycle = getActiveBudgetCycleInfo(new Date());
-
         userMonths.forEach(([id, m]) => {
             const summary = getMonthSummaryData(id);
             const displayName = getDisplayMonthName(id, m);
             const locked = isMonthLocked(id, m);
             const upcoming = isMonthUpcoming(id, m);
-            const mKey = resolveMonthKeyForRecord(id, m);
-            const isActive = (mKey === activeCycle.monthKey);
-
-            let badgeHTML = '';
-            let cardClass = 'history-month-card';
-            if (locked) {
-                badgeHTML = `<span class="locked-month-badge">${translations[currentLang].lockedMonthBadge}</span>`;
-                cardClass += ' locked-month-card';
-            } else if (upcoming) {
-                badgeHTML = `<span class="coming-soon-badge">${translations[currentLang].comingSoonBadge}</span>`;
-                cardClass += ' coming-soon-card';
-            } else if (isActive) {
-                badgeHTML = `<span class="active-month-badge">${translations[currentLang].activeMonthBadge}</span>`;
-            }
-
-            const openLabel = locked ? translations[currentLang].viewOnlyBtn : translations[currentLang].openBtn;
-            const openActionHTML = `<button onclick="openMonth('${id}')" class="btn ${locked ? 'btn-secondary' : 'btn-primary'}" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">${openLabel}</button>`;
-
+            const isActive = (resolveMonthKeyForRecord(id, m) === activeCycle.monthKey);
+            let badgeHTML = locked ? `<span class="locked-month-badge">${translations[currentLang].lockedMonthBadge}</span>` : upcoming ? `<span class="coming-soon-badge">${translations[currentLang].comingSoonBadge}</span>` : isActive ? `<span class="active-month-badge">${translations[currentLang].activeMonthBadge}</span>` : '';
+            let cardClass = 'history-month-card' + (locked ? ' locked-month-card' : upcoming ? ' coming-soon-card' : '');
             const subDetailsHTML = `${translations[currentLang].plannedBudget}: <strong>${summary.tp.toLocaleString()} SAR</strong> | ${translations[currentLang].kpiExpenses}: <strong>${summary.ta.toLocaleString()} SAR</strong> | ${translations[currentLang].kpiNet}: <strong class="${summary.net < 0 ? 'text-red' : 'text-green'}">${summary.net.toLocaleString()} SAR</strong>`;
-
             container.innerHTML += `
                 <div class="${cardClass}">
                     <div>
-                        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
-                            <strong style="font-size:15px;">${displayName}</strong>
-                            ${badgeHTML}
-                        </div>
+                        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;"><strong style="font-size:15px;">${displayName}</strong>${badgeHTML}</div>
                         <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${subDetailsHTML}</div>
                     </div>
                     <div class="history-actions">
-                        ${openActionHTML}
+                        <button onclick="openMonth('${id}')" class="btn ${locked ? 'btn-secondary' : 'btn-primary'}" style="width:auto; padding:8px 16px; margin:0; font-size:13px;">${locked ? translations[currentLang].viewOnlyBtn : translations[currentLang].openBtn}</button>
                         <button id="pdf-btn-${id}" onclick="downloadMonthPdfDirectly('${id}')" class="btn btn-pdf">${translations[currentLang].pdfBtn}</button>
-                        <button id="wa-btn-${id}" onclick="sendMonthPdfToWhatsApp('${id}')" class="btn btn-whatsapp">📲 ${translations[currentLang].waSendBtn}</button>
+                        <button id="email-btn-${id}" onclick="sendMonthPdfToEmail('${id}')" class="btn btn-email">✉️ ${translations[currentLang].emailSendBtn}</button>
                         <button onclick="deleteMonthFromHistory('${id}')" class="btn btn-delete-month">${translations[currentLang].deleteBtn}</button>
                     </div>
-                </div>
-            `;
+                </div>`;
         });
-
-        // زر إضافة الأشهر المستقبلية يبقى مفعلاً دائماً لإضافة أشهر أكثر
-        const addNextBtn = document.getElementById('add-next-month-btn');
-        if (addNextBtn) {
-            addNextBtn.disabled = false;
-            addNextBtn.style.opacity = '1';
-            addNextBtn.style.cursor = 'pointer';
-        }
-
         calcCumulative();
     }
 
     function deleteMonthFromHistory(id) {
         let m = monthsDB[id];
-        if (!m || m.userId !== currentUser) return;
-        if (!confirm(translations[currentLang].confirmDeleteMonth)) return;
+        if (!m || m.userId !== currentUser || !confirm(translations[currentLang].confirmDeleteMonth)) return;
         m.isDeleted = true;
         if (currentMonthId === id) currentMonthId = null;
-        syncMonthsDB();
-        ensureCurrentDashboardMonthAutoSaved(false);
-        loadHistory();
+        syncMonthsDB(); ensureCurrentDashboardMonthAutoSaved(false); loadHistory();
     }
 
     function computeInsightsData(expensesList, cardsList, totalActual) {
         let activeItems = (expensesList || []).filter(ex => ex.cat || (parseFloat(ex.p)||0) > 0 || (parseFloat(ex.a)||0) > 0);
-        let highestItem = { name: '-', val: 0 };
-        let onTrackCount = 0, overBudgetCount = 0, unassignedSpend = 0;
-
+        let highestItem = { name: '-', val: 0 }, onTrackCount = 0, overBudgetCount = 0, unassignedSpend = 0;
         activeItems.forEach((ex, idx) => {
-            let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0;
-            let name = ex.cat || `Item ${idx + 1}`;
+            let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0, name = ex.cat || `Item ${idx + 1}`;
             if (a > highestItem.val) highestItem = { name, val: a };
             if (p > 0 && a > p) overBudgetCount++; else onTrackCount++;
             if (!(cardsList || []).some(c => c.id === ex.cardId)) unassignedSpend += a;
         });
-
-        let avgSpend = activeItems.length > 0 ? Math.round(totalActual / activeItems.length) : 0;
-        return { highestItem, avgSpend, onTrackCount, overBudgetCount, unassignedSpend };
+        return { highestItem, avgSpend: activeItems.length > 0 ? Math.round(totalActual / activeItems.length) : 0, onTrackCount, overBudgetCount, unassignedSpend };
     }
 
     function getMonthSummaryData(monthId) {
@@ -2759,71 +1967,36 @@
         let tp = 0, ta = 0, cats = [], pData = [], aData = [];
         (m.expenses || []).forEach((ex, idx) => {
             let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0;
-            tp += p; ta += a;
-            cats.push(ex.cat || `Item ${idx + 1}`);
-            pData.push(p); aData.push(a);
+            tp += p; ta += a; cats.push(ex.cat || `Item ${idx + 1}`); pData.push(p); aData.push(a);
         });
         if (cats.length === 0) { cats = ['General']; pData = [0]; aData = [0]; }
-        let totalInc = getMonthIncomeValue(m, tp);
-        let net = totalInc - ta;
-        let remPlanned = totalInc - tp;
+        let totalInc = getMonthIncomeValue(m, tp), net = totalInc - ta, remPlanned = totalInc - tp;
         let savingsRate = totalInc > 0 ? Math.max(0, Math.round((net / totalInc) * 100)) : 0;
-        let cards = getMonthCards(monthId);
-        let targetSavings = getMonthGoalValue(m);
-
+        let cards = getMonthCards(monthId), targetSavings = getMonthGoalValue(m);
         let cardSpendLabels = [], cardSpendValues = [], cardSpendColors = [];
         cards.forEach(c => {
-            let spent = 0;
-            (m.expenses || []).forEach(ex => { if (ex.cardId === c.id) spent += (parseFloat(ex.a) || 0); });
+            let spent = 0; (m.expenses || []).forEach(ex => { if (ex.cardId === c.id) spent += (parseFloat(ex.a) || 0); });
             cardSpendLabels.push(c.name); cardSpendValues.push(spent); cardSpendColors.push(c.color);
         });
-
-        let cumulativeVal = 0;
-        for (let id in monthsDB) {
-            let itemM = monthsDB[id];
-            if (itemM.userId === currentUser && !itemM.isDeleted && !isMonthUpcoming(id, itemM)) {
-                (itemM.expenses || []).forEach(ex => { cumulativeVal += ((parseFloat(ex.p) || 0) - (parseFloat(ex.a) || 0)); });
-            }
-        }
-
         let minForGoal = Math.min(net, remPlanned);
-        let goalPct = targetSavings === 0
-            ? (minForGoal >= 0 ? 100 : 0)
-            : (minForGoal >= targetSavings ? 100 : Math.min(100, Math.max(0, Math.round((minForGoal / targetSavings) * 100))));
-
-        let insights = computeInsightsData(m.expenses || [], cards, ta);
-        return { m, tp, ta, totalInc, net, remPlanned, savingsRate, cumulativeVal, cats, pData, aData, cards, cardSpendLabels, cardSpendValues, cardSpendColors, targetSavings, minForGoal, goalPct, insights };
+        let goalPct = targetSavings === 0 ? (minForGoal >= 0 ? 100 : 0) : (minForGoal >= targetSavings ? 100 : Math.min(100, Math.max(0, Math.round((minForGoal / targetSavings) * 100))));
+        return { m, tp, ta, totalInc, net, remPlanned, savingsRate, cats, pData, aData, cards, cardSpendLabels, cardSpendValues, cardSpendColors, targetSavings, minForGoal, goalPct, insights: computeInsightsData(m.expenses || [], cards, ta) };
     }
 
     function getMonthlyComparisonSeries(activeMonthId, fallbackRemPlanned) {
-        let userMonths = Object.entries(monthsDB)
-            .filter(([id, m]) => m && m.userId === currentUser && !m.isDeleted && (!isMonthUpcoming(id, m) || id === activeMonthId))
-            .sort((a, b) => (resolveMonthKeyForRecord(a[0], a[1]) || '').localeCompare(resolveMonthKeyForRecord(b[0], b[1]) || ''));
-
+        let userMonths = Object.entries(monthsDB).filter(([id, m]) => m && m.userId === currentUser && !m.isDeleted && (!isMonthUpcoming(id, m) || id === activeMonthId)).sort((a, b) => (resolveMonthKeyForRecord(a[0], a[1]) || '').localeCompare(resolveMonthKeyForRecord(b[0], b[1]) || ''));
         if (userMonths.length >= 2) {
             return {
                 labels: userMonths.map(([id, m]) => getDisplayMonthName(id, m)),
-                values: userMonths.map(([id, m]) => {
-                    let mTp = 0;
-                    (m.expenses || []).forEach(ex => { mTp += (parseFloat(ex.p) || 0); });
-                    return Math.round(getMonthIncomeValue(m, mTp) - mTp);
-                }),
+                values: userMonths.map(([_, m]) => { let mTp = 0; (m.expenses || []).forEach(ex => { mTp += (parseFloat(ex.p) || 0); }); return Math.round(getMonthIncomeValue(m, mTp) - mTp); }),
                 isRealHistory: true
             };
         }
-
         let currentLabel = monthsDB[activeMonthId] ? getDisplayMonthName(activeMonthId, monthsDB[activeMonthId]) : (currentLang === 'ar' ? 'الشهر الحالي' : 'Current');
-        return {
-            labels: currentLang === 'ar' ? ['أغسطس', 'سبتمبر', 'أكتوبر', currentLabel] : ['Aug', 'Sep', 'Oct', currentLabel],
-            values: [1200, 800, 1500, Math.round(fallbackRemPlanned)],
-            isRealHistory: false
-        };
+        return { labels: currentLang === 'ar' ? ['أغسطس', 'سبتمبر', 'أكتوبر', currentLabel] : ['Aug', 'Sep', 'Oct', currentLabel], values: [1200, 800, 1500, Math.round(fallbackRemPlanned)], isRealHistory: false };
     }
 
-    function destroyPdfCharts() {
-        pdfChartsInstances.forEach(ch => { if (ch && typeof ch.destroy === 'function') ch.destroy(); });
-        pdfChartsInstances = [];
-    }
+    function destroyPdfCharts() { pdfChartsInstances.forEach(ch => ch?.destroy?.()); pdfChartsInstances = []; }
 
     function renderPdfSheetContent(monthId) {
         let data = getMonthSummaryData(monthId);
@@ -2837,10 +2010,7 @@
         sheet.innerHTML = `
             <div class="pdf-top-header">
                 <div class="pdf-logo-3-left"></div>
-                <div class="pdf-center-title">
-                    <h2>Oikonomia — ${monthTitle}</h2>
-                    <p>${translations[currentLang].aboutSub}</p>
-                </div>
+                <div class="pdf-center-title"><h2>Oikonomia — ${monthTitle}</h2><p>${translations[currentLang].aboutSub}</p></div>
                 <div class="pdf-user-name-only">${fullName}</div>
             </div>
             <div class="pdf-hero-grid">
@@ -2869,28 +2039,26 @@
                 <div class="pdf-panel"><h5>${translations[currentLang].chartByCard}</h5><div class="pdf-canvas-box"><canvas id="pdfCardSpendCanvas"></canvas></div></div>
                 <div class="pdf-panel"><h5>${translations[currentLang].chartBar}</h5><div class="pdf-canvas-box"><canvas id="pdfBarCanvas"></canvas></div></div>
             </div>
-            <div class="pdf-footer-bar"><span>&copy; 2026 Oikonomia. All Rights Reserved.</span></div>
-        `;
+            <div class="pdf-footer-bar"><span>&copy; 2026 Oikonomia. All Rights Reserved.</span></div>`;
 
         let comp = getMonthlyComparisonSeries(monthId, data.remPlanned);
         let donutLabels = (data.tp === 0 && data.ta === 0) ? ['No Data'] : data.cats;
         let donutValues = (data.tp === 0 && data.ta === 0) ? [1] : data.aData;
+        let effData = data.pData.map((p, idx) => p > 0 ? Math.min(100, Math.max(0, Math.round((data.aData[idx] / p) * 100))) : 0);
 
         pdfChartsInstances.push(new Chart(document.getElementById('pdfDonutCanvas').getContext('2d'), { type: 'doughnut', data: { labels: donutLabels, datasets: [{ data: donutValues, backgroundColor: getDistinctPalette(donutValues.length, 0) }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
-        let effData = data.pData.map((p, idx) => p > 0 ? Math.min(100, Math.max(0, Math.round((data.aData[idx] / p) * 100))) : 0);
         pdfChartsInstances.push(new Chart(document.getElementById('pdfEfficiencyCanvas').getContext('2d'), { type: 'radar', data: { labels: data.cats, datasets: [{ label: translations[currentLang].chartConsumptionRate, data: effData, backgroundColor: 'rgba(20, 184, 166, 0.24)', borderColor: '#0D9488' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { r: { beginAtZero: true, max: 100 } } } }));
         pdfChartsInstances.push(new Chart(document.getElementById('pdfDailyCanvas').getContext('2d'), { type: 'line', data: { labels: ['W1', 'W2', 'W3', 'W4'], datasets: [{ label: translations[currentLang].kpiExpenses, data: [data.ta * 0.2, data.ta * 0.4, data.ta * 0.7, data.ta], borderColor: '#059669', fill: true }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
         pdfChartsInstances.push(new Chart(document.getElementById('pdfHistoryCanvas').getContext('2d'), { type: 'line', data: { labels: comp.labels, datasets: [{ label: translations[currentLang].remainingFromPlanned, data: comp.values, borderColor: '#C026D3', fill: true }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
         pdfChartsInstances.push(new Chart(document.getElementById('pdfCardSpendCanvas').getContext('2d'), { type: 'bar', data: { labels: data.cardSpendLabels.length ? data.cardSpendLabels : ['-'], datasets: [{ data: data.cardSpendValues.length ? data.cardSpendValues : [0], backgroundColor: data.cardSpendColors.length ? data.cardSpendColors : ['#6366F1'] }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } }));
         pdfChartsInstances.push(new Chart(document.getElementById('pdfBarCanvas').getContext('2d'), { type: 'bar', data: { labels: data.cats, datasets: [{ label: translations[currentLang].thPlanned, data: data.pData, backgroundColor: '#0284C7' }, { label: translations[currentLang].thActual, data: data.aData, backgroundColor: '#EA580C' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
-
         return { sheet, monthTitle };
     }
 
     async function buildMonthPdfArtifact(monthId) {
         let rendered = renderPdfSheetContent(monthId);
-        if (!rendered || !rendered.sheet) return null;
-        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        if (!rendered?.sheet) return null;
+        if (document.fonts?.ready) await document.fonts.ready;
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const canvas = await html2canvas(rendered.sheet, { scale: 2.5, width: 1122, height: 793, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
         const { jsPDF } = window.jspdf;
@@ -2911,149 +2079,101 @@
         }
     }
 
-    async function sendMonthPdfToWhatsApp(monthId) {
+    async function sendMonthPdfToEmail(monthId) {
         let uData = users[currentUser] || {};
-        let phone = normalizeWhatsAppPhone(uData.phone || '');
-        if (phone.length < 10) { showHistoryStatusBanner(translations[currentLang].waPhoneRequired, 'error'); return; }
-        if (!uData.waPhoneVerified || uData.verifiedPhone !== phone) { showHistoryStatusBanner(translations[currentLang].waReportNeedVerify, 'error'); return; }
-        let btn = document.getElementById(`wa-btn-${monthId}`);
-        if (btn) { btn.disabled = true; btn.innerText = translations[currentLang].waSending; }
+        let email = (uData.email || currentUser || '').trim();
+        if (!email || !email.includes('@')) { showHistoryStatusBanner(translations[currentLang].emailRequiredMsg, 'error'); return; }
+        let btn = document.getElementById(`email-btn-${monthId}`);
+        if (btn) { btn.disabled = true; btn.innerText = translations[currentLang].emailSending; }
         try {
-            await dispatchMonthPdfToWhatsApp(monthId, phone);
-            showHistoryStatusBanner(translations[currentLang].waReportSentSuccess, 'success');
+            await dispatchMonthPdfToEmail(monthId, email);
+            showHistoryStatusBanner(translations[currentLang].emailReportSentSuccess, 'success');
         } catch (err) {
-            showHistoryStatusBanner(translations[currentLang].waReportSentFailed, 'error');
+            showHistoryStatusBanner(translations[currentLang].emailReportSentFailed, 'error');
         } finally {
             destroyPdfCharts();
-            if (btn) { btn.disabled = false; btn.innerText = `📲 ${translations[currentLang].waSendBtn}`; }
+            if (btn) { btn.disabled = false; btn.innerText = `✉️ ${translations[currentLang].emailSendBtn}`; }
         }
     }
 
-    async function sendWhatsAppVerificationCode() {
-        if (profileLocked) return;
-        const statusEl = document.getElementById('wa-save-status');
-        const sendBtn = document.getElementById('send-wa-otp-btn');
-        const phone = normalizeWhatsAppPhone(document.getElementById('edit-prof-phone')?.value.trim() || '');
-        if (phone.length < 10) { statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waPhoneRequired; return; }
-        if (sendBtn) sendBtn.disabled = true;
-        try {
-            const response = await fetch(WHATSAPP_OTP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, uid: firebaseUid || currentUser || 'anonymous' }) });
-            const data = await response.json();
-            if (!response.ok || !data.ok) throw new Error(data.error || 'OTP failed');
-            pendingWaPhone = phone;
-            document.getElementById('wa-otp-input-box')?.classList.remove('hidden');
-            statusEl.style.display = 'block'; statusEl.style.color = '#15803D'; statusEl.innerText = translations[currentLang].waOtpSentMsg;
-        } catch (err) {
-            statusEl.style.display = 'block'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = translations[currentLang].waOtpSendFailedMsg;
-        } finally {
-            if (sendBtn) sendBtn.disabled = false;
-        }
-    }
-
-    async function dispatchMonthPdfToWhatsApp(monthId, phone) {
+    async function dispatchMonthPdfToEmail(monthId, email) {
         const artifact = await buildMonthPdfArtifact(monthId);
         const pdfBase64 = artifact.pdf.output('datauristring').split(',')[1];
-        const response = await fetch(WHATSAPP_API_ENDPOINT, {
+        const response = await fetch(EMAIL_REPORT_API_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ phone: normalizeWhatsAppPhone(phone), uid: firebaseUid || currentUser || 'anonymous', fileName: artifact.safeFileName, caption: `Oikonomia - ${artifact.monthTitle}`, pdfBase64 })
+            body: JSON.stringify({ email, uid: firebaseUid || currentUser || 'anonymous', fileName: artifact.safeFileName, subject: `Oikonomia Monthly Report - ${artifact.monthTitle}`, pdfBase64 })
         });
         const resData = await response.json();
-        if (!response.ok || !resData.ok) throw new Error(resData.error || 'WA send failed');
+        if (!response.ok || !resData.ok) throw new Error(resData.error || 'Email send failed');
     }
 
-    async function checkAndRunScheduledWhatsAppReport() {
-        if (isSendingAutoWaReport || !currentUser || !users[currentUser]) return;
+    async function checkAndRunScheduledEmailReport() {
+        if (isSendingAutoEmailReport || !currentUser || !users[currentUser]) return;
         const uData = users[currentUser];
-        const phone = normalizeWhatsAppPhone(uData.phone || '');
-        if (!uData.waAutoReport || phone.length < 10 || !uData.waPhoneVerified) return;
+        const email = (uData.email || currentUser || '').trim();
+        if (!uData.emailAutoReport || !email || !email.includes('@')) return;
         const now = new Date();
         const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-        if (uData.waLastAutoSentMonth === monthKey) return;
+        if (uData.emailLastAutoSentMonth === monthKey) return;
         const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-        const targetDay = (uData.waAutoDay && uData.waAutoDay !== 'last_day') ? Math.min(lastDay, parseInt(uData.waAutoDay, 10) || lastDay) : lastDay;
-        const [h, min] = String(uData.waAutoTime || '20:00').split(':').map(n => parseInt(n, 10) || 0);
+        const targetDay = (uData.emailAutoDay && uData.emailAutoDay !== 'last_day') ? Math.min(lastDay, parseInt(uData.emailAutoDay, 10) || lastDay) : lastDay;
+        const [h, min] = String(uData.emailAutoTime || '20:00').split(':').map(n => parseInt(n, 10) || 0);
         if (now < new Date(now.getFullYear(), now.getMonth(), targetDay, h, min)) return;
         ensureCurrentDashboardMonthAutoSaved(false);
         if (!currentMonthId) return;
-        isSendingAutoWaReport = true;
+        isSendingAutoEmailReport = true;
         try {
-            await dispatchMonthPdfToWhatsApp(currentMonthId, phone);
-            uData.waLastAutoSentMonth = monthKey;
+            await dispatchMonthPdfToEmail(currentMonthId, email);
+            uData.emailLastAutoSentMonth = monthKey;
             pushStateToCloud();
         } finally {
             destroyPdfCharts();
-            isSendingAutoWaReport = false;
+            isSendingAutoEmailReport = false;
         }
     }
 
     function openMonth(id) {
         if (!monthsDB[id] || monthsDB[id].isDeleted) return;
         currentMonthId = id;
-        cardsLocked = true;
         const displayName = getDisplayMonthName(id, monthsDB[id]);
         monthsDB[id].name = displayName;
-
         const locked = isMonthLocked(id, monthsDB[id]);
         const upcoming = isMonthUpcoming(id, monthsDB[id]);
         syncMonthsDB();
 
-        let prefix = currentLang === 'ar' ? 'نظرة عامة: ' : 'Overview: ';
-        document.getElementById('dash-month-title').innerText = prefix + displayName;
-
+        document.getElementById('dash-month-title').innerText = (currentLang === 'ar' ? 'نظرة عامة: ' : 'Overview: ') + displayName;
         const previewBanner = document.getElementById('upcoming-preview-banner');
         const lockedBanner = document.getElementById('locked-month-banner');
         if (previewBanner) {
             if (!locked && upcoming) {
-                document.getElementById('upcoming-preview-text').innerText = currentLang === 'ar'
-                    ? `⏳ أنت تستعرض وتعدّل شهر (${displayName}) بشكل مستقل.`
-                    : `⏳ Viewing & editing independent upcoming month (${displayName}).`;
+                document.getElementById('upcoming-preview-text').innerText = currentLang === 'ar' ? `⏳ أنت تستعرض شهر (${displayName}) القادم (للقراءة فقط هنا).` : `⏳ Viewing upcoming month (${displayName}) — read-only here.`;
                 previewBanner.classList.remove('hidden');
             } else previewBanner.classList.add('hidden');
         }
         if (lockedBanner) {
-            if (locked) {
-                document.getElementById('locked-month-text').innerText = translations[currentLang].lockedMonthBannerText;
-                lockedBanner.classList.remove('hidden');
-            } else lockedBanner.classList.add('hidden');
+            lockedBanner.classList.toggle('hidden', !locked);
+            if (locked) document.getElementById('locked-month-text').innerText = translations[currentLang].lockedMonthBannerText;
         }
 
-        document.getElementById('edit-income-icon')?.classList.toggle('hidden', locked);
-        document.getElementById('edit-goal-icon')?.classList.toggle('hidden', locked);
-        document.getElementById('dash-edit-data-btn')?.classList.toggle('hidden', locked);
-
-        document.getElementById('income-edit-box').classList.add('hidden');
-        document.getElementById('goal-edit-box').classList.add('hidden');
-
-        applyCardsLockUI();
-        renderTableEdit();
+        renderTableReadonly();
         calc();
         navigate('dashboard');
     }
 
-    function buildCardSelectHTML(selectedCardId, onchangeHandler, isDisabled = false) {
-        let cards = getMonthCards(currentMonthId);
-        let selectedCard = cards.find(c => c.id === selectedCardId);
-        let styleAttr = selectedCard ? `background:${selectedCard.color}; color:#FFFFFF; border-color:${selectedCard.color};` : '';
-        let disabledAttr = isDisabled ? 'disabled' : '';
-        let options = `<option value="" style="background:#FFFFFF; color:#111827;">${translations[currentLang].selectCardDefault}</option>`;
-        cards.forEach(c => {
-            let sel = (selectedCardId === c.id) ? 'selected' : '';
-            options += `<option value="${c.id}" ${sel} style="background:#FFFFFF; color:#111827;">${c.name}</option>`;
-        });
-        return `<select class="table-card-select" style="${styleAttr}" ${disabledAttr} onchange="${onchangeHandler}">${options}</select>`;
-    }
-
-    function renderTableReadonly(isLocked = cardsLocked) {
+    // جدول الداش بورد للقراءة فقط بالكامل
+    function renderTableReadonly() {
         let m = monthsDB[currentMonthId];
         if (!m) return;
+        let cards = getMonthCards(currentMonthId);
         let tbody = document.getElementById('readonly-table-body');
         tbody.innerHTML = '';
-        m.expenses.forEach((ex, i) => {
+        m.expenses.forEach(ex => {
             if (!ex.cat && ex.p === '' && ex.a === '') return;
             let rem = (parseFloat(ex.p)||0) - (parseFloat(ex.a)||0);
-            let cardSelect = buildCardSelectHTML(ex.cardId || '', `updateExpenseCardInDashboard(${i}, this.value); renderTableReadonly(${isLocked});`, isLocked);
-            tbody.innerHTML += `<tr><td>${ex.cat || '-'}</td><td>${ex.p || 0} SAR</td><td>${ex.a || 0} SAR</td><td>${cardSelect}</td><td class="${rem < 0 ? 'text-red' : 'text-green'}">${Math.abs(rem)} SAR</td></tr>`;
+            let cardObj = cards.find(c => c.id === ex.cardId);
+            let cardBadge = cardObj ? `<span class="card-colored-badge" style="background:${cardObj.color};">${cardObj.name}</span>` : `<span style="color:var(--text-muted);">-</span>`;
+            tbody.innerHTML += `<tr><td>${ex.cat || '-'}</td><td>${ex.p || 0} SAR</td><td>${ex.a || 0} SAR</td><td>${cardBadge}</td><td class="${rem < 0 ? 'text-red' : 'text-green'}">${Math.abs(rem)} SAR</td></tr>`;
         });
     }
 
@@ -3085,47 +2205,47 @@
     function renderTableEdit() {
         let m = monthsDB[currentMonthId];
         if (!m) return;
+        const locked = isMonthLocked(currentMonthId, m);
+        const disabledAttr = locked ? 'disabled' : '';
         let cards = getMonthCards(currentMonthId);
         let tbody = document.getElementById('excel-table-body');
         tbody.innerHTML = '';
-
         m.expenses.forEach((ex, i) => {
             let rem = (parseFloat(ex.p) || 0) - (parseFloat(ex.a) || 0);
             let cardOptions = `<option value="">${translations[currentLang].selectCardDefault}</option>`;
             cards.forEach(c => { cardOptions += `<option value="${c.id}" ${ex.cardId === c.id ? 'selected' : ''}>${c.name}</option>`; });
             let tr = document.createElement('tr');
-            tr.setAttribute('data-index', i);
             tr.innerHTML = `
                 <td class="drag-handle-cell" title="${translations[currentLang].dragToReorder}">⋮⋮</td>
-                <td><input type="text" id="c_${i}" value="${ex.cat || ''}"></td>
-                <td><input type="number" id="p_${i}" inputmode="decimal" step="any" value="${ex.p}" min="0" oninput="calcEditRow(${i})"></td>
-                <td><input type="number" id="a_${i}" inputmode="decimal" step="any" value="${ex.a}" min="0" oninput="calcEditRow(${i})"></td>
-                <td><select id="card_${i}" class="table-card-select">${cardOptions}</select></td>
+                <td><input type="text" id="c_${i}" value="${ex.cat || ''}" ${disabledAttr}></td>
+                <td><input type="number" id="p_${i}" inputmode="decimal" step="any" value="${ex.p}" min="0" oninput="calcEditRow(${i})" ${disabledAttr}></td>
+                <td><input type="number" id="a_${i}" inputmode="decimal" step="any" value="${ex.a}" min="0" oninput="calcEditRow(${i})" ${disabledAttr}></td>
+                <td><select id="card_${i}" class="table-card-select" ${disabledAttr}>${cardOptions}</select></td>
                 <td id="r_${i}">${rem}</td>
-                <td><button onclick="deleteRow(${i})" class="action-btn">🗑️</button></td>
-            `;
-            const handle = tr.querySelector('.drag-handle-cell');
-            handle.addEventListener('mousedown', () => { tr.draggable = true; });
-            handle.addEventListener('mouseup', () => { tr.draggable = false; });
-            tr.addEventListener('dragstart', (e) => { draggedRowIndex = i; tr.classList.add('dragging-row'); e.dataTransfer.effectAllowed = 'move'; });
-            tr.addEventListener('dragover', (e) => { e.preventDefault(); });
-            tr.addEventListener('drop', (e) => { e.preventDefault(); if (draggedRowIndex !== null && draggedRowIndex !== i) reorderExpenseRows(draggedRowIndex, i); draggedRowIndex = null; });
-            tr.addEventListener('dragend', () => { tr.draggable = false; tr.classList.remove('dragging-row'); draggedRowIndex = null; });
+                <td><button onclick="deleteRow(${i})" class="action-btn" ${disabledAttr}>🗑️</button></td>`;
+            if (!locked) {
+                const handle = tr.querySelector('.drag-handle-cell');
+                handle.addEventListener('mousedown', () => { tr.draggable = true; });
+                handle.addEventListener('mouseup', () => { tr.draggable = false; });
+                tr.addEventListener('dragstart', (e) => { draggedRowIndex = i; tr.classList.add('dragging-row'); e.dataTransfer.effectAllowed = 'move'; });
+                tr.addEventListener('dragover', (e) => { e.preventDefault(); });
+                tr.addEventListener('drop', (e) => { e.preventDefault(); if (draggedRowIndex !== null && draggedRowIndex !== i) reorderExpenseRows(draggedRowIndex, i); draggedRowIndex = null; });
+                tr.addEventListener('dragend', () => { tr.draggable = false; tr.classList.remove('dragging-row'); draggedRowIndex = null; });
+            }
             tbody.appendChild(tr);
             calcEditRow(i);
         });
         updateEditTableTotals();
     }
 
-    function deleteRow(i) { saveDOMtoDB(); monthsDB[currentMonthId].expenses.splice(i, 1); renderTableEdit(); calc(); syncMonthsDB(); }
+    function deleteRow(i) { if (isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return; saveDOMtoDB(); monthsDB[currentMonthId].expenses.splice(i, 1); renderTableEdit(); calc(); syncMonthsDB(); }
     function calcEditRow(i) {
         let rem = (parseFloat(document.getElementById(`p_${i}`).value)||0) - (parseFloat(document.getElementById(`a_${i}`).value)||0);
         let td = document.getElementById(`r_${i}`);
-        td.innerText = Math.abs(rem) + " SAR";
-        td.className = rem < 0 ? 'text-red' : 'text-green';
+        td.innerText = Math.abs(rem) + " SAR"; td.className = rem < 0 ? 'text-red' : 'text-green';
         updateEditTableTotals();
     }
-    function addNewRow() { saveDOMtoDB(); monthsDB[currentMonthId].expenses.push({ cat: "", p: '', a: '', cardId: '' }); renderTableEdit(); }
+    function addNewRow() { if (isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return; saveDOMtoDB(); monthsDB[currentMonthId].expenses.push({ cat: "", p: '', a: '', cardId: '' }); renderTableEdit(); }
 
     function saveDOMtoDB() {
         let m = monthsDB[currentMonthId], newExp = [];
@@ -3141,23 +2261,22 @@
 
     function saveMonthData() {
         if (isMonthLocked(currentMonthId, monthsDB[currentMonthId])) return;
-        const editedMonthId = currentMonthId;
+        let m = monthsDB[currentMonthId];
+        const incVal = parseFloat(document.getElementById('edit-month-income')?.value);
+        if (!isNaN(incVal) && incVal > 0) m.customIncome = incVal;
+        const goalVal = parseFloat(document.getElementById('edit-month-goal')?.value);
+        if (!isNaN(goalVal) && goalVal >= 0) m.customGoal = goalVal;
         saveDOMtoDB();
-        cardsLocked = true;
-        applyCardsLockUI();
         syncMonthsDB();
         calcCumulative();
-        if (editedMonthId && monthsDB[editedMonthId]) openMonth(editedMonthId);
-        else navigate('dashboard');
+        openMonth(currentMonthId);
     }
 
     function calcCumulative() {
         let cum = 0;
         for (let id in monthsDB) {
             let m = monthsDB[id];
-            if (m.userId === currentUser && !m.isDeleted && !isMonthUpcoming(id, m)) {
-                m.expenses.forEach(ex => cum += ((parseFloat(ex.p)||0) - (parseFloat(ex.a)||0)));
-            }
+            if (m.userId === currentUser && !m.isDeleted && !isMonthUpcoming(id, m)) m.expenses.forEach(ex => cum += ((parseFloat(ex.p)||0) - (parseFloat(ex.a)||0)));
         }
         document.getElementById('bento-cumulative').innerText = cum.toLocaleString() + " SAR";
     }
@@ -3170,8 +2289,7 @@
         container.innerHTML = validItems.map((ex, idx) => {
             let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0;
             let pct = p > 0 ? Math.round((a / p) * 100) : (a > 0 ? 100 : 0);
-            let barPct = Math.min(100, Math.max(0, pct));
-            let barColor = getBudgetConsumptionColor(pct);
+            let barPct = Math.min(100, Math.max(0, pct)), barColor = getBudgetConsumptionColor(pct);
             let textColor = pct > 100 ? 'var(--danger)' : (pct === 100 ? 'var(--success)' : 'var(--text-muted)');
             return `<div class="progress-item"><div class="progress-cat-title">${ex.cat || `Item ${idx + 1}`}</div><div class="progress-val-sub" style="color:${textColor};">${a.toLocaleString()} / ${p.toLocaleString()} SAR (${pct}%)</div><div class="progress-track"><div class="progress-fill" style="width:${barPct}%; background:${barColor};"></div></div></div>`;
         }).join('');
@@ -3185,18 +2303,14 @@
             <div class="stat-mini-box"><span style="color:var(--text-muted);">${translations[currentLang].highestCatLabel}</span><span>${insights.highestItem.name} (${insights.highestItem.val.toLocaleString()} SAR)</span></div>
             <div class="stat-mini-box"><span style="color:var(--text-muted);">${translations[currentLang].avgItemLabel}</span><span>${insights.avgSpend.toLocaleString()} SAR</span></div>
             <div class="stat-mini-box"><span style="color:var(--text-muted);">${translations[currentLang].onTrackCatsLabel} / ${translations[currentLang].overBudgetCatsLabel}</span><span><strong class="text-green">${insights.onTrackCount}</strong> / <strong class="text-red">${insights.overBudgetCount}</strong></span></div>
-            <div class="stat-mini-box" style="margin-bottom:0;"><span style="color:var(--text-muted);">${translations[currentLang].unassignedSpendLabel}</span><span>${insights.unassignedSpend.toLocaleString()} SAR</span></div>
-        `;
+            <div class="stat-mini-box" style="margin-bottom:0;"><span style="color:var(--text-muted);">${translations[currentLang].unassignedSpendLabel}</span><span>${insights.unassignedSpend.toLocaleString()} SAR</span></div>`;
     }
 
     function calc() {
         let m = monthsDB[currentMonthId];
         if (!m) return;
         let tp = 0, ta = 0, cats = [], aData = [], pData = [];
-        m.expenses.forEach((ex, i) => {
-            let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0;
-            tp += p; ta += a; cats.push(ex.cat || `Item ${i+1}`); aData.push(a); pData.push(p);
-        });
+        m.expenses.forEach((ex, i) => { let p = parseFloat(ex.p) || 0, a = parseFloat(ex.a) || 0; tp += p; ta += a; cats.push(ex.cat || `Item ${i+1}`); aData.push(a); pData.push(p); });
         document.getElementById('bento-planned').innerText = tp.toLocaleString() + " SAR";
         let totalInc = getMonthIncomeValue(m, tp);
         document.getElementById('kpi-income').innerText = totalInc.toLocaleString() + " SAR";
@@ -3204,26 +2318,18 @@
         let net = totalInc - ta;
         document.getElementById('kpi-net').innerText = net.toLocaleString() + " SAR";
         document.getElementById('kpi-savings-rate').innerText = (totalInc > 0 ? Math.max(0, Math.round((net/totalInc)*100)) : 0) + "%";
+        let remPlanned = totalInc - tp, remPlannedEl = document.getElementById('bento-remaining-planned');
+        remPlannedEl.innerText = remPlanned.toLocaleString() + " SAR"; remPlannedEl.className = remPlanned < 0 ? 'text-red' : 'text-green';
+        let utilPct = tp > 0 ? Math.round((ta / tp) * 100) : 0, utilEl = document.getElementById('bento-budget-utilization');
+        utilEl.innerText = utilPct + "%"; utilEl.className = utilPct > 100 ? 'text-red' : 'text-green';
 
-        let remPlanned = totalInc - tp;
-        let remPlannedEl = document.getElementById('bento-remaining-planned');
-        remPlannedEl.innerText = remPlanned.toLocaleString() + " SAR";
-        remPlannedEl.className = remPlanned < 0 ? 'text-red' : 'text-green';
-
-        let utilPct = tp > 0 ? Math.round((ta / tp) * 100) : 0;
-        let utilEl = document.getElementById('bento-budget-utilization');
-        utilEl.innerText = utilPct + "%";
-        utilEl.className = utilPct > 100 ? 'text-red' : 'text-green';
-
-        let cards = getMonthCards(currentMonthId);
-        let cardsGrid = document.getElementById('cards-widgets-grid');
+        let cards = getMonthCards(currentMonthId), cardsGrid = document.getElementById('cards-widgets-grid');
         let cardChartLabels = [], cardChartValues = [], cardChartColors = [];
         cardsGrid.innerHTML = '';
         cards.forEach(c => {
             let fullAmount = parseFloat(c.limit) || 0, plannedOnCard = 0, spentOnCard = 0;
             m.expenses.forEach(ex => { if (ex.cardId === c.id) { plannedOnCard += (parseFloat(ex.p) || 0); spentOnCard += (parseFloat(ex.a) || 0); } });
-            let remCard = fullAmount - spentOnCard;
-            let colorClass = remCard < 0 ? 'text-red' : 'text-green';
+            let remCard = fullAmount - spentOnCard, colorClass = remCard < 0 ? 'text-red' : 'text-green';
             cardsGrid.innerHTML += `
                 <div class="kpi-card" style="border-top: 4px solid ${c.color};">
                     <p style="display:flex; align-items:center; justify-content:space-between; gap:6px;"><span>${translations[currentLang].cardRemainingSuffix}</span><span class="card-colored-badge" style="background:${c.color}; padding:2px 8px; font-size:11px;">${c.name}</span></p>
@@ -3238,9 +2344,7 @@
             cardChartLabels.push(c.name); cardChartValues.push(spentOnCard); cardChartColors.push(c.color);
         });
 
-        let alertsUl = document.getElementById('alerts-list');
-        alertsUl.innerHTML = '';
-        let hasAlert = false;
+        let alertsUl = document.getElementById('alerts-list'); alertsUl.innerHTML = ''; let hasAlert = false;
         m.expenses.forEach(ex => {
             let p = parseFloat(ex.p)||0, a = parseFloat(ex.a)||0;
             if (a > p && p > 0) { alertsUl.innerHTML += `<li style="color:var(--danger)">Category <strong>${ex.cat}</strong> has exceeded the planned budget!</li>`; hasAlert = true; }
@@ -3248,13 +2352,11 @@
         });
         if (!hasAlert) alertsUl.innerHTML = `<li>${translations[currentLang].defaultAlert}</li>`;
 
-        let targetSavings = getMonthGoalValue(m);
-        let minRemainingForGoal = Math.min(net, remPlanned);
+        let targetSavings = getMonthGoalValue(m), minRemainingForGoal = Math.min(net, remPlanned);
         let achievedPct = targetSavings === 0 ? (minRemainingForGoal >= 0 ? 100 : 0) : (minRemainingForGoal >= targetSavings ? 100 : Math.min(100, Math.max(0, Math.round((minRemainingForGoal / targetSavings) * 100))));
         document.getElementById('goal-target-text').innerText = targetSavings.toLocaleString() + " SAR";
         let goalBar = document.getElementById('goal-progress-bar');
-        goalBar.style.width = achievedPct + "%";
-        goalBar.style.background = achievedPct >= 100 ? 'var(--success)' : 'var(--brand-blue)';
+        goalBar.style.width = achievedPct + "%"; goalBar.style.background = achievedPct >= 100 ? 'var(--success)' : 'var(--brand-blue)';
         document.getElementById('goal-status-text').innerText = `${minRemainingForGoal.toLocaleString()} SAR (${achievedPct}%)`;
 
         renderBudgetConsumption(m);
