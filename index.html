@@ -11,58 +11,58 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --brand-blue: #0B3B24;
-            --brand-blue-hover: #072617;
-            --brand-grad: linear-gradient(135deg, #0B3B24 0%, #145A38 100%);
+            --brand-blue: #008cff;
+            --brand-blue-hover: #0072d1;
+            --brand-grad: linear-gradient(135deg, #008cff 0%, #0047ff 60%, #6100ff 100%);
             --brand-pink: #EC4899;
             --brand-gray: #D1D5DB;
-            --brand-dark: #0B3B24;
+            --brand-dark: #000000;
             --success: #10B981;
             --danger: #EF4444;
             --warning: #F59E0B;
             --bg-white: #FFFFFF;
-            --bg-light: #F6F9F7;
-            --bg-soft: #EBF2EE;
-            --border-color: #D5E2DA;
-            --text-main: #0B3B24;
-            --text-muted: #4A6357;
+            --bg-light: #F8FAFC;
+            --bg-soft: #F1F5F9;
+            --border-color: #E2E8F0;
+            --text-main: #111827;
+            --text-muted: #6B7280;
             --header-bg: #FFFFFF;
-            --input-disabled: #EEF3F0;
-            --shadow-sm: 0 2px 10px rgba(11,59,36,0.06);
-            --shadow-mega: 0 20px 45px rgba(0, 0, 0, 0.18);
+            --input-disabled: #F3F4F6;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
+            --shadow-mega: 0 20px 45px rgba(0, 0, 0, 0.25);
 
-            /* القوائم المنسدلة في اللايت: بيضاء */
-            --mega-bg: #FFFFFF;
-            --mega-border: #D5E2DA;
-            --mega-text: #0B3B24;
-            --mega-muted: #4A6357;
-            --mega-hover: #F2F7F4;
-            --mega-active-bg: rgba(11, 59, 36, 0.12);
-            --mega-active-border: #0B3B24;
+            /* القوائم المنسدلة في اللايت كما كانت */
+            --mega-bg: #0B1120;
+            --mega-border: #1E293B;
+            --mega-text: #F8FAFC;
+            --mega-muted: #94A3B8;
+            --mega-hover: rgba(255, 255, 255, 0.08);
+            --mega-active-bg: rgba(0, 140, 255, 0.16);
+            --mega-active-border: #008cff;
         }
 
         body.theme-dark {
             --brand-dark: #FFFFFF;
             --bg-white: #0B3B24;
-            --bg-light: #072617;
+            --bg-light: #0B3B24;
             --bg-soft: #0F4B2E;
             --border-color: #195C3B;
             --brand-gray: #1E6B45;
             --text-main: #F8FAFC;
-            --text-muted: #B8D1C4;
+            --text-muted: #C2D8CD;
             --header-bg: #0B3B24;
-            --input-disabled: #082B1A;
-            --shadow-sm: 0 2px 14px rgba(0,0,0,0.45);
-            --shadow-mega: 0 24px 55px rgba(0, 0, 0, 0.55);
+            --input-disabled: #09301D;
+            --shadow-sm: 0 2px 14px rgba(11,59,36,0.55);
+            --shadow-mega: 0 24px 55px rgba(11,59,36,0.65);
 
-            /* القوائم المنسدلة في الدارك: سوداء */
-            --mega-bg: #000000;
-            --mega-border: #1F2924;
+            /* القوائم المنسدلة في الدارك بلون #0B3B24 بدال الأسود */
+            --mega-bg: #0B3B24;
+            --mega-border: #1F6342;
             --mega-text: #FFFFFF;
-            --mega-muted: #A1A1AA;
-            --mega-hover: rgba(255, 255, 255, 0.08);
-            --mega-active-bg: rgba(11, 59, 36, 0.65);
-            --mega-active-border: #2A7A52;
+            --mega-muted: #C2D8CD;
+            --mega-hover: rgba(255, 255, 255, 0.09);
+            --mega-active-bg: rgba(255, 255, 255, 0.14);
+            --mega-active-border: #6EE7B7;
         }
 
         body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; background-color: var(--bg-light); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; transition: background-color 0.2s, color 0.2s; }
@@ -100,7 +100,7 @@
         .google-fetched-meta { min-width: 0; flex: 1; }
         .google-fetched-meta strong { display: block; font-size: 14px; color: var(--text-main); }
         .google-fetched-meta span { display: block; font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .google-fetched-tag { font-size: 10.5px; font-weight: 700; color: var(--brand-dark); background: rgba(11, 59, 36, 0.14); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
+        .google-fetched-tag { font-size: 10.5px; font-weight: 700; color: var(--brand-blue); background: rgba(0, 140, 255, 0.12); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
 
         .oikonomia-logo-1 { display: inline-flex; align-items: center; gap: 10px; direction: ltr !important; unicode-bidi: isolate; justify-content: center; }
         .oikonomia-logo-1 svg { width: 34px; height: 34px; flex-shrink: 0; }
@@ -111,14 +111,14 @@
         body.lang-ar .input-group { text-align: right; }
         body.lang-en .input-group { text-align: left; }
         input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--brand-gray); border-radius: 8px; font-family: inherit; font-size: 15px; box-sizing: border-box; background: var(--bg-white); color: var(--text-main); transition: 0.2s; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(11, 59, 36, 0.2); }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(0, 140, 255, 0.16); }
         input:disabled, select:disabled { background-color: var(--input-disabled); color: var(--text-muted); cursor: not-allowed; opacity: 0.85; border-color: var(--border-color); }
 
         .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
         .btn-primary { background: var(--brand-blue); color: #FFFFFF; margin-top: 10px; }
         .btn-primary:hover { background: var(--brand-blue-hover); }
-        .btn-secondary { background: var(--bg-white); color: var(--brand-dark); border: 1.5px solid var(--brand-blue); }
-        .btn-secondary:hover { background: rgba(11, 59, 36, 0.1); }
+        .btn-secondary { background: var(--bg-white); color: var(--brand-blue); border: 1.5px solid var(--brand-blue); }
+        .btn-secondary:hover { background: rgba(0, 140, 255, 0.08); }
         .btn-google { background: var(--bg-white); color: var(--text-main); border: 1.5px solid var(--brand-gray); display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); padding: 15px; font-size: 16px; }
         .btn-google:hover { border-color: var(--brand-blue); transform: translateY(-1px); }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -181,13 +181,14 @@
             max-width: 1280px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 340px 1fr;
-            min-height: 250px;
+            grid-template-columns: 350px 1fr;
+            min-height: 255px;
         }
         .mega-promo-side {
             position: relative;
             overflow: hidden;
-            background-color: var(--brand-blue);
+            background-color: var(--brand-grad);
+            background-image: var(--brand-grad);
             background-size: cover;
             background-position: center;
             color: #FFFFFF;
@@ -197,8 +198,8 @@
             justify-content: flex-start;
         }
         .mega-promo-side > * { position: relative; z-index: 2; }
-        .mega-promo-side h4 { margin: 0 0 8px; font-size: 20px; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
-        .mega-promo-side p { margin: 0; font-size: 13.5px; line-height: 1.6; opacity: 0.98; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+        .mega-promo-side h4 { margin: 0 0 8px; font-size: 20px; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.75); }
+        .mega-promo-side p { margin: 0; font-size: 13.5px; line-height: 1.6; opacity: 0.98; text-shadow: 0 2px 8px rgba(0,0,0,0.75); }
 
         .mega-links-side {
             padding: 28px 34px;
@@ -241,7 +242,7 @@
             transition: 0.2s;
             padding: 0;
         }
-        .icon-pill-btn:hover { border-color: var(--brand-blue); }
+        .icon-pill-btn:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
         .icon-pill-btn svg { width: 19px; height: 19px; }
 
         .profile-trigger { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; padding: 4px 10px 4px 4px; border-radius: 999px; transition: background 0.2s; }
@@ -287,7 +288,7 @@
         td { font-weight: 600; font-size: 14px; }
 
         .drag-handle-cell { width: 36px; text-align: center !important; cursor: grab; color: var(--text-muted); user-select: none; touch-action: none; font-size: 18px; letter-spacing: 1px; }
-        tr.dragging-row { opacity: 0.45; background-color: rgba(11, 59, 36, 0.14) !important; }
+        tr.dragging-row { opacity: 0.45; background-color: rgba(0, 140, 255, 0.14) !important; }
         .text-green { color: var(--success) !important; }
         .text-red { color: var(--danger) !important; }
 
@@ -315,15 +316,16 @@
         .badge-active { background: rgba(16, 185, 129, 0.16); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); }
         .badge-locked { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border-color); }
 
-        .info-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--bg-soft); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+        .info-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: rgba(0, 140, 255, 0.08); border: 1px solid rgba(0, 140, 255, 0.25); color: var(--text-main); padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
         .next-month-modal-box { background: var(--bg-white); border: 1.5px solid var(--brand-blue); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
         .history-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .btn-pdf { background: var(--brand-blue-hover); color: #FFFFFF; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; border: 1px solid var(--border-color); }
+        .btn-pdf { background: #1E293B; color: #FFFFFF; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; border: 1px solid var(--border-color); }
+        body.theme-dark .btn-pdf { background: #09301D; }
         .btn-email { background: var(--brand-blue); color: #FFFFFF; width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
         .btn-delete-month { background: rgba(239, 68, 68, 0.14); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.4); width: auto; padding: 8px 14px; margin: 0; font-size: 13px; }
         .btn-delete-month:hover { background: var(--danger); color: #FFFFFF; }
 
-        .summary-popup-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .summary-popup-overlay { position: fixed; inset: 0; background: rgba(11, 59, 36, 0.72); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; }
         .summary-popup-card { background: var(--bg-white); border-radius: 22px; width: 100%; max-width: 460px; padding: 28px 24px; border: 1px solid var(--border-color); text-align: center; }
         .popup-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
         .popup-stat-box { background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 10px; }
@@ -360,10 +362,16 @@
         .pdf-canvas-box { position: relative; flex: 1; min-height: 145px; max-height: 175px; width: 100%; }
         .pdf-footer-bar { display: flex; justify-content: center; font-size: 10px; color: #64748B; }
 
-        footer { background: var(--brand-blue); color: #F8FAFC; padding: 25px 20px 15px; margin-top: auto; width: 100%; box-sizing: border-box; border-top: 1px solid var(--border-color); }
-        .footer-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 15px; margin-bottom: 15px; flex-wrap: wrap; gap: 15px; }
-        .footer-links a { color: #CBE0D5; text-decoration: none; margin: 0 10px; cursor: pointer; font-size: 14px; }
-        .footer-links a:hover { color: #FFFFFF; }
+        /* Footer arranged like the Mega Menus */
+        footer { background: var(--mega-bg); color: var(--mega-text); border-top: 1px solid var(--mega-border); padding: 28px 24px 16px; margin-top: auto; width: 100%; box-sizing: border-box; }
+        .footer-mega-grid { max-width: 1280px; margin: 0 auto 20px; display: grid; grid-template-columns: 320px 1fr 1fr; gap: 28px; align-items: start; }
+        .footer-brand-box p { color: var(--mega-muted); font-size: 13px; margin-top: 8px; line-height: 1.6; }
+        .footer-col-title { font-size: 14px; font-weight: 800; color: var(--mega-text); margin: 0 0 10px; }
+        .footer-col-links { display: flex; flex-direction: column; gap: 7px; }
+        .footer-col-links a { color: var(--mega-muted); text-decoration: none; cursor: pointer; font-size: 13.5px; transition: color 0.15s; width: fit-content; }
+        .footer-col-links a:hover { color: var(--mega-text); }
+        .footer-bottom-bar { max-width: 1280px; margin: 0 auto; border-top: 1px solid var(--mega-border); padding-top: 14px; text-align: center; color: var(--mega-muted); font-size: 12px; }
+
         .date-badge { background: var(--bg-light); padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; border: 1px solid var(--border-color); color: var(--text-main); }
         .action-btn { background: none; border: none; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--danger); padding: 4px 8px; border-radius: 4px; }
 
@@ -378,6 +386,7 @@
             .mega-menu-inner { grid-template-columns: 1fr; }
             .mega-promo-side { display: none; }
             .mega-links-side { grid-template-columns: 1fr; padding: 16px; gap: 10px; }
+            .footer-mega-grid { grid-template-columns: 1fr; gap: 18px; }
             .desktop-only { display: none !important; }
             .mobile-header-user { display: inline-flex; align-items: center; gap: 8px; }
             .mobile-settings-row { display: flex; gap: 8px; margin-bottom: 18px; }
@@ -712,7 +721,7 @@
                             </tr>
                         </tfoot>
                     </table>
-                    <button id="edit-add-row-btn" onclick="addNewRow()" class="btn" style="background: transparent; border: 2px dashed var(--brand-blue); color: var(--brand-dark); margin-top: 20px;" data-i18n="addItemBtn">+ Add New Item</button>
+                    <button id="edit-add-row-btn" onclick="addNewRow()" class="btn" style="background: transparent; border: 2px dashed var(--brand-blue); color: var(--brand-blue); margin-top: 20px;" data-i18n="addItemBtn">+ Add New Item</button>
                 </div>
             </div>
 
@@ -846,21 +855,29 @@
         </div>
 
         <footer>
-            <div class="footer-content">
-                <div>
-                    <div class="oikonomia-logo-1" style="color: #FFFFFF;"><span style="font-size: 22px;">Oikonomia</span></div>
-                    <p style="color: #CBE0D5; font-size: 13px; margin-top: 6px;" data-i18n="footerSub">Monthly Financial Control</p>
+            <div class="footer-mega-grid">
+                <div class="footer-brand-box">
+                    <div class="oikonomia-logo-1" style="color: #FFFFFF; justify-content: flex-start;"><span style="font-size: 22px;">Oikonomia</span></div>
+                    <p data-i18n="footerSub">Monthly Financial Control</p>
                 </div>
-                <div class="footer-links">
-                    <a onclick="navigate('dashboard')" data-i18n="navDash">Dashboard</a>
-                    <a onclick="navigate('edit-month')" data-i18n="navEditBudget">Manage Budget</a>
-                    <a onclick="navigate('history')" data-i18n="navHistory">History</a>
-                    <a onclick="navigate('about')" data-i18n="navAbout">About us</a>
-                    <a onclick="navigate('contact')" data-i18n="navContact">Contact & Help</a>
-                    <a onclick="navigate('guide')" data-i18n="navGuide">Dashboard Guide</a>
+                <div>
+                    <h4 class="footer-col-title" data-i18n="menuFinance">Finance</h4>
+                    <div class="footer-col-links">
+                        <a onclick="navigate('dashboard')" data-i18n="navDash">Dashboard</a>
+                        <a onclick="navigate('edit-month')" data-i18n="navEditBudget">Manage Budget</a>
+                        <a onclick="navigate('history')" data-i18n="navHistory">History</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-col-title" data-i18n="menuInfo">Info & Help</h4>
+                    <div class="footer-col-links">
+                        <a onclick="navigate('about')" data-i18n="navAbout">About us</a>
+                        <a onclick="navigate('contact')" data-i18n="navContact">Contact & Help</a>
+                        <a onclick="navigate('guide')" data-i18n="navGuide">Dashboard Guide</a>
+                    </div>
                 </div>
             </div>
-            <div style="text-align: center; color: #CBE0D5; font-size: 12px;">&copy; 2027 Oikonomia. All Rights Reserved.</div>
+            <div class="footer-bottom-bar">&copy; 2027 Oikonomia. All Rights Reserved.</div>
         </footer>
     </div>
 
@@ -870,8 +887,8 @@
     const RENDER_BASE_URL = "https://rw-k301.onrender.com";
     const EMAIL_REPORT_API_ENDPOINT = `${RENDER_BASE_URL}/api/send-email-report`;
 
-    const MEGA_FINANCE_IMG = "./Gemini_Generated_Image_836742aace5a1dcd.jpeg";
-    const MEGA_HELP_IMG = "./Gemini_Generated_Image_a1a9e113b9f8b8e3_1.jpeg";
+    const MEGA_FINANCE_IMG = "./Gemini_Generated_Image_a1a9e113b9f8b8e3_1_2.jpeg";
+    const MEGA_HELP_IMG = "./Gemini_Generated_Image_836742aace5a1dcd_2.jpeg";
 
     const SUN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
     const MOON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
@@ -1025,8 +1042,8 @@
         ]
     };
 
-    const DASHBOARD_DISTINCT_COLORS = ['#0B3B24', '#10B981', '#EC4899', '#8B5CF6', '#F59E0B', '#06B6D4', '#EF4444', '#6366F1', '#14B8A6', '#D946EF', '#F97316', '#84CC16'];
-    const CARD_COLOR_PALETTE = ['#0B3B24', '#EC4899', '#10B981', '#8B5CF6', '#F59E0B', '#06B6D4', '#EF4444', '#6366F1', '#14B8A6', '#D946EF', '#F97316', '#3B82F6'];
+    const DASHBOARD_DISTINCT_COLORS = ['#008cff', '#10B981', '#EC4899', '#8B5CF6', '#F59E0B', '#06B6D4', '#EF4444', '#6366F1', '#14B8A6', '#D946EF', '#F97316', '#84CC16'];
+    const CARD_COLOR_PALETTE = ['#008cff', '#EC4899', '#10B981', '#8B5CF6', '#F59E0B', '#06B6D4', '#EF4444', '#6366F1', '#14B8A6', '#D946EF', '#F97316', '#3B82F6'];
 
     function getDistinctPalette(count, offset = 0) {
         const list = [];
@@ -1297,7 +1314,7 @@
         document.getElementById('edit-prof-email-time').disabled = disabled;
     }
 
-    function getBudgetConsumptionColor(pct) { return pct > 100 ? '#EF4444' : pct === 100 ? '#10B981' : '#0B3B24'; }
+    function getBudgetConsumptionColor(pct) { return pct > 100 ? '#EF4444' : pct === 100 ? '#10B981' : '#008cff'; }
 
     window.onload = function() {
         document.title = 'Oikonomia';
@@ -1520,7 +1537,7 @@
         checkAndRunScheduledEmailReport();
     }
 
-    function getRandomCardColor(used = []) { const avail = CARD_COLOR_PALETTE.filter(c => !used.includes(c)); return avail.length ? avail[Math.floor(Math.random() * avail.length)] : '#0B3B24'; }
+    function getRandomCardColor(used = []) { const avail = CARD_COLOR_PALETTE.filter(c => !used.includes(c)); return avail.length ? avail[Math.floor(Math.random() * avail.length)] : '#008cff'; }
     function getMonthCards(monthId = currentMonthId) { const m = monthsDB[monthId]; if (!m) return []; if (!m.cards) m.cards = []; m.cards.forEach(c => { if (!c.color) c.color = getRandomCardColor(m.cards.map(x => x.color)); }); return m.cards; }
 
     function addNewCardFromEditPage() {
@@ -1641,14 +1658,14 @@
         const d = getMonthSummaryData(monthId), sheet = document.getElementById('pdf-report-sheet'); if (!sheet) return null;
         destroyPdfCharts();
         const title = getDisplayMonthName(monthId, d.m), u = users[currentUser] || { fname: currentUser || 'User', lname: '' }, fullName = `${u.fname} ${u.lname}`.trim() || currentUser;
-        sheet.innerHTML = `<div class="pdf-top-header"><div></div><div class="pdf-center-title"><h2>Oikonomia — ${title}</h2><p>${translations[currentLang].aboutSub}</p></div><div class="pdf-user-name-only">${fullName}</div></div><div class="pdf-hero-grid"><div class="pdf-kpi-col"><div class="pdf-kpi-card"><small>${translations[currentLang].kpiIncome}</small><strong>${d.totalInc.toLocaleString()} SAR</strong></div><div class="pdf-kpi-card"><small>${translations[currentLang].kpiExpenses}</small><strong>${d.ta.toLocaleString()} SAR</strong></div><div class="pdf-kpi-card"><small>${translations[currentLang].kpiNet}</small><strong>${d.net.toLocaleString()} SAR</strong></div><div class="pdf-kpi-card"><small>${translations[currentLang].kpiSavings}</small><strong>${d.savingsRate}%</strong></div></div><div class="pdf-side-card"><h4>${translations[currentLang].finGoals}</h4><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;"><span>${translations[currentLang].monthlyTarget}</span><span>${d.targetSavings.toLocaleString()} SAR</span></div><div style="background:#E2E8F0;height:8px;border-radius:999px;overflow:hidden;"><div style="background:#0B3B24;width:${d.goalPct}%;height:100%;"></div></div></div><div class="pdf-side-card"><h4>${translations[currentLang].topInsightsTitle}</h4><div class="pdf-insight-row"><span>${translations[currentLang].highestCatLabel}</span><span>${d.insights.highestItem.name}</span></div><div class="pdf-insight-row"><span>${translations[currentLang].avgItemLabel}</span><span>${d.insights.avgSpend.toLocaleString()} SAR</span></div></div></div><div class="pdf-charts-grid"><div class="pdf-panel"><h5>${translations[currentLang].chartDist}</h5><div class="pdf-canvas-box"><canvas id="pdfDonutCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartEfficiency}</h5><div class="pdf-canvas-box"><canvas id="pdfEfficiencyCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartDaily}</h5><div class="pdf-canvas-box"><canvas id="pdfDailyCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartHistory}</h5><div class="pdf-canvas-box"><canvas id="pdfHistoryCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartByCard}</h5><div class="pdf-canvas-box"><canvas id="pdfCardSpendCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartBar}</h5><div class="pdf-canvas-box"><canvas id="pdfBarCanvas"></canvas></div></div></div><div class="pdf-footer-bar">&copy; 2027 Oikonomia. All Rights Reserved.</div>`;
+        sheet.innerHTML = `<div class="pdf-top-header"><div></div><div class="pdf-center-title"><h2>Oikonomia — ${title}</h2><p>${translations[currentLang].aboutSub}</p></div><div class="pdf-user-name-only">${fullName}</div></div><div class="pdf-hero-grid"><div class="pdf-kpi-col"><div class="pdf-kpi-card"><small>${translations[currentLang].kpiIncome}</small><strong>${d.totalInc.toLocaleString()} SAR</strong></div><div class="pdf-kpi-card"><small>${translations[currentLang].kpiExpenses}</small><strong>${d.ta.toLocaleString()} SAR</strong></div><div class="pdf-kpi-card"><small>${translations[currentLang].kpiNet}</small><strong>${d.net.toLocaleString()} SAR</strong></div><div class="pdf-kpi-card"><small>${translations[currentLang].kpiSavings}</small><strong>${d.savingsRate}%</strong></div></div><div class="pdf-side-card"><h4>${translations[currentLang].finGoals}</h4><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;"><span>${translations[currentLang].monthlyTarget}</span><span>${d.targetSavings.toLocaleString()} SAR</span></div><div style="background:#E2E8F0;height:8px;border-radius:999px;overflow:hidden;"><div style="background:#008cff;width:${d.goalPct}%;height:100%;"></div></div></div><div class="pdf-side-card"><h4>${translations[currentLang].topInsightsTitle}</h4><div class="pdf-insight-row"><span>${translations[currentLang].highestCatLabel}</span><span>${d.insights.highestItem.name}</span></div><div class="pdf-insight-row"><span>${translations[currentLang].avgItemLabel}</span><span>${d.insights.avgSpend.toLocaleString()} SAR</span></div></div></div><div class="pdf-charts-grid"><div class="pdf-panel"><h5>${translations[currentLang].chartDist}</h5><div class="pdf-canvas-box"><canvas id="pdfDonutCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartEfficiency}</h5><div class="pdf-canvas-box"><canvas id="pdfEfficiencyCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartDaily}</h5><div class="pdf-canvas-box"><canvas id="pdfDailyCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartHistory}</h5><div class="pdf-canvas-box"><canvas id="pdfHistoryCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartByCard}</h5><div class="pdf-canvas-box"><canvas id="pdfCardSpendCanvas"></canvas></div></div><div class="pdf-panel"><h5>${translations[currentLang].chartBar}</h5><div class="pdf-canvas-box"><canvas id="pdfBarCanvas"></canvas></div></div></div><div class="pdf-footer-bar">&copy; 2027 Oikonomia. All Rights Reserved.</div>`;
         const comp = getMonthlyComparisonSeries(monthId, d.remPlanned), eff = d.pData.map((p, i) => p > 0 ? Math.min(100, Math.round((d.aData[i] / p) * 100)) : 0);
         pdfChartsInstances.push(new Chart(document.getElementById('pdfDonutCanvas'), { type: 'doughnut', data: { labels: d.cats, datasets: [{ data: d.aData, backgroundColor: getDistinctPalette(d.aData.length) }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfEfficiencyCanvas'), { type: 'radar', data: { labels: d.cats, datasets: [{ label: '%', data: eff, backgroundColor: 'rgba(11,59,36,0.2)', borderColor: '#0B3B24' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfEfficiencyCanvas'), { type: 'radar', data: { labels: d.cats, datasets: [{ label: '%', data: eff, backgroundColor: 'rgba(0,140,255,0.2)', borderColor: '#008cff' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
         pdfChartsInstances.push(new Chart(document.getElementById('pdfDailyCanvas'), { type: 'line', data: { labels: ['W1','W2','W3','W4'], datasets: [{ label: translations[currentLang].kpiExpenses, data: [d.ta*0.2,d.ta*0.4,d.ta*0.7,d.ta], borderColor: '#10B981' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
         pdfChartsInstances.push(new Chart(document.getElementById('pdfHistoryCanvas'), { type: 'line', data: { labels: comp.labels, datasets: [{ label: translations[currentLang].remainingFromPlanned, data: comp.values, borderColor: '#8B5CF6' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfCardSpendCanvas'), { type: 'bar', data: { labels: d.cardSpendLabels.length ? d.cardSpendLabels : ['-'], datasets: [{ data: d.cardSpendValues.length ? d.cardSpendValues : [0], backgroundColor: d.cardSpendColors.length ? d.cardSpendColors : ['#0B3B24'] }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } }));
-        pdfChartsInstances.push(new Chart(document.getElementById('pdfBarCanvas'), { type: 'bar', data: { labels: d.cats, datasets: [{ label: translations[currentLang].thPlanned, data: d.pData, backgroundColor: '#0B3B24' }, { label: translations[currentLang].thActual, data: d.aData, backgroundColor: '#F59E0B' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfCardSpendCanvas'), { type: 'bar', data: { labels: d.cardSpendLabels.length ? d.cardSpendLabels : ['-'], datasets: [{ data: d.cardSpendValues.length ? d.cardSpendValues : [0], backgroundColor: d.cardSpendColors.length ? d.cardSpendColors : ['#008cff'] }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } }));
+        pdfChartsInstances.push(new Chart(document.getElementById('pdfBarCanvas'), { type: 'bar', data: { labels: d.cats, datasets: [{ label: translations[currentLang].thPlanned, data: d.pData, backgroundColor: '#008cff' }, { label: translations[currentLang].thActual, data: d.aData, backgroundColor: '#F59E0B' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false } }));
         return { sheet, monthTitle: title };
     }
 
@@ -1838,26 +1855,26 @@
     }
 
     function updateCharts(tp, ta, cats, pData, aData, cardData, remP) {
-        const tickColor = currentTheme === 'dark' ? '#B8D1C4' : '#4A6357';
-        const gridColor = currentTheme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(11,59,36,0.1)';
+        const tickColor = currentTheme === 'dark' ? '#C2D8CD' : '#6B7280';
+        const gridColor = currentTheme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.08)';
         const baseOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tickColor } } }, scales: { x: { ticks: { color: tickColor }, grid: { color: gridColor } }, y: { ticks: { color: tickColor }, grid: { color: gridColor } } } };
 
         if (donutChart) donutChart.destroy();
         donutChart = new Chart(document.getElementById('donutChart'), { type: 'doughnut', data: { labels: (tp===0&&ta===0)?['No Data']:cats, datasets: [{ data: (tp===0&&ta===0)?[1]:aData, backgroundColor: getDistinctPalette((tp===0&&ta===0)?1:aData.length) }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tickColor } } } } });
         if (barChart) barChart.destroy();
-        barChart = new Chart(document.getElementById('barChart'), { type: 'bar', data: { labels: cats, datasets: [{ label: translations[currentLang].thPlanned, data: pData, backgroundColor: '#0B3B24' }, { label: translations[currentLang].thActual, data: aData, backgroundColor: '#F59E0B' }] }, options: baseOpts });
+        barChart = new Chart(document.getElementById('barChart'), { type: 'bar', data: { labels: cats, datasets: [{ label: translations[currentLang].thPlanned, data: pData, backgroundColor: '#008cff' }, { label: translations[currentLang].thActual, data: aData, backgroundColor: '#F59E0B' }] }, options: baseOpts });
         if (lineDaily) lineDaily.destroy();
         lineDaily = new Chart(document.getElementById('lineChartDaily'), { type: 'line', data: { labels: ['W1','W2','W3','W4'], datasets: [{ label: translations[currentLang].kpiExpenses, data: [ta*0.2,ta*0.4,ta*0.7,ta], borderColor: '#10B981', fill: true }] }, options: baseOpts });
         if (lineHistory) lineHistory.destroy();
         const comp = getMonthlyComparisonSeries(currentMonthId, remP);
         lineHistory = new Chart(document.getElementById('lineChartHistory'), { type: 'line', data: { labels: comp.labels, datasets: [{ label: translations[currentLang].remainingFromPlanned, data: comp.values, borderColor: '#8B5CF6', fill: true }] }, options: baseOpts });
         if (gaugeChart) gaugeChart.destroy();
-        gaugeChart = new Chart(document.getElementById('gaugeChart'), { type: 'doughnut', data: { labels: [translations[currentLang].actualSpending, translations[currentLang].remainingFromPlanned], datasets: [{ data: (tp===0&&ta===0)?[0,1]:[ta,Math.max(0,tp-ta)], backgroundColor: ['#EF4444','#0B3B24'] }] }, options: { responsive: true, maintainAspectRatio: false, rotation: -90, circumference: 180, cutout: '80%', plugins: { legend: { labels: { color: tickColor } } } } });
+        gaugeChart = new Chart(document.getElementById('gaugeChart'), { type: 'doughnut', data: { labels: [translations[currentLang].actualSpending, translations[currentLang].remainingFromPlanned], datasets: [{ data: (tp===0&&ta===0)?[0,1]:[ta,Math.max(0,tp-ta)], backgroundColor: ['#EF4444','#008cff'] }] }, options: { responsive: true, maintainAspectRatio: false, rotation: -90, circumference: 180, cutout: '80%', plugins: { legend: { labels: { color: tickColor } } } } });
         if (cardSpendingChart) cardSpendingChart.destroy();
-        cardSpendingChart = new Chart(document.getElementById('cardSpendingChart'), { type: 'bar', data: { labels: cardData.labels.length?cardData.labels:['-'], datasets: [{ data: cardData.values.length?cardData.values:[0], backgroundColor: cardData.colors.length?cardData.colors:['#0B3B24'] }] }, options: { ...baseOpts, plugins: { legend: { display: false } } } });
+        cardSpendingChart = new Chart(document.getElementById('cardSpendingChart'), { type: 'bar', data: { labels: cardData.labels.length?cardData.labels:['-'], datasets: [{ data: cardData.values.length?cardData.values:[0], backgroundColor: cardData.colors.length?cardData.colors:['#008cff'] }] }, options: { ...baseOpts, plugins: { legend: { display: false } } } });
         if (efficiencyChart) efficiencyChart.destroy();
         const eff = pData.map((p, i) => p > 0 ? Math.min(100, Math.round((aData[i] / p) * 100)) : 0);
-        efficiencyChart = new Chart(document.getElementById('efficiencyChart'), { type: 'radar', data: { labels: cats, datasets: [{ label: translations[currentLang].chartConsumptionRate, data: eff, backgroundColor: 'rgba(11,59,36,0.25)', borderColor: '#0B3B24' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tickColor } } }, scales: { r: { ticks: { color: tickColor, backdropColor: 'transparent' }, grid: { color: gridColor } } } } });
+        efficiencyChart = new Chart(document.getElementById('efficiencyChart'), { type: 'radar', data: { labels: cats, datasets: [{ label: translations[currentLang].chartConsumptionRate, data: eff, backgroundColor: 'rgba(0,140,255,0.2)', borderColor: '#008cff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tickColor } } }, scales: { r: { ticks: { color: tickColor, backdropColor: 'transparent' }, grid: { color: gridColor } } } } });
     }
 </script>
 <script type="module">
